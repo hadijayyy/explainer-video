@@ -1,0 +1,55 @@
+{
+  "brandName": "Apple Intelligence",
+  "prompt": "What did Maya say about dinner on Friday?",
+  "buttonLabel": "Ask Siri",
+  "tagline": "Truly helpful. Truly yours.",
+  "ambientWords": [
+    "Siri",
+    "Messages",
+    "Photos",
+    "Calendar",
+    "Notes",
+    "Mail",
+    "Live Translation",
+    "Genmoji",
+    "Image Playground",
+    "Visual Intelligence",
+    "Proofread",
+    "Shortcuts",
+    "Reminders",
+    "Music"
+  ],
+  "result": {
+    "type": "chat",
+    "title": "Siri",
+    "answer": "Maya booked a table for four at Lumière, Friday at 7:30 PM. She asked you to bring the wine.",
+    "sources": [
+      {
+        "app": "Messages",
+        "text": "Maya: Booked Lumière for Fri 7:30!"
+      },
+      {
+        "app": "Calendar",
+        "text": "Dinner with Maya · Fri, 7:30 PM"
+      },
+      {
+        "app": "Maps",
+        "text": "Lumière · 12 min away"
+      }
+    ]
+  },
+  "colors": {
+    "bg": "#050509",
+    "text": "#F5F5F7",
+    "gradient": [
+      "#FF9F43",
+      "#FF4D8D",
+      "#A15CFF",
+      "#3DA8FF"
+    ]
+  },
+  "mark": "orb",
+  "footnote": "Unofficial concept. Not affiliated with Apple Inc.",
+  "audio": "apple.wav",
+  "logoSrc": "apple-logo.svg"
+}

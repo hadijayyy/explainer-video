@@ -1,0 +1,26 @@
+{
+  "brandName": "Northwind AI",
+  "prompt": "Refactor this function for speed",
+  "buttonLabel": "Generate",
+  "tagline": "From one question to shipped code.",
+  "ambientWords": ["async", "await", "return", "const", "import", "export", "class", "if", "for", "function", "try", "=>"],
+  "result": {
+    "type": "code",
+    "title": "Northwind Engine",
+    "lines": [
+      "export async function rank(items) {",
+      "  const scores = await model.score(items);",
+      "  return items",
+      "    .map((item, i) => ({ item, s: scores[i] }))",
+      "    .filter(({ s }) => s > 0.8)",
+      "    .sort((a, b) => b.s - a.s);",
+      "}",
+      "",
+      "const top = await rank(queue);"
+    ]
+  },
+  "colors": { "bg": "#03080A", "text": "#F2F7F5", "gradient": ["#3DF5A8", "#19C3D6", "#2F7BFF"] },
+  "mark": "ring",
+  "footnote": "northwind.example",
+  "audio": "example.wav"
+}
