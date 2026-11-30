@@ -2,32 +2,27 @@ import React from "react";
 import { Img, staticFile } from "remotion";
 import type { Brief } from "../types";
 
+export type Tone = "white" | "dark" | "brand";
+
 /**
- * Brand mark. Uses brief.logoSrc when given, otherwise one of the built-in
- * generic marks. `draw` (0..1) animates the stroke for the logo reveal.
+ * The brand mark. A logo file (brief.logoSrc) is used as-is: never recolored
+ * except to a dark silhouette for the backlit reveal, never distorted.
+ * Built-in marks: ring, hex, orb. `builtin` forces the built-in (decorative).
  */
 export const Mark: React.FC<{
   brief: Brief;
   size: number;
-  draw?: number;
-  rotate?: number;
-  glow?: number;
-  mono?: boolean;
-  /** Force the built-in mark even when a logo file is set (decorative uses) */
+  tone?: Tone;
+  /** Extra CSS filter, e.g. an edge glow */
+  glow?: string;
   builtin?: boolean;
-}> = ({ brief, size, draw = 1, rotate = 0, glow = 0, mono = false, builtin = false }) => {
-  const id = `g-${brief.mark}-${Math.round(size)}`;
-  const stops = brief.colors.gradient;
-  const color = mono ? brief.colors.text : `url(#${id})`;
-  const shadow =
-    glow > 0
-      ? `drop-shadow(0 0 ${size * 0.12 * glow}px ${stops[0]}) drop-shadow(0 0 ${size * 0.3 * glow}px ${stops[stops.length - 1]})`
-      : undefined;
+}> = ({ brief, size, tone = "white", glow, builtin = false }) => {
+  const { primary, secondary, text } = brief.colors;
+  const palette = brief.colors.palette ?? [primary, secondary];
+  const id = `m-${brief.mark}-${tone}-${Math.round(size)}`;
 
   if (brief.logoSrc && !builtin) {
-    // Real logos are never rotated or recolored: `rotate` becomes a gentle
-    // breathing scale and `draw` a blur/opacity reveal.
-    const breathe = 1 + Math.sin(rotate / 40) * 0.04 * Math.min(1, Math.abs(rotate));
+    const toneFilter = tone === "dark" ? "brightness(0.06)" : "";
     return (
       <Img
         src={staticFile(brief.logoSrc)}
@@ -35,90 +30,105 @@ export const Mark: React.FC<{
           width: size,
           height: size,
           objectFit: "contain",
-          transform: `scale(${breathe * (0.85 + 0.15 * draw)})`,
-          opacity: draw,
-          filter: [shadow, draw < 1 ? `blur(${(1 - draw) * size * 0.08}px)` : ""].filter(Boolean).join(" ") || undefined,
           display: "block",
+          filter: [toneFilter, glow].filter(Boolean).join(" ") || undefined,
         }}
       />
     );
   }
 
+  const fill = tone === "dark" ? "#07090a" : tone === "brand" ? `url(#${id}-lin)` : text;
+  const svgStyle = { display: "block", overflow: "visible" as const, filter: glow };
   const defs = (
     <defs>
-      <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-        {stops.map((c, i) => (
-          <stop key={i} offset={i / Math.max(1, stops.length - 1)} stopColor={c} />
-        ))}
+      <linearGradient id={`${id}-lin`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={primary} />
+        <stop offset="1" stopColor={secondary} />
       </linearGradient>
-      <radialGradient id={`${id}-orb`} cx="35%" cy="30%" r="75%">
-        <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
-        <stop offset="0.25" stopColor={stops[0]} />
-        <stop offset="0.6" stopColor={stops[Math.floor(stops.length / 2)]} />
-        <stop offset="1" stopColor={stops[stops.length - 1]} />
+      <radialGradient id={`${id}-orb`} cx="35%" cy="30%" r="80%">
+        <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
+        {palette.map((c, i) => (
+          <stop key={i} offset={0.2 + (0.8 * i) / Math.max(1, palette.length - 1)} stopColor={c} />
+        ))}
       </radialGradient>
     </defs>
   );
-  const common = {
-    width: size,
-    height: size,
-    viewBox: "0 0 100 100",
-    style: { transform: `rotate(${rotate}deg)`, filter: shadow, overflow: "visible" as const },
-  };
 
   if (brief.mark === "orb") {
-    const r = 34 * (0.4 + 0.6 * draw);
     return (
-      <svg {...common}>
+      <svg width={size} height={size} viewBox="0 0 100 100" style={svgStyle}>
         {defs}
-        <circle cx="50" cy="50" r={r} fill={mono ? brief.colors.text : `url(#${id}-orb)`} opacity={draw} />
-        <circle
-          cx="50"
-          cy="50"
-          r="44"
-          fill="none"
-          stroke={color}
-          strokeWidth="3"
-          pathLength={100}
-          strokeDasharray={`${draw * 100} 100`}
-          strokeLinecap="round"
-          opacity={0.9}
-        />
+        <circle cx="50" cy="50" r="42" fill={tone === "dark" ? "#07090a" : `url(#${id}-orb)`} />
+        <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
       </svg>
     );
   }
-
   if (brief.mark === "hex") {
-    // Open hexagon with a gap, stroked
-    const pts = Array.from({ length: 6 }, (_, i) => {
+    // three chunky segments of a hexagon with gaps
+    const P = Array.from({ length: 6 }, (_, i) => {
       const a = (Math.PI / 3) * i - Math.PI / 2;
-      return `${50 + 40 * Math.cos(a)},${50 + 40 * Math.sin(a)}`;
+      return [50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a)];
     });
+    const seg = (a: number, b: number) => {
+      const [x1, y1] = P[a];
+      const [x2, y2] = P[b % 6];
+      const [x3, y3] = P[(b + 1) % 6];
+      return `M${x1} ${y1} L${x2} ${y2} L${x2 + (x3 - x2) * 0.55} ${y2 + (y3 - y2) * 0.55}`;
+    };
     return (
-      <svg {...common}>
+      <svg width={size} height={size} viewBox="0 0 100 100" style={svgStyle}>
         {defs}
-        <polyline
-          points={[...pts, pts[0]].join(" ")}
-          fill="none"
-          stroke={color}
-          strokeWidth="12"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          pathLength={100}
-          strokeDasharray={`${draw * 88} 100`}
-          strokeDashoffset={-4}
-        />
+        {[0, 2, 4].map((k) => (
+          <path key={k} d={seg(k, k + 1)} fill="none" stroke={fill} strokeWidth="13" strokeLinejoin="miter" />
+        ))}
       </svg>
     );
   }
-
-  // ring: two concentric arcs
+  // ring
   return (
-    <svg {...common}>
+    <svg width={size} height={size} viewBox="0 0 100 100" style={svgStyle}>
       {defs}
-      <circle cx="50" cy="50" r="40" fill="none" stroke={color} strokeWidth="11" pathLength={100}
-        strokeDasharray={`${draw * 78} 100`} strokeLinecap="round" transform="rotate(-60 50 50)" />
-      <circle cx="50" cy="50" r="18" fill={color} opacity={draw} />
+      <circle cx="50" cy="50" r="38" fill="none" stroke={fill} strokeWidth="13" pathLength={100}
+        strokeDasharray="80 100" transform="rotate(-50 50 50)" />
+      <circle cx="50" cy="50" r="15" fill={fill} />
     </svg>
+  );
+};
+
+/** Mark extruded in 3D (stacked layers), rotated around Y. Used by the loader. */
+export const Mark3D: React.FC<{ brief: Brief; size: number; rotY: number; rotX?: number; u: number }> = ({
+  brief,
+  size,
+  rotY,
+  rotX = 0,
+  u,
+}) => {
+  const layers = 7;
+  return (
+    <div style={{ perspective: 900 * u, width: size, height: size }}>
+      <div
+        style={{
+          position: "relative",
+          width: size,
+          height: size,
+          transformStyle: "preserve-3d",
+          transform: `rotateX(${rotX}deg) rotateY(${rotY}deg)`,
+        }}
+      >
+        {Array.from({ length: layers }, (_, i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              inset: 0,
+              transform: `translateZ(${-i * 2.4 * u}px)`,
+              filter: i === 0 ? undefined : `brightness(${0.55 - i * 0.05})`,
+            }}
+          >
+            <Mark brief={brief} size={size} tone="white" />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 };

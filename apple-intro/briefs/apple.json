@@ -17,7 +17,7 @@
     "Proofread",
     "Shortcuts",
     "Reminders",
-    "Music"
+    "Clean Up"
   ],
   "result": {
     "type": "chat",
@@ -39,9 +39,11 @@
     ]
   },
   "colors": {
-    "bg": "#050509",
+    "bg": "#05040C",
     "text": "#F5F5F7",
-    "gradient": [
+    "primary": "#B48CFF",
+    "secondary": "#3F86FF",
+    "palette": [
       "#FF9F43",
       "#FF4D8D",
       "#A15CFF",
@@ -51,5 +53,6 @@
   "mark": "orb",
   "footnote": "Unofficial concept. Not affiliated with Apple Inc.",
   "audio": "apple.wav",
-  "logoSrc": "apple-logo.svg"
+  "logoSrc": "apple-logo.svg",
+  "ambientFont": "sans"
 }

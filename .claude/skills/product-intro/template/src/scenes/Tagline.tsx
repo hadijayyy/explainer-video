@@ -1,72 +1,105 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Brief } from "../types";
 import { Backdrop } from "../components/Backdrop";
 import { Mark } from "../components/Mark";
-import { FONT, accent, alpha, ramp, useLayout } from "../theme";
+import { FONT, alpha, mix, ramp, useLayout, easeIn } from "../theme";
 import { cue } from "../timeline";
 
-/** Beat 6: tagline types out with the brand mark as the cursor, then streaks away */
+/**
+ * 11.45-14.75s. The logo tile appears alone, then the tagline is revealed word
+ * by word (blur-in) with the tile riding along as the cursor. The tile leaves,
+ * the line holds, then smears out.
+ */
 export const Tagline: React.FC<{ brief: Brief }> = ({ brief }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const { u, portrait, width } = useLayout();
+  const cIn = cue("cursorIn", "tagline");
   const a = cue("taglineTypeStart", "tagline");
   const b = cue("taglineTypeEnd", "tagline");
-  const exit = cue("taglineExit", "tagline");
-  const n = Math.floor(ramp(frame, [a, b], [0, brief.tagline.length], (x) => x));
-  const done = n >= brief.tagline.length;
-  const ex = ramp(frame, [exit, exit + 10], [0, 1], (x) => x * x);
-  const cursorOn = !done || frame < b + 10;
-  const size = (portrait ? 76 : 66) * u;
+  const cOut = cue("cursorOut", "tagline");
+  const ex = cue("taglineExit", "tagline");
+
+  const words = brief.tagline.split(" ");
+  const weights = words.map((w) => 2 + w.length);
+  const total = weights.reduce((s, x) => s + x, 0);
+  let acc = 0;
+  const starts = weights.map((w) => {
+    const s = a + ((b - a) * acc) / total;
+    acc += w;
+    return s;
+  });
+
+  const tileIn = spring({ frame: frame - cIn, fps, config: { damping: 13, stiffness: 160 } });
+  const tileOut = ramp(frame, [cOut, cOut + 6], [1, 0], easeIn);
+  const tile = tileIn * tileOut;
+  const exitP = ramp(frame, [ex, ex + 9], [0, 1], easeIn);
+  const maxW = portrait ? width * 0.86 : width * 0.9;
+  // one line like the reference whenever it fits at a readable size
+  const fit = (maxW * 0.92) / (brief.tagline.length * 0.5 + 2.2);
+  const oneLine = !portrait || fit >= 50 * u;
+  const fontSize = oneLine ? Math.min((portrait ? 76 : 84) * u, fit) : 72 * u;
+  const tileSize = fontSize * 1.55;
 
   return (
     <AbsoluteFill>
-      <Backdrop brief={brief} intensity={0.9} />
-      {/* exit streaks */}
-      {Array.from({ length: 7 }, (_, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: `${10 + i * 12}%`,
-            top: `${42 + ((i * 37) % 16)}%`,
-            width: width * 0.25,
-            height: 3 * u,
-            background: `linear-gradient(90deg, transparent, ${accent(brief, i)}, transparent)`,
-            transform: `translateX(${(ex - 0.5) * width * 0.8}px) rotate(-8deg)`,
-            opacity: ex * (1 - ex) * 3,
-            filter: `blur(${u}px)`,
-          }}
-        />
-      ))}
+      <Backdrop brief={brief} variant="split" />
       <AbsoluteFill
         style={{
           alignItems: "center",
           justifyContent: "center",
-          padding: `0 ${80 * u}px`,
-          transform: `translateX(${ex * width * 0.15}px) scaleX(${1 + ex * 0.6})`,
-          filter: `blur(${ex * 14 * u}px)`,
-          opacity: 1 - ex,
+          padding: `0 ${70 * u}px`,
+          filter: `blur(${exitP * 18 * u}px)`,
+          opacity: 1 - exitP * 0.75,
+          transform: `scaleX(${1 + exitP * 0.12})`,
         }}
       >
         <div
           style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            columnGap: fontSize * 0.26,
+            rowGap: fontSize * 0.2,
+            maxWidth: maxW,
+            flexWrap: oneLine ? "nowrap" : "wrap",
             fontFamily: FONT,
-            fontSize: size,
-            fontWeight: 700,
-            letterSpacing: -1.5 * u,
-            lineHeight: 1.25,
+            fontSize,
+            fontWeight: 600,
+            letterSpacing: -0.015 * fontSize,
             color: brief.colors.text,
-            textAlign: "center",
-            maxWidth: portrait ? width * 0.86 : width * 0.7,
-            textShadow: `0 0 ${30 * u}px ${alpha(accent(brief), 0.35)}`,
           }}
         >
-          {brief.tagline.slice(0, n)}
-          {cursorOn && (
-            <span style={{ display: "inline-block", verticalAlign: "middle", marginLeft: 10 * u, transform: `translateY(${-4 * u}px)` }}>
-              <Mark brief={brief} size={size * 0.85} rotate={frame * 3} glow={0.4} mono={brief.mark !== "orb"} />
-            </span>
+          {words.map((w, i) => {
+            if (frame < starts[i]) return null;
+            const p = ramp(frame, [starts[i], starts[i] + 5], [0, 1]);
+            return (
+              <span key={i} style={{ opacity: p, filter: `blur(${(1 - p) * 10 * u}px)`, transform: `translateX(${(1 - p) * -14 * u}px)`, display: "inline-block" }}>
+                {w}
+              </span>
+            );
+          })}
+          {tile > 0.01 && (
+            <div style={{ width: tileSize * tile, height: tileSize, perspective: 500 * u, marginLeft: -fontSize * 0.06 }}>
+              <div
+                style={{
+                  width: tileSize,
+                  height: tileSize,
+                  transform: `scale(${tile}) rotateY(${18 + Math.sin(frame / 7) * 8}deg) rotateX(${10 + Math.cos(frame / 9) * 6}deg)`,
+                  transformOrigin: "left center",
+                  borderRadius: tileSize * 0.24,
+                  background: `linear-gradient(145deg, ${mix(brief.colors.bg, "#ffffff", 0.14)}, ${mix(brief.colors.bg, "#000000", 0.3)})`,
+                  border: `${1.5 * u}px solid rgba(255,255,255,0.14)`,
+                  boxShadow: `0 ${10 * u}px ${30 * u}px rgba(0,0,0,0.55), 0 0 ${24 * u}px ${alpha(brief.colors.primary, 0.2)}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Mark brief={brief} size={tileSize * 0.55} tone="white" />
+              </div>
+            </div>
           )}
         </div>
       </AbsoluteFill>

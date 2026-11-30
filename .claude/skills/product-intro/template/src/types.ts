@@ -1,56 +1,64 @@
 export type CodeResult = {
   type: "code";
-  /** Small label in the window title chip, e.g. "AI Code Engine" */
+  /** Label in the window's title chip, e.g. "AI Code Engine" */
   title: string;
-  /** Code lines, typed out one character at a time */
+  /**
+   * Code lines. Blank lines split the code into blocks. The first line of
+   * every block is already on screen; the rest of every block is typed at
+   * the same time (parallel), with the newest characters glowing.
+   */
   lines: string[];
 };
 
 export type ChatResult = {
   type: "chat";
-  /** Small label in the window title chip, e.g. "Siri" */
   title: string;
-  /** Answer text, streamed word by word */
+  /** Streams in under the user's prompt bubble, newest words glowing */
   answer: string;
-  /** Context cards that pop in under the answer */
+  /** Cards typed in parallel with the answer (label shown, text typed) */
   sources: { app: string; text: string }[];
 };
 
 export type MetricsResult = {
   type: "metrics";
   title: string;
-  /** 2-4 KPI tiles that count up */
   stats: { label: string; value: number; prefix?: string; suffix?: string }[];
-  /** Bar values 0..1 for the chart that grows in */
+  /** Bar heights 0..1 */
   bars: number[];
 };
 
 export type Brief = {
-  /** Name shown in the chip above the prompt bar and as the end-card wordmark */
+  /** Brand name exactly as it should be written (chip + end card) */
   brandName: string;
-  /** Text typed into the prompt bar */
+  /** Typed into the prompt bar */
   prompt: string;
-  /** Label on the big call-to-action pill (reference: "Generate") */
+  /** Label of the big call-to-action pill (reference: "Generate") */
   buttonLabel: string;
-  /** Typed in the tagline beat, the mark acts as the cursor */
+  /** Revealed word by word, the logo tile acts as the cursor */
   tagline: string;
-  /** 8-16 short words that float in 3D during the opening beat */
+  /** 10-20 words that fly past the camera in the opening */
   ambientWords: string[];
+  /** "mono" for dev tools (code keywords), "sans" for everything else */
+  ambientFont?: "mono" | "sans";
   result: CodeResult | ChatResult | MetricsResult;
   colors: {
-    /** Page background, keep it near-black */
+    /** Base background, near-black with a tint of the brand */
     bg: string;
     /** Main text color */
     text: string;
-    /** 2-4 brand colors, used for glows, borders, progress and rays */
-    gradient: string[];
+    /** Brand hue: ambient words, glows, fresh text, bottom rim light */
+    primary: string;
+    /** Second hue: sky of the gradients, top rim light, panel border */
+    secondary: string;
+    /** Optional multi-color palette, only used by the built-in "orb" mark */
+    palette?: string[];
   };
-  /** Built-in mark when no logo file is given */
+  /** Built-in mark used when there is no logo file */
   mark: "ring" | "hex" | "orb";
-  /** Optional logo file inside public/, e.g. "logo.svg". Overrides `mark`. */
+  /** Logo file in public/ (white or light version, transparent). Overrides `mark` */
   logoSrc?: string;
-  /** Optional small line under the end-card wordmark (disclaimer, URL, CTA) */
+  /** Small line on the end card (URL, CTA, disclaimer). "" = none */
   footnote?: string;
-  /** Optional soundtrack file inside public/, made by scripts/make_audio.py */
+  /** Soundtrack in public/, made by scripts/make_audio.py. "" = silent */
   audio?: string;
 };

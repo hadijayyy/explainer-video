@@ -1,157 +1,118 @@
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Brief } from "../types";
 import { Backdrop } from "../components/Backdrop";
+import { WordField } from "../components/WordField";
 import { Mark } from "../components/Mark";
 import { PromptBar } from "../components/PromptBar";
-import { FONT, MONO, accent, alpha, ramp, useLayout, easeInOut } from "../theme";
+import { FONT, alpha, ramp, useLayout, easeInOut } from "../theme";
 import { cue } from "../timeline";
 
 /**
- * Beat 1+2: words float toward the camera in 3D depth while glowing shapes
- * drift; the prompt bar fades in and types; then everything else blurs away,
- * the brand chip appears and soft rings pulse around the bar.
+ * 0-4.3s. Camera flies through a cloud of brand words and glass stars. A dot
+ * pops up and stretches into the prompt bar, which types the prompt. Then
+ * the world blurs away: brand chip, brand glow and stadium rings frame the bar.
  */
 export const Ask: React.FC<{ brief: Brief }> = ({ brief }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const { width, height, u, portrait } = useLayout();
-  const t = frame / 30;
 
-  const barIn = cue("promptBarIn", "ask");
+  const dot = cue("barDot", "ask");
+  const growEnd = cue("barGrowEnd", "ask");
   const typeA = cue("promptTypeStart", "ask");
   const typeB = cue("promptTypeEnd", "ask");
   const focus = cue("promptFocus", "ask");
 
-  const focusP = ramp(frame, [focus, focus + 18], [0, 1], easeInOut);
+  const pop = spring({ frame: frame - dot, fps, config: { damping: 12, stiffness: 180 } });
+  const grow = ramp(frame, [dot + 4, growEnd], [0, 1], easeInOut);
   const chars = ramp(frame, [typeA, typeB], [0, brief.prompt.length], (x) => x);
-  const barP = ramp(frame, [barIn, barIn + 14], [0, 1]);
-  const barW = portrait ? width * 0.86 : Math.min(width * 0.46, 900 * u);
+  const fp = ramp(frame, [focus, focus + 12], [0, 1], easeInOut);
+  const after = Math.max(0, frame - focus) / 30;
 
-  // camera dolly: everything slowly scales up
-  const dolly = 1 + t * 0.035;
-
-  const words = Array.from({ length: 64 }, (_, i) => {
-    const w = brief.ambientWords[i % brief.ambientWords.length];
-    const x = (random(`x${i}`) - 0.5) * 1.2;
-    const y = (random(`y${i}`) - 0.5) * 1.1;
-    // depth cycles 0..1 as the camera moves forward
-    const d = (random(`z${i}`) + t * 0.12) % 1;
-    const scale = 0.45 + d * d * 2.4;
-    const blur = Math.max(0, Math.abs(d - 0.5) - 0.15) * 22 * u;
-    const op = Math.min(1, d * 3) * Math.min(1, (1 - d) * 4) * (random(`o${i}`) * 0.35 + 0.65);
-    return { w, x, y, scale, blur, op, i };
-  });
-
-  const shapes = Array.from({ length: 4 }, (_, i) => ({
-    x: (random(`sx${i}`) - 0.5) * 0.9,
-    y: (random(`sy${i}`) - 0.5) * 0.8,
-    s: (60 + random(`ss${i}`) * 90) * u,
-    r: t * (20 + i * 9) * (i % 2 ? 1 : -1),
-  }));
+  const barH = 104 * u;
+  const barW = portrait ? width * 0.88 : width * 0.52;
+  // gentle push-in during the focus hold
+  const push = 1 + after * 0.025;
 
   return (
-    <AbsoluteFill>
-      <Backdrop brief={brief} intensity={1 + focusP * 0.3} />
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Backdrop brief={brief} variant="deep" />
+      {/* brand glow + rings appear behind the bar on focus */}
       <AbsoluteFill
         style={{
-          transform: `scale(${dolly * (1 + focusP * 0.25)})`,
-          filter: `blur(${focusP * 10 * u}px)`,
-          opacity: 1 - focusP * 0.85,
+          opacity: fp,
+          background: `radial-gradient(${portrait ? "75% 22%" : "45% 38%"} at 50% 54%, ${alpha(brief.colors.primary, 0.32)}, transparent 70%), radial-gradient(90% 60% at 50% 0%, ${alpha(brief.colors.secondary, 0.25)}, transparent 70%)`,
         }}
-      >
-        {words.map(({ w, x, y, scale, blur, op, i }) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: width / 2 + x * width * (0.6 + scale * 0.35),
-              top: height / 2 + y * height * (0.6 + scale * 0.3),
-              transform: `translate(-50%, -50%) scale(${scale})`,
-              fontFamily: brief.result.type === "code" ? MONO : FONT,
-              fontSize: 32 * u,
-              fontWeight: brief.result.type === "code" ? 700 : 600,
-              letterSpacing: brief.result.type === "code" ? 0 : -0.5 * u,
-              color: i % 3 === 0 ? accent(brief, i) : alpha(accent(brief, i), 0.75),
-              textShadow: `0 0 ${12 * u}px ${alpha(accent(brief, i), 0.7)}`,
-              filter: `blur(${blur}px)`,
-              opacity: op,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {w}
-          </div>
-        ))}
-        {shapes.map((s, i) => (
-          <div
-            key={`s${i}`}
-            style={{
-              position: "absolute",
-              left: width / 2 + s.x * width,
-              top: height / 2 + s.y * height,
-              transform: `translate(-50%, -50%) rotate(${s.r}deg) rotateX(${s.r * 0.7}deg)`,
-              opacity: 0.85,
-            }}
-          >
-            <Mark brief={brief} size={s.s} glow={0.8} rotate={s.r} builtin />
-          </div>
-        ))}
+      />
+      <AbsoluteFill style={{ transform: `scale(${push})` }}>
+        {[0, 1, 2, 3].map((k) => {
+          const grow2 = ramp(frame, [focus + k * 2, focus + 22 + k * 2], [0.9, 1]);
+          const w = barW + (110 + k * 190) * u * (portrait ? 0.45 : 1);
+          const h = barH + (110 + k * 170) * u;
+          return (
+            <div
+              key={k}
+              style={{
+                position: "absolute",
+                left: width / 2,
+                top: height / 2,
+                width: w,
+                height: h,
+                transform: `translate(-50%, -50%) scale(${grow2})`,
+                borderRadius: h / 2,
+                border: `${2 * u}px solid ${alpha(brief.colors.primary, 0.26 - k * 0.04)}`,
+                boxShadow: `inset 0 0 ${30 * u}px ${alpha(brief.colors.primary, 0.06)}`,
+                opacity: fp,
+              }}
+            />
+          );
+        })}
       </AbsoluteFill>
 
-      {/* focus rings */}
-      {[0, 1, 2].map((k) => {
-        const p = ramp(frame, [focus + 6 + k * 5, focus + 30 + k * 5], [0, 1]);
-        return (
-          <div
-            key={k}
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: "50%",
-              width: barW + (90 + k * 110) * u * p,
-              height: 76 * u * (portrait ? 1.25 : 1) + (90 + k * 110) * u * p,
-              transform: "translate(-50%, -50%)",
-              borderRadius: 999,
-              border: `${1.5 * u}px solid ${alpha(accent(brief, k), 0.35 * (1 - k * 0.25))}`,
-              opacity: p * (1 - k * 0.2),
-              boxShadow: `inset 0 0 ${40 * u}px ${alpha(accent(brief, k), 0.08)}`,
-            }}
-          />
-        );
-      })}
+      <AbsoluteFill
+        style={{
+          opacity: 1 - fp,
+          filter: `blur(${fp * 22 * u}px)`,
+          transform: `scale(${1 + fp * 0.15})`,
+        }}
+      >
+        <WordField brief={brief} />
+      </AbsoluteFill>
 
       {/* brand chip */}
       <div
         style={{
           position: "absolute",
-          left: "50%",
-          top: height / 2 - (portrait ? 100 : 76) * u,
-          transform: `translate(-50%, ${(1 - focusP) * 14 * u}px)`,
-          opacity: focusP,
+          left: width / 2,
+          top: height / 2 - barH * 1.05,
+          transform: `translate(-50%, -50%) scale(${push}) translateY(${(1 - fp) * 12 * u}px)`,
+          opacity: fp,
           display: "flex",
           alignItems: "center",
-          gap: 12 * u,
+          gap: 14 * u,
           fontFamily: FONT,
-          fontSize: 22 * u,
+          fontSize: 40 * u,
           fontWeight: 600,
-          letterSpacing: 1.5 * u,
           color: brief.colors.text,
-          textTransform: "uppercase",
+          whiteSpace: "nowrap",
         }}
       >
-        <Mark brief={brief} size={26 * u} mono />
+        <Mark brief={brief} size={46 * u} tone="white" />
         {brief.brandName}
       </div>
 
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
-        <div
-          style={{
-            opacity: barP,
-            transform: `translateY(${(1 - barP) * 30 * u}px) scale(${0.96 + barP * 0.04 + focusP * 0.04})`,
-          }}
-        >
-          <PromptBar brief={brief} width={barW} u={u} chars={chars} big={portrait} />
-        </div>
-      </AbsoluteFill>
+      <div
+        style={{
+          position: "absolute",
+          left: width / 2,
+          top: height / 2,
+          transform: `translate(-50%, -50%) scale(${push * (0.6 + 0.4 * pop)})`,
+          opacity: Math.min(1, pop * 1.5),
+        }}
+      >
+        <PromptBar brief={brief} width={barW} height={barH} chars={chars} grow={grow} />
+      </div>
     </AbsoluteFill>
   );
 };

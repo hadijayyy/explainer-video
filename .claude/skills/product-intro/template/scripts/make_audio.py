@@ -51,10 +51,10 @@ for i, ch in enumerate(chords):
     env = np.minimum(x / 0.8, 1) * np.minimum(np.maximum(seg + 1.0 - x, 0) / 0.8, 1)
     add(sig * env, i * seg, 0.018)
 
-# --- sub pulse (heartbeat) from the click to the logo
+# --- sub pulse (heartbeat) from the first beat to the logo
 bpm = 120
 beat = 60 / bpm
-t0 = cues["generateClick"]
+t0 = cues["barDot"]
 k = 0
 while t0 + k * beat < cues["logoHit"] - 0.1:
     x = tt(0.35)
@@ -72,7 +72,17 @@ def ticks(a, b, count, gain=0.08):
         sig = bp(rng.standard_normal(len(x)), 2500, 6000) * np.exp(-x * 160)
         add(sig, at + rng.uniform(-0.01, 0.01), gain * rng.uniform(0.6, 1.0), pan=rng.uniform(-0.3, 0.3))
 ticks(cues["promptTypeStart"], cues["promptTypeEnd"], len(brief["prompt"]))
-ticks(cues["taglineTypeStart"], cues["taglineTypeEnd"], len(brief["tagline"]), 0.06)
+ticks(cues["taglineTypeStart"], cues["taglineTypeEnd"], len(brief["tagline"].split()), 0.1)
+
+# --- pop when the prompt dot appears + soft sweep while it grows
+x = tt(0.25)
+add(np.sin(2 * np.pi * (900 - 500 * x / x[-1]) * x) * np.exp(-x * 18), cues["barDot"], 0.12)
+x = tt(cues["barGrowEnd"] - cues["barDot"])
+add(bp(rng.standard_normal(len(x)), 1500, 7000) * np.sin(np.pi * x / x[-1]) ** 2, cues["barDot"], 0.05)
+
+# --- shimmer while the button label reveals
+x = tt(cues["labelRevealEnd"] - cues["labelRevealStart"] + 0.4)
+add(np.sin(2 * np.pi * 2637 * x) * np.exp(-x * 3) * np.sin(2 * np.pi * 9 * x) ** 2, cues["labelRevealStart"], 0.03)
 
 # --- click on Generate
 x = tt(0.08)
@@ -93,9 +103,15 @@ def whoosh(at, gain=0.14):
     sig = bp(rng.standard_normal(len(x)), 400, 5000) * env
     add(sig, at - 0.3, gain, pan=-0.4)
     add(sig[::-1] * 0.5, at - 0.3, gain, pan=0.4)
-for name in ("generate", "loader", "result", "tagline", "logo"):
-    whoosh(scenes[name]["start"])
-whoosh(cues["taglineExit"] + 0.2, 0.18)
+for at in (scenes["generate"]["start"], scenes["loader"]["start"], cues["panelIn"] + 0.15,
+           cues["panelExit"] + 0.25, cues["cursorIn"]):
+    whoosh(at)
+whoosh(cues["taglineExit"] + 0.25, 0.2)
+
+# --- riser from the rays into the logo hit
+a, b = cues["raysIn"] - 0.3, cues["logoHit"]
+x = tt(b - a)
+add(bp(rng.standard_normal(len(x)), 300, 4000) * (x / x[-1]) ** 3, a, 0.16)
 
 # --- logo impact + shimmer
 x = tt(2.5)
