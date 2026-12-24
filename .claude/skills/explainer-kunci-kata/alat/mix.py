@@ -53,5 +53,5 @@ env=sosfiltfilt(butter(1,5,'low',fs=SR,output='sos'),np.abs(V)); duck=1/(1+np.cl
 m=(V*1.0+fx*.34*(.6+.4*duck)+mu*.085*duck)[:N]; m*=.8/np.abs(m).max(); st=np.stack([m,m],1); sf.write(P/'build/mentah.wav',st,SR)
 F='loudnorm=I=-14:TP=-1.5:LRA=9'; r=subprocess.run(['ffmpeg','-hide_banner','-i',P/'build/mentah.wav','-af',F+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(re.search(r'\{[^{}]*\}\s*$',r).group()); (P/'assets').mkdir(exist_ok=True)
-subprocess.run(['ffmpeg','-v','error','-y','-i',P/'build/mentah.wav','-af',f"{F}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}",'-ar','48000',P/'assets/mix.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',P/'build/mentah.wav','-af',f"{F}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']},alimiter=limit=0.76:attack=2:release=60:level=disabled",'-ar','48000',P/'assets/mix.wav'],check=True)
 rasio=20*np.log10(np.sqrt((V[:N]**2).mean())/np.sqrt(((fx*.34+mu*.085)[:N]**2).mean())); print(f'mix.wav: suara {rasio:.1f} dB di atas musik+SFX')
