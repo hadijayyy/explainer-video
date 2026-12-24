@@ -6,7 +6,7 @@ A="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export ALAT="$A" KUNCI_KATA_H
 T="${1:-}"; P="${2:-}"; [ -n "$T" ] && [ -n "$P" ] || { sed -n 2,3p "$0"; exit 2; }; shift 2
 PY="$KUNCI_KATA_HOME/venv/bin/python"; HF="$KUNCI_KATA_HOME/node_modules/.bin/hyperframes"
 suara(){ local py="$PY"; grep -q '"voxcpm"' "$P/naskah.json" && py="$KUNCI_KATA_HOME/venv-vox/bin/python"; "$py" "$A/suara.py" "$P" 2>&1 | grep -E "^(vo |RAGU|Traceback|[A-Za-z]*Error)|File \"" ; test "${PIPESTATUS[0]}" = 0; }
-susun(){ node "$P/build.mjs" && "$PY" "$A/mix.py" "$P" && node "$A/lint.mjs" "$P"; }
+susun(){ node "$P/build.mjs" && "$PY" "$A/mix.py" "$P" && node "$A/lint.mjs" "$P" && { ! grep -q 'id="foto' "$P/index.html" || [ ! -d "$P/build/frame3d" ] || "$PY" "$A/kedip.py" "$P"; }; }
 render(){ mkdir -p "$P/out"; local o="$P/out/$(basename "$(cd "$P" && pwd)").mp4"; "$HF" render "$P" -o "$o" -f 30 -q high -w "${PEKERJA:-3}" --quiet
   # pakai mix.wav apa adanya: HyperFrames menurunkan volume kalau puncaknya lewat
   ffmpeg -v error -y -i "$o" -i "$P/assets/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest "$P/build/akhir.mp4" && mv "$P/build/akhir.mp4" "$o"; hasil "$o"; }
