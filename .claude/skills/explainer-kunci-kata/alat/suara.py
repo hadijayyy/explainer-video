@@ -94,6 +94,12 @@ def baris(L):
 potongan=[]; semua=[]; t=0; ragu=[]
 for L in N['baris']:
     x,m,tulis=baris(L)
+    # jeda di dalam baris yang kelewat panjang dipotong dari tengah
+    for a,b in zip(m['kata'],m['kata'][1:]):
+        g=b['start']-a['end']
+        if g>.75:
+            c=int((a['end']+g/2)*SR); n=int((g-.6)*SR/2); x=np.concatenate([x[:c-n],x[c+n:]]); i=m['kata'].index(b)
+            for k in m['kata'][i:]: k['start']-=2*n/SR; k['end']-=2*n/SR
     for w in m['kata']: semua.append(dict(text=w['text'],start=round(t+w['start'],3),end=round(t+w['end'],3),baris=L['id']))
     if m['salah']>.08: ragu.append((L['id'],round(m['salah'],2),tulis,m['dengar']))
     j=L.get('jeda',.24); potongan+= [x,np.zeros(int(j*SR))]; t+=(len(x)+int(j*SR))/SR
