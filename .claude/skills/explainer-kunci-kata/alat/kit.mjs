@@ -46,7 +46,7 @@ export function kit(P,{fps=30,V0=.3,judul='Explainer',merek='',warna={}}={}){
       const coba=(i,sisa,acc)=>{if(sisa==1){const c=[...acc,f.slice(i)],skor=Math.max(...c.map(len));if(!best||skor<best[0])best=[skor,c];return}for(let j=i+1;j<=f.length-sisa+1;j++)coba(j,sisa-1,[...acc,f.slice(i,j)])};coba(0,n,[]);G.push(...best[1]);f=[]};
     W.forEach((w,i)=>{if(f.length&&f[0].baris!=w.baris)bagi();f.push(w);const nx=W[i+1];if(/[.,?:!]$/.test(w.text)&&!(f.length<2&&nx?.baris==w.baris))bagi()});bagi();
     return G.map((g,i)=>{const a=g[0].start-.04,b=Math.min(G[i+1]?G[i+1][0].start-.04:TOTAL,g.at(-1).end+.6);g.forEach(w=>js.push(`tl.set("#k${w.i}",{color:'var(--aktif)'},${fr(w.start)});`));
-      return `<div id="cap-${i}" class="clip cap" style="--n:${len(g)}" data-start="${fr(a)}" data-duration="${+(fr(b)-fr(a)-.01).toFixed(4)}" data-track-index="8"><span>${g.map(w=>`<b id="k${w.i}">${w.text}</b>`).join(' ')}</span></div>`}).join('\n')};
+      return `<div id="cap-${i}" class="clip cap" style="--n:${len(g)}" data-start="${+Math.max(0,fr(a)-.015).toFixed(4)}" data-duration="${+(fr(b)-Math.max(.015,fr(a))).toFixed(4)}" data-track-index="8"><span>${g.map(w=>`<b id="k${w.i}">${w.text}</b>`).join(' ')}</span></div>`}).join('\n')};
   const tulis=({css='',lapis='',jsTambahan='',musik=[]})=>{const cap=caption(); const v=Object.entries(warna).map(([k,v])=>`--${k}:${v}`).join(';');
     const doc=`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${judul}</title><style>:root{${v}}${css}</style><script src="assets/gsap.min.js"></script></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
