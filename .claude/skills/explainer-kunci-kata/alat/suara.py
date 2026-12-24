@@ -86,7 +86,7 @@ def baris(L):
             x=potong(np.asarray(w,dtype='float64').squeeze()); h=asr(x)
             salah=min(jarak(norm(h),norm(tulis)),jarak(norm(h),norm(ucap)))/max(1,len(norm(tulis)))
             if best is None or salah<best[0]: best=(salah,x,h)
-            if salah==0: break
+            if salah<=(.04 if VOX else 0): break   # VoxCPM lambat; selisih kecil biasanya cuma ejaan (nggak/enggak)
         salah,x,h=best; pot=[p for _,u in kata for p in u.split()]; w=fa(x,pot); i=0; ws=[]
         for t,u in kata: n=len(u.split()); ws.append(dict(text=t,start=w[i][0],end=w[i+n-1][1])); i+=n
         sf.write(fw,x,SR); fj.write_text(json.dumps(dict(salah=salah,dengar=h,kata=ws)))
