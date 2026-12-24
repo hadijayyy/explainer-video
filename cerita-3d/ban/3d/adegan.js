@@ -33,7 +33,7 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,kotak,grup,sil,bola,M,m
  {a:a('b1','biarin'),isi:[tl,mb],jauh:1.8,cam:[3.2,1.5,4.6],ke:[2.8,1.3,4.0],lihat:[0,.6,0],f:(t,k)=>lari(t,16-k*4,{pecah:1})},
  {a:a('c1'),...PC,cam:[-.4,1.7,2.0],ke:[-.2,1.5,1.7],f:t=>{const g=pedal('r','#e5402f'),k=u(t,w('c1','rem'),.2);g.rotation.x=k*.12;sep.position.set(0,.5+(1-k)*.3,.05+(1-k)*.25)}},
  {a:a('c1','bebannya'),isi:[tl,mb,as],jauh:2.1,cam:[3.4,1.0,3.4],ke:[3.0,.9,3.0],lihat:[0,.6,.4],f:(t,k,dt)=>{lari(t,14,{pecah:1,ry:-.5*io(k)});mb.g.rotation.x=.07*eo(cl(k*3));mb.rem.forEach(q=>q.material.emissiveIntensity=2.5);W.asap(aw,t,w('c1')-1,.8,.2,.6,{sebar:1.2})}},
- {a:a('d1'),...PC,cam:[-.7,1.7,2.0],ke:[-.5,1.5,1.7],lihat:[-.2,.5,-.35],f:t=>{const g=pedal('k','#e5402f');g.rotation.x=0;sep.position.set(-.55,.95+Math.sin(t*3)*.03,.3)}},
+ {a:a('d1'),...PC,cam:[-.9,1.7,2.3],ke:[-.75,1.5,2.0],lihat:[-.45,.55,.15],f:t=>{const g=pedal('k','#e5402f');g.rotation.x=0;sep.position.set(-.55,.95+Math.sin(t*3)*.03,.3)}},
  {a:a('d2'),isi:[tl,mb],jauh:1.9,cam:[2.2,1.3,-4.6],ke:[1.8,1.2,-4.0],lihat:[0,.7,1],f:t=>{lari(t,26,{pecah:1});W.goyang=.014}},
  {a:a('e1'),isi:[tl,mb],jauh:1.6,cam:[-1.2,3.0,-5.6],ke:[-.4,2.6,-5.0],lihat:[2.2,.6,1.2],f:(t,k,dt)=>{lari(0,0,{pecah:1,x:io(k)*3.9,ry:.22*Math.sin(k*3.1),hz:0});tl.maju(dt*9-k*k*4);mb.putar((dt*9-k*k*4)/.33);mb.rem.forEach(q=>q.material.emissiveIntensity=Math.sin(t*8)>0?2.5:.3)}},
  {a:a('e2'),isi:[tl,mb],jauh:1.5,cam:[1.2,1.5,-5.4],ke:[1.5,1.4,-4.8],lihat:[3.6,.7,0],f:t=>{lari(0,0,{pecah:1,x:3.9,hz:1});mb.hazard(t,1)}},
