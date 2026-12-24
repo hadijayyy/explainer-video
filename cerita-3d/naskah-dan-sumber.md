@@ -334,7 +334,7 @@ Sumber:
 >
 > Kalau nyokap lo bingung, ajarin satu kalimat ini.
 >
-> Sebentar ya, saya telepon anak saya dulu.
+> Tunggu sebentar. Saya telepon anak saya dulu.
 >
 > Kalau dia maksa bayar sekarang juga, tutup pintunya.
 >

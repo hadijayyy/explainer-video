@@ -18,7 +18,7 @@
   {"id": "c2", "teks": "Dua. Suruh tunggu, terus telepon lo. Lo cek pesanannya di aplikasi.", "jeda": 0.22},
   {"id": "c3", "teks": "Tiga. Nggak ada pesanannya? Tolak baik-baik.", "jeda": 0.22},
   {"id": "d1", "teks": "Kalau nyokap lo bingung, ajarin satu kalimat ini.", "jeda": 0.22},
-  {"id": "d2", "teks": "Sebentar ya, saya telepon anak saya dulu.", "jeda": 0.22},
+  {"id": "d2", "teks": "Tunggu sebentar. Saya telepon anak saya dulu.", "jeda": 0.22},
   {"id": "d3", "teks": "Kalau dia maksa bayar sekarang juga, tutup pintunya.", "jeda": 0.22},
   {"id": "e1", "teks": "Udah telanjur transfer? Hubungi bank lo, terus lapor ke Indonesia Anti {Scam|skem} Centre.", "jeda": 0.22},
   {"id": "z1", "teks": "Kirim ke grup keluarga lo sekarang. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
