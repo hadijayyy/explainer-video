@@ -28,4 +28,6 @@ K.kata.slice(1).forEach((w,i)=>{const g=w.start-K.kata[i].end;if(g>.75)salah.pus
 // 8. render harus deterministik + aset lokal
 for(const x of ['Math.random','Date.now','setTimeout','requestAnimationFrame','repeat:-1']) if(H.includes(x)||src.includes(x)) salah.push(`${x} bikin hasil render tidak konsisten`);
 for(const m of H.matchAll(/(?:src|href)="([^"#]+)"/g)) if(/^https?:/.test(m[1])) salah.push(`aset online: ${m[1]}`); else if(!fs.existsSync(path.join(P,m[1]))) salah.push(`aset hilang: ${m[1]}`);
+// 9. caption lama tidak boleh ikut tampil di frame pertama caption baru
+{const C=[...H.matchAll(/id="(cap-\d+)"[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"/g)].map(m=>[m[1],+m[2],+m[2]+ +m[3]]);const d=C.slice(1).filter((c,i)=>C[i][2]>Math.round(c[1]*30)/30-.002);if(d.length)salah.push(`${d.length} caption numpuk satu frame, pertama di ${f(d[0][1])}`)}
 salah.forEach(x=>console.log('✗',x)); hati.forEach(x=>console.log('!',x)); console.log(salah.length?`${salah.length} masalah`:`lint bersih: ${B.length} adegan, ${f(R.total)} dtk`); process.exit(salah.length?1:0);
