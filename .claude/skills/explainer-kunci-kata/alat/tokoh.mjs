@@ -1,5 +1,5 @@
-// "Mbak Cek": presenter SVG orisinal. pose: 'diam' | 'tunjuk' | 'telepon' | 'hp' | 'jempol'. Ganti warna lewat opsi.
-export function tokoh(id,{pose='diam',hijab='#1f6f61',hijab2='#175548',baju='#d8623a',kulit='#d79a73',garis='#1f1a17'}={}){
+// Presenter SVG orisinal. tipe: 'hijab' ("Mbak Cek") | 'kacamata' (cowok berkacamata). pose: 'diam' | 'tunjuk' | 'telepon' | 'hp' | 'jempol'. Ganti warna lewat opsi.
+export function tokoh(id,{tipe='hijab',pose='diam',rambut='#231c1c',hijab='#1f6f61',hijab2='#175548',baju='#d8623a',kulit='#d79a73',garis='#1f1a17'}={}){
   const G=`stroke="${garis}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
   const lengan=(d,x=0)=>`<path d="${d}" fill="none" stroke="${garis}" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${baju}" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>`;
   const jari=(x,y,r,isi)=>`<g transform="translate(${x} ${y}) rotate(${r})">${isi}</g>`;
@@ -14,14 +14,21 @@ export function tokoh(id,{pose='diam',hijab='#1f6f61',hijab2='#175548',baju='#d8
   return `<svg id="${id}" class="tokoh" viewBox="-60 0 720 820" xmlns="http://www.w3.org/2000/svg">
 <path d="M70 830 Q80 650 215 610 L385 610 Q520 650 530 830 Z" fill="${baju}" ${G}/>
 <g id="${id}-kepala">
-<path d="M300 60 C120 60 84 210 96 350 C102 470 130 560 96 640 Q300 760 504 640 C470 560 498 470 504 350 C516 210 480 60 300 60Z" fill="${hijab}" ${G}/>
+${tipe=='kacamata'?`<path d="M236 470 V600 Q300 668 364 600 V470Z" fill="${kulit}" ${G}/><path d="M240 520 Q300 566 360 520 V500 H240Z" fill="${garis}" opacity=".16"/>
+<path d="M208 606 L236 572 Q300 660 364 572 L392 606 L346 690 L300 640 L254 690Z" fill="#fffaf0" ${G}/>
+<ellipse cx="158" cy="346" rx="30" ry="42" fill="${kulit}" ${G}/><ellipse cx="442" cy="346" rx="30" ry="42" fill="${kulit}" ${G}/>
+<path d="M300 130 C190 130 160 220 164 330 C168 450 236 516 300 516 C364 516 432 450 436 330 C440 220 410 130 300 130Z" fill="${kulit}" ${G}/>
+<path d="M156 316 C128 220 142 128 216 104 C240 58 330 44 372 76 C446 78 480 160 446 316 C440 280 436 254 420 226 C372 236 330 220 306 192 C286 222 226 236 186 226 C168 254 160 280 156 316Z" fill="${rambut}" ${G}/>
+<path d="M214 134 Q262 92 330 104 M352 112 Q396 122 414 160" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+`:`<path d="M300 60 C120 60 84 210 96 350 C102 470 130 560 96 640 Q300 760 504 640 C470 560 498 470 504 350 C516 210 480 60 300 60Z" fill="${hijab}" ${G}/>
 <path d="M150 560 Q290 680 440 566 M118 632 Q270 716 420 660" fill="none" stroke="${hijab2}" stroke-width="12" stroke-linecap="round"/>
 <path d="M300 140 C182 140 158 240 164 330 C172 446 236 500 300 500 C364 500 428 446 436 330 C442 240 418 140 300 140Z" fill="${kulit}" ${G}/>
 <path d="M170 262 C190 170 246 150 300 150 C354 150 410 170 430 262 C396 206 350 190 300 190 C250 190 204 206 170 262Z" fill="${hijab2}"/>
-<ellipse cx="206" cy="392" rx="28" ry="17" fill="#e2725b" opacity=".55"/><ellipse cx="394" cy="392" rx="28" ry="17" fill="#e2725b" opacity=".55"/>
-<path d="M204 262 Q232 242 262 258 M338 258 Q368 242 396 262" fill="none" stroke="${garis}" stroke-width="13" stroke-linecap="round"/>
+`}<ellipse cx="206" cy="392" rx="28" ry="17" fill="#e2725b" opacity=".55"/><ellipse cx="394" cy="392" rx="28" ry="17" fill="#e2725b" opacity=".55"/>
+<path ${tipe=='kacamata'?'transform="translate(0 -8)"':''} d="M204 262 Q232 242 262 258 M338 258 Q368 242 396 262" fill="none" stroke="${garis}" stroke-width="13" stroke-linecap="round"/>
 <g id="${id}-buka"><ellipse cx="236" cy="326" rx="33" ry="39" fill="#fffdf6" ${G} stroke-width="7"/><ellipse cx="364" cy="326" rx="33" ry="39" fill="#fffdf6" ${G} stroke-width="7"/><circle cx="240" cy="330" r="18" fill="${garis}"/><circle cx="360" cy="330" r="18" fill="${garis}"/><circle cx="247" cy="322" r="6" fill="#fff"/><circle cx="367" cy="322" r="6" fill="#fff"/></g>
 <g id="${id}-tutup"><path d="M204 330 Q236 352 268 330 M332 330 Q364 352 396 330" fill="none" stroke="${garis}" stroke-width="10" stroke-linecap="round"/></g>
+${tipe=='kacamata'?`<g fill="#fff" fill-opacity=".16" stroke="${garis}" stroke-width="12" stroke-linejoin="round"><rect x="182" y="274" width="104" height="100" rx="34"/><rect x="314" y="274" width="104" height="100" rx="34"/><path d="M286 314 Q300 302 314 314 M182 308 L160 300 M418 308 L440 300" fill="none" stroke-linecap="round"/></g>`:''}
 <path d="M294 366 Q306 380 316 368" fill="none" stroke="${garis}" stroke-width="8" stroke-linecap="round"/>
 <path id="${id}-m0" d="M262 424 Q300 450 338 424" fill="none" stroke="${garis}" stroke-width="10" stroke-linecap="round"/>
 <path id="${id}-m1" d="M272 420 Q300 412 328 420 Q322 444 300 444 Q278 444 272 420Z" fill="#6d1518" ${G} stroke-width="7"/>
