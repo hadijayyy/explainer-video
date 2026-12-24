@@ -1,8 +1,8 @@
 // Edit teks di sini, adegan 3D di 3d/adegan.js, kalimat di naskah.json. index.html itu hasil build.
 import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
 const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
-const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,bunyi}=cerita(P,{judul:'Motor bekas 8 juta yang jadi 12 juta',handle:'@ryanhadiii'});
-besar('ONGKOS OJEK',t('h1')+.05,t('h1','lo'),{z:128,y:250}); pil('NAIK LAGI',t('h1','makin'),t('h1','lo'),{c:'merah',y:400,z:70});
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,bunyi,hook,janji}=cerita(P,{judul:'Motor bekas 8 juta yang jadi 12 juta',handle:'@ryanhadiii'});
+hook('MOTOR Rp8 JUTA','JADI Rp12 JUTA',t('h2')-.06); janji('3 cek biar nggak kejadian, di akhir',t('h3')+.1,t('a1')-.06);
 besar('BELI MOTOR!',t('h1','beli')-.15,t('h2')-.05,{z:136,y:250,c:'#ffc531'}); pil('Murah.',t('h2','murah'),t('h3')-.05,{c:'emas',y:240,z:84});
 balon('Tinggal pakai, Bang. Siap touring!',t('h3')+.05,t('a1')-.06,{x:70,y:300,W:620,ekor:'kiri'});
 uang(8e6,t('a1'),t('s1')-.06,[[t('a2','habis'),4e5,'+Rp400 rb'],[t('b2','habis'),3e5,'+Rp300 rb'],[t('c2','habis'),2e5,'+Rp200 rb'],[t('d2','habis'),5e5,'+Rp500 rb'],[t('e2','habis'),9e5,'+Rp900 rb'],[t('f1','habis'),17e5,'+Rp1,7 jt']],{label:'TOTAL KELUAR'});
@@ -15,4 +15,4 @@ sumber('Cerita dan harga ilustrasi',t('g1'),t('s1')-.06);
 foto(t('s1')-.06,t('s2')-.06); besar('SEBELUM BAYAR',t('s1','sebelum'),t('s2')-.06,{y:240,z:124,c:'#ffc531'}); pil('3 hal ini dulu',t('s1','tiga'),t('s2')-.06,{c:'krem',y:380,z:64});
 langkah(1,'Nyalain mesin dingin',t('s2'),t('s3')-.06,{y:240}); langkah(2,'Cek pajaknya',t('s3'),t('s4')-.06,{y:240}); langkah(3,'Bengkel pilihan lo',t('s4'),t('z1')-.06,{y:240});
 pil('Mesin panas bisa nutupin penyakit',t('s2','mesinnya')+.1,t('s3')-.06,{y:400,z:48}); pil('bukan pilihan penjual',t('s4','bukan'),t('z1')-.06,{c:'merah',y:400,z:58});
-penutup('SIMPAN DULU'); selesai();
+penutup('SEBELUM BELI MOTOR BEKAS',0,{cek:['Nyalain pas mesin dingin','Cek pajak sebelum transfer','Bengkel pilihan lo sendiri']}); selesai();

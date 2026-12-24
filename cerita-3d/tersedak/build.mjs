@@ -1,7 +1,7 @@
 import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
 const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
-const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda}=cerita(P,{judul:'Anak tersedak dan diem',handle:'@ryanhadiii'});
-const E=-.06; besar('DIEM.',t('h1','diem')-.03,t('h2')+E,{y:240,z:200,c:'#ff5a45'}); [['Nggak batuk','batuk'],['Nggak nangis','nangis'],['Nggak bersuara','suara']].forEach(([a,k],i)=>pil(a,t('h2',k)-.35,t('h3')+E,{c:'merah',y:i==0?230:230+i*106,z:58}));
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda,hook,janji}=cerita(P,{judul:'Anak tersedak dan diem',handle:'@ryanhadiii'});
+const E=-.06; hook('ANAK TERSEDAK','ITU DIEM',t('h1','diem')+E); besar('DIEM.',t('h1','diem')-.03,t('h2')+E,{y:240,z:200,c:'#ff5a45'}); [['Nggak batuk','batuk'],['Nggak nangis','nangis'],['Nggak bersuara','suara']].forEach(([a,k],i)=>pil(a,t('h2',k)-.35,t('h3')+E,{c:'merah',y:i==0?230:230+i*106,z:58}));
 foto(t('h3')+E,t('a1')+E); besar('DIEM = BAHAYA',t('h3')+.1,t('h3','refleks')-.1,{y:240,z:116,c:'#ff5a45'}); pil('refleks ini bikin makin parah',t('h3','refleks'),t('a1')+E,{c:'krem',y:250,z:56});
 pil('JARI MASUK, DIKOREK',t('a1','jari'),t('a1','jangan')-.05,{y:250,z:60}); stempel('JANGAN',t('a1','jangan'),t('a1','makanannya')+E,{y:260,z:130}); pil('KEDORONG MAKIN DALAM',t('a1','makanannya')+.05,t('a2')+E,{c:'merah',y:250,z:58});
 pil('MASIH BATUK KENCENG?',t('a2')+.05,t('a2','biarin')-.05,{c:'emas',y:250,z:58}); pil('BIARIN BATUK, TEMENIN',t('a2','biarin'),t('a3')+E,{c:'hijau',y:250,z:58}); pil('BATUK NGGAK BUNYI?',t('a3')+.05,t('a3','teriak')-.05,{c:'merah',y:250,z:58}); besar('TOLONG!',t('a3','teriak')-.02,t('b1')+E,{y:240,z:160,c:'#ff5a45'});
@@ -9,4 +9,4 @@ pil('ANAK 1 TAHUN KE ATAS',t('b1')+.05,t('b1','condongin')-.05,{c:'emas',y:250,z
 pil('BAYI DI BAWAH 1 TAHUN',t('c1')+.05,t('c2')+E,{c:'emas',y:240,z:58}); stempel('JANGAN TEKAN PERUT',t('c1','jangan'),t('c2')+E,{y:1010,z:78}); pil('KEPALA LEBIH RENDAH',t('c2')+.1,t('c2','lima')+E,{c:'krem',y:250,z:58}); besar('5x PUNGGUNG',t('c2','lima'),t('c2','balik')+E,{y:240,z:128,c:'#ffc531'}); besar('5x DADA',t('c2','balik'),t('d1')+E,{y:240,z:150,c:'#ffc531'}); sumber('NHS · pedoman AHA 2025',t('c1'),t('d1')+E);
 pil('NGGAK SADAR?',t('d1')+.05,t('d1','terus')+E,{c:'merah',y:205,z:60}); besar('PIJAT JANTUNG',t('d1','terus'),t('d2')+E,{y:240,z:118,c:'#ff5a45'}); pil('TETAP KE DOKTER',t('d2','tetap')-.1,t('e1')+E,{c:'hijau',y:250,z:62});
 foto(t('e1')+E,t('z1')+E); pil('BUKAN PENGGANTI PELATIHAN',t('e1')+.1,t('e1','tapi')-.05,{c:'krem',y:250,z:54}); besar('SIMPAN DULU',t('e1','simpan')-.1,t('z1')+E,{y:240,z:130,c:'#ffc531'});
-penutup('KIRIM KE PENGASUHNYA'); selesai();
+penutup('ANAK TERSEDAK (1 TAHUN +)',0,{cek:['Batuk kenceng? Biarin, temenin','5x pukul punggung','5x tarik perut dari belakang','Nggak sadar? Telepon 119']}); selesai();

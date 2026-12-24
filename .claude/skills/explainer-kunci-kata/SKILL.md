@@ -55,6 +55,8 @@ $A/buat.sh susun cerita-3d/baru && $A/buat.sh render cerita-3d/baru
 - `film([{a,isi,cam,ke,lihat,cahaya,jauh,f}])`: `a` diambil dari kata (`w('h1','ban')`). Potongan lebih dari 3 detik dipecah otomatis ke sudut lain; `utuh:1` mematikannya. `foto:1` = layar diisi foto presenter.
 - Teks menempati y 200-480 dan 930-1230, caption di sekitar 1290. Kalau wajah tertutup, naikkan `jauh` (1.6-1.9).
 - Jalan raya Indonesia: setir di kanan, bahu jalan di kiri (kiri = +x karena kendaraan menghadap +z).
+- Tiga hal wajib di tiap video: `hook('MOTOR Rp8 JUTA','JADI Rp12 JUTA',sampai)` terbaca dari frame 0; `janji('3 cek ..., di akhir',a,b)` di 10 detik pertama kalau solusinya datang belakangan; `penutup('JUDUL',0,{cek:[...]})` menutup dengan ceklis yang bisa di-screenshot.
+- Framing dasar per video: `film([...],{geser:-.07})`. Render ulang sebagian: `buat.sh dunia <proyek> --ulang 31,34`.
 - `lint` untuk seri ini: jarak antar perubahan maksimal 3 detik, potongan minimal 0,35 detik.
 - Belajar dari kreator lain berarti meniru ritme dan struktur, bukan klip, kalimat, atau tokohnya.
 
