@@ -1,0 +1,90 @@
+---
+name: explainer-kunci-kata
+description: Bikin video explainer 9:16 (60-120 detik) dari kode dengan voice-over Indonesia gratis, animasi yang terkunci ke tiap kata, presenter kartun, hook 3D Three.js, dan lint retensi yang menggagalkan build. Alatnya sudah jadi dan bisa langsung dijalankan. Pakai saat user minta "bikin video explainer", "video tips", "video edukasi", "reel dari topik X", "workflow video $1", atau mau revisi video yang dibuat dengan skill ini (ganti kalimat, kepanjangan, hook lemah).
+---
+
+# Explainer kunci kata
+
+Video = halaman HTML dengan timeline, dirender HyperFrames jadi MP4 1080x1920. Suara dibuat dulu, lalu waktu tiap kata jadi timeline. Tidak ada angka detik yang diketik. Render ulang gratis.
+
+Contoh jadi: `apk-reel/` di repo ini (hook 3D, 24 adegan, 78 detik). Baca `apk-reel/build.mjs` sebelum menulis adegan.
+Metodenya diadaptasi dari artikel Hanif (@hanifproduktif), kodenya ditulis sendiri. Tiru metodenya, jangan script, karakter, atau warna kreator lain.
+
+## Tanya dulu
+
+Topik, suara, jenis hook, dan gaya visual, kalau belum disebut. Tanya sebelum memakai apa pun yang berbayar (kredit ElevenLabs, footage AI).
+
+## Perintah
+
+```bash
+A=.claude/skills/explainer-kunci-kata/alat
+$A/setup.sh                 # sekali saja, sekitar 3 GB (torch, model suara, HyperFrames)
+$A/buat.sh baru  video-x    # proyek baru dari template
+$A/buat.sh suara video-x    # naskah.json -> suara + waktu tiap kata
+$A/buat.sh susun video-x    # build.mjs -> index.html, mix audio, lint
+$A/buat.sh intip video-x 3.2,8,14   # screenshot detik tertentu TANPA render; tanpa daftar = tiap adegan
+$A/buat.sh cek   video-x    # pemeriksaan bawaan HyperFrames
+$A/buat.sh render video-x   # MP4 + ukuran suara + lembar kontak
+```
+
+Periksa dari yang paling murah: susun, intip, cek, baru render. `render` dan `hook` makan beberapa menit: jalankan sebagai tugas latar dari alat Bash, bukan dengan `nohup … &`, karena HyperFrames berhenti kalau proses induknya selesai.
+
+## Urutan kerja
+
+**1. Riset.** Cek tiap klaim ke sumber asli dan cari aturan terbaru yang bisa membuat tipsnya basi. Nama menu HP dicocokkan dengan dokumentasi resmi. Klaim yang tidak terbukti dibuang. Simpan daftar sumber di README proyek.
+
+**2. Naskah** (`naskah.json`). Satu kalimat per baris: `id`, `teks`, `jeda`.
+- Hook menaruh penonton di dalam masalah, tanpa "di video ini". Lalu janji jumlah langkah, 3-4 langkah bernomor, rekap, satu ajakan.
+- Sekitar 2,5 kata per detik. Maksimal 2:59. Kalau kepanjangan, potong langkah. Jangan percepat suara.
+- Singkatan ditulis `{OTP|o te pe}`: kiri tampil di caption, kanan dibaca. Kata Inggris yang salah baca juga: `{install|instal}`.
+- `jeda`: .16 dalam satu ide, .26 antar kalimat, .42 sebelum langkah baru.
+
+**3. Suara.** Default Supertonic 3 (gratis, CPU, F1-F5 dan M1-M5). Tiap baris ditranskrip balik. Baris `RAGU` berarti transkripnya beda: ubah ejaan ucapannya, atau tambah `"ulang":1` untuk take baru. Rekaman tiap baris disimpan di `suara/` dan ikut di-commit (TTS tidak pernah menghasilkan take yang sama dua kali), jadi mengganti satu kalimat cuma membuat ulang kalimat itu.
+
+**4. Rencana adegan sebelum kode.** Satu baris tabel per adegan: tugasnya, satu visual utama, framing, kata pemicu.
+
+| Isi kalimat | Visual |
+|---|---|
+| Ancaman yang menimpa penonton | adegan 3D atau footage, jangan ikon |
+| Aplikasi, menu, layar | screenshot asli. Kalau tidak ada, ilustrasi yang jelas-jelas kartun dan diberi tulisan "ilustrasi" |
+| Perasaan atau konsep | gambar, teks besar, tokoh |
+
+**5. Adegan** (`build.mjs`).
+
+```js
+beat('b4', t('b4')-.08, t('b5')-.08, {framing:'objek', latar:'kertas', isi:`<div id="b4-m">MATI</div>`}, b=>{
+  b.slam('#b4-m', t('b4','mati'));          // mendarat tepat saat "mati" diucapkan
+});
+b.angka('#n','d7','delapan','80%')          // angka di layar wajib lewat ini
+```
+- `t('baris','awalan kata')`: kata yang tidak ada langsung menggagalkan build.
+- Gerakan: `slam` kata kunci, `pop` kartu/ikon, `masuk` teks, `gores` garis (`pathLength="1"`), `ke` ubah elemen, `guncang`.
+- SFX: wus dum dung pop tik ketik klik gores pasang gigit sedot koin. Musik: `tegang`, `jalan`.
+- Latar: kertas, merah, hijau, emas, tinta, bening (di atas video hook).
+- Tokoh: `tokoh('mb1',{pose})` + `tokoh:'mb1'` di opsi beat. Pose: diam, tunjuk, jempol, hp, telepon. Mulut dan kedipan otomatis. Warna bisa diganti.
+- Area isi y 170-1400. Pita y 1440 ke bawah untuk caption, karena bagian paling bawah tertutup tombol Reels/TikTok.
+- Jangan pasang CSS `transform` di elemen yang dianimasikan. GSAP menimpanya. Bungkus dengan div luar.
+- Font-nya lebar: 13 huruf muat di 128px, 8 huruf di 196px. `intip` melaporkan teks yang keluar layar.
+
+**6. Hook 3D** (opsional, `hook/`). Halaman Three.js dengan `window.siap` dan `window.gambar(t)`, murni fungsi `t`, membaca `build/kata.json` supaya ikut kata.
+```bash
+$A/buat.sh hook video-x hook/index.html x 1 --cek 0,0.5,2.4,4.1       # -> build/cek3d.jpg
+$A/buat.sh hook video-x hook/index.html assets/hook.mp4 11.02         # penuh, sekitar 0,4 dtk per frame
+```
+Harus ada yang bergerak di detik pertama. Isi penting jangan di y 1488-1590 (caption). Kalau naskah hook berubah, hook wajib dirender ulang.
+
+**7. Lint** menggagalkan build kalau: lebih dari 1,6 detik tanpa visual baru, adegan kosong di awal, adegan lebih dari 7 detik, framing sama berurutan, tokoh di 2 detik pertama, angka tidak diucapkan, elemen animasi tidak ada, durasi lewat 2:59, aset online atau hilang. Perbaiki adegannya, jangan longgarkan aturannya.
+
+**8. Lihat hasilnya.** `render` otomatis mencari area kosong. Tetap buka `build/lembar.jpg` (satu frame per detik) dan beberapa frame ukuran penuh. Render yang sukses belum berarti gambarnya benar. Target -14 LUFS, puncak di bawah -1 dBTP.
+
+## Revisi
+
+| Permintaan | Lakukan |
+|---|---|
+| Ganti kalimat | ubah satu baris naskah, lalu `suara`, `susun`, `render` |
+| Kepanjangan | kecilkan `jeda`, lalu potong isi. Jangan ubah `kecepatan` |
+| Visual telat atau kecepatan | ganti kata pemicunya, bukan menambah angka detik |
+
+## Laporan ke user
+
+Sebutkan durasi, suara, biaya, sumber fakta, dan apa yang tidak bisa dicek. Claude tidak bisa mendengar: minta user mengecek intonasi, pelafalan, dan volume musik. Ingatkan label konten AI saat posting. Jangan posting tanpa izin.
