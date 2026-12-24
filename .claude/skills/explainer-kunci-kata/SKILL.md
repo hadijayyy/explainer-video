@@ -7,7 +7,7 @@ description: Bikin video explainer 9:16 (60-120 detik) dari kode dengan voice-ov
 
 Video = halaman HTML dengan timeline, dirender HyperFrames jadi MP4 1080x1920. Suara dibuat dulu, lalu waktu tiap kata jadi timeline. Tidak ada angka detik yang diketik. Render ulang gratis.
 
-Contoh jadi: `apk-reel/` di repo ini (hook 3D, 24 adegan, 78 detik). Baca `apk-reel/build.mjs` sebelum menulis adegan.
+Contoh jadi: `apk-reel/` (presenter kartun) dan seri `hujan-reel/`, `hotel-reel/`, `kloning-reel/`, `hoaks-reel/`, `rumah-reel/` (presenter foto, pakai `alat/seri.mjs`). Baca salah satu `build.mjs` sebelum menulis adegan.
 Metodenya diadaptasi dari artikel Hanif (@hanifproduktif), kodenya ditulis sendiri. Tiru metodenya, jangan script, karakter, atau warna kreator lain.
 
 ## Tanya dulu
@@ -29,6 +29,13 @@ $A/buat.sh render video-x   # MP4 + ukuran suara + lembar kontak
 
 Periksa dari yang paling murah: susun, intip, cek, baru render. `render` dan `hook` makan beberapa menit: jalankan sebagai tugas latar dari alat Bash, bukan dengan `nohup … &`, karena HyperFrames berhenti kalau proses induknya selesai.
 
+## Seri dengan foto presenter (`alat/seri.mjs`)
+
+`seri(P,{judul,warna,handle,langkah})` menyediakan ikon, `kartu`, `cap`, `daftar`, `judulL` (kartu langkah), `rekap`, `orang` (adegan foto), dan `teksHook`. Satu video baru cukup daftar adegan dan palet. `alat/dasar3d.js` menyediakan renderer, bahan, dan fungsi gerak untuk hook.
+- Foto: `alat/stiker.py foto.png $KUNCI_KATA_HOME/presenter/foto.png` memotong latar dan memberi garis tepi. Wajah tidak diubah dan tidak dianimasikan, cuma goyang pelan. Jangan tempatkan orangnya di lokasi atau kejadian nyata.
+- Foto, `index.html`, dan `out/` seri ini di-gitignore. Jangan commit wajah orang ke repo publik tanpa izin.
+- Mau cek tata letak sebelum suara jadi? Isi `build/kata.json` dengan waktu perkiraan, lalu `intip`.
+
 ## Urutan kerja
 
 **1. Riset.** Cek tiap klaim ke sumber asli dan cari aturan terbaru yang bisa membuat tipsnya basi. Nama menu HP dicocokkan dengan dokumentasi resmi. Klaim yang tidak terbukti dibuang. Simpan daftar sumber di README proyek.
@@ -40,6 +47,8 @@ Periksa dari yang paling murah: susun, intip, cek, baru render. `render` dan `ho
 - `jeda`: .16 dalam satu ide, .26 antar kalimat, .42 sebelum langkah baru.
 
 **3. Suara.** Default Supertonic 3 (gratis, CPU, F1-F5 dan M1-M5). Tiap baris ditranskrip balik. Baris `RAGU` berarti transkripnya beda: ubah ejaan ucapannya, atau tambah `"ulang":1` untuk take baru. Rekaman tiap baris disimpan di `suara/` dan ikut di-commit (TTS tidak pernah menghasilkan take yang sama dua kali), jadi mengganti satu kalimat cuma membuat ulang kalimat itu.
+
+Pilihan kedua, VoxCPM2 (gratis, Apache-2.0): `"mesin":"voxcpm","suara":"narator"` di naskah. Suaranya meniru `suara-acuan/<suara>.wav` + `.txt` (narator = suara desain, bukan orang asli; suara orang asli butuh izinnya). Pasang dengan `setup.sh voxcpm`. Lambat di CPU: sekitar 40 detik per kalimat, RAM 8 GB, jadi satu proses saja dan jalankan di latar.
 
 **4. Rencana adegan sebelum kode.** Satu baris tabel per adegan: tugasnya, satu visual utama, framing, kata pemicu.
 
@@ -69,7 +78,7 @@ b.angka('#n','d7','delapan','80%')          // angka di layar wajib lewat ini
 **6. Hook 3D** (opsional, `hook/`). Halaman Three.js dengan `window.siap` dan `window.gambar(t)`, murni fungsi `t`, membaca `build/kata.json` supaya ikut kata.
 ```bash
 $A/buat.sh hook video-x hook/index.html x 1 --cek 0,0.5,2.4,4.1       # -> build/cek3d.jpg
-$A/buat.sh hook video-x hook/index.html assets/hook.mp4 11.02         # penuh, sekitar 0,4 dtk per frame
+$A/buat.sh hook video-x hook/index.html assets/hook.mp4 auto          # penuh, panjangnya ikut naskah, sekitar 0,4 dtk per frame
 ```
 Harus ada yang bergerak di detik pertama. Isi penting jangan di y 1488-1590 (caption). Kalau naskah hook berubah, hook wajib dirender ulang.
 

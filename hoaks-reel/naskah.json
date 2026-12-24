@@ -1,0 +1,24 @@
+{
+ "judul": "Videonya kelihatan asli, padahal AI",
+ "mesin": "voxcpm", "suara": "narator", "bahasa": "id", "kecepatan": 0.94, "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo baru aja nyebarin {hoaks.|hoks.}", "jeda": 0.22},
+  {"id": "h2", "teks": "Dan lo nggak sadar, soalnya videonya kelihatan asli.", "jeda": 0.4},
+  {"id": "p1", "teks": "Minggu ini viral video Kepala {BPS.|be pe es.}", "jeda": 0.2},
+  {"id": "p2", "teks": "Katanya, hidup dua puluh dua ribu sehari itu nggak miskin.", "jeda": 0.24},
+  {"id": "p3", "teks": "{BPS|Be pe es} bilang, itu buatan {AI.|a i.} {Komdigi|Kom di gi} juga ngecap itu {hoaks.|hoks.}", "jeda": 0.26},
+  {"id": "p4", "teks": "Yang bahaya, angkanya mirip data asli. Makanya gampang dipercaya.", "jeda": 0.24},
+  {"id": "p5", "teks": "Ada empat cek sebelum lo pencet teruskan.", "jeda": 0.4},
+  {"id": "a1", "teks": "Satu. Tahan pas lo emosi.", "jeda": 0.26},
+  {"id": "a2", "teks": "Kalau videonya bikin lo langsung marah, justru itu waktunya berhenti.", "jeda": 0.4},
+  {"id": "b1", "teks": "Dua. Cari di akun resminya.", "jeda": 0.26},
+  {"id": "b2", "teks": "Pernyataan sepenting itu mestinya ada di situs atau akun lembaganya.", "jeda": 0.4},
+  {"id": "c1", "teks": "Tiga. Cari beritanya.", "jeda": 0.26},
+  {"id": "c2", "teks": "Ketik nama pejabatnya, sama kata {hoaks.|hoks.}", "jeda": 0.2},
+  {"id": "c3", "teks": "Lihat ada media besar yang nulis nggak.", "jeda": 0.4},
+  {"id": "d1", "teks": "Empat. Jangan ngandelin mata.", "jeda": 0.26},
+  {"id": "d2", "teks": "Bibir sama suara {AI|a i} makin rapi. Kelihatan mulus belum tentu asli.", "jeda": 0.4},
+  {"id": "e1", "teks": "Nemu yang palsu? Laporin ke {aduankonten.id.|aduan konten titik ai di.}", "jeda": 0.3},
+  {"id": "z1", "teks": "Terus kirim video ini ke grup keluarga, sebelum yang palsu nyampe duluan.", "jeda": 0.5}
+ ]
+}

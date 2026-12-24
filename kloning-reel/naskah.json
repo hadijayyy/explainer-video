@@ -1,0 +1,26 @@
+{
+ "judul": "HP dipinjem bentar, WhatsApp digandain",
+ "mesin": "voxcpm", "suara": "narator", "bahasa": "id", "kecepatan": 0.94, "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "{HP|Ha pe} lo dipinjem bentar.", "jeda": 0.18},
+  {"id": "h2", "teks": "Katanya cuma mau foto {barcode.|barkod.}", "jeda": 0.22},
+  {"id": "h3", "teks": "Padahal, {WhatsApp|wotsap} lo lagi digandain.", "jeda": 0.4},
+  {"id": "p1", "teks": "Ini kejadian.", "jeda": 0.16},
+  {"id": "p2", "teks": "Tanggal {23|dua puluh tiga} Desember, polisi Bandung umumin enam tersangka.", "jeda": 0.22},
+  {"id": "p3", "teks": "Lima puluh satu lokasi. Sekitar lima ratus juta rupiah.", "jeda": 0.24},
+  {"id": "p4", "teks": "Korbannya admin sama pemilik konter {BRILink.|be er i ling.}", "jeda": 0.26},
+  {"id": "p5", "teks": "Kalau lo jaga toko, atau orang tua lo yang jaga, lakuin ini sekarang.", "jeda": 0.4},
+  {"id": "a1", "teks": "Satu. Cek perangkat tertaut.", "jeda": 0.26},
+  {"id": "a2", "teks": "Buka {WhatsApp,|wotsap,} masuk Perangkat Tertaut.", "jeda": 0.2},
+  {"id": "a3", "teks": "Ada yang nggak lo kenal? Keluarin.", "jeda": 0.4},
+  {"id": "b1", "teks": "Dua. Kunci {WhatsApp-nya.|wotsapnya.}", "jeda": 0.26},
+  {"id": "b2", "teks": "Nyalain kunci aplikasi. Jadi {HP|ha pe} kebuka, {chat|cet} lo tetap ketutup.", "jeda": 0.4},
+  {"id": "c1", "teks": "Tiga. {HP|Ha pe} jangan pindah tangan.", "jeda": 0.26},
+  {"id": "c2", "teks": "Pelanggan mau foto {barcode?|barkod?} Lo yang pegang, atau cetak {barcode-nya.|barkodnya.}", "jeda": 0.4},
+  {"id": "d1", "teks": "Empat. Percaya mutasi, jangan {chat.|cet.}", "jeda": 0.26},
+  {"id": "d2", "teks": "Barang keluar setelah uangnya kelihatan di rekening lo.", "jeda": 0.22},
+  {"id": "d3", "teks": "Pesanan dari nomor yang lo kenal pun, telepon dulu.", "jeda": 0.4},
+  {"id": "r1", "teks": "Cek. Kunci. Pegang. Mutasi.", "jeda": 0.34},
+  {"id": "z1", "teks": "Kirim ke yang jaga konter.", "jeda": 0.5}
+ ]
+}

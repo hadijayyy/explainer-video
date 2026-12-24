@@ -6,11 +6,12 @@ const H=process.env.KUNCI_KATA_HOME||path.join(process.env.HOME,'.cache/kunci-ka
 const req=createRequire(path.join(H,'x.js')); let chromium; try{({chromium}=req('playwright'))}catch{({chromium}=createRequire(import.meta.url)('playwright'))}
 const [P0,hal,out,dur]=process.argv.slice(2); const P=path.resolve(P0); const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
 const FPS=30, tipe={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.json':'application/json','.woff2':'font/woff2','.png':'image/png'};
-const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]); const akar=u.startsWith('/nm/')?path.join(H,'node_modules'):P; const f=path.join(akar,u.startsWith('/nm/')?u.slice(4):u);
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]); const [akar,sisa]=u.startsWith('/nm/')?[path.join(H,'node_modules'),u.slice(4)]:u.startsWith('/alat/')?[import.meta.dirname,u.slice(6)]:[P,u]; const f=path.join(akar,sisa);
   if(!f.startsWith(akar)||!fs.existsSync(f)){r.writeHead(404);return r.end()} r.writeHead(200,{'content-type':tipe[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
 await new Promise(r=>srv.on('listening',r)); const url=`http://127.0.0.1:${srv.address().port}/${hal}`;
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const cek=arg('--cek'); const skala=cek?.5:1; const ts=cek?cek.split(',').map(Number):Array.from({length:Math.round(+dur*FPS)},(_,i)=>i/FPS);
+if(dur=='auto'&&!cek){const K=JSON.parse(fs.readFileSync(path.join(P,'build/kata.json'))).kata; const n=Math.ceil((.3+K.find(w=>w.baris=='p1').start+.35)*FPS); ts.length=0; for(let i=0;i<n;i++)ts.push(i/FPS)}
 const dir=path.join(P,'build',cek?'cek3d':'frame3d'); fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
 let i=0; const t0=Date.now();
 await Promise.all(Array.from({length:Math.min(4,ts.length)},async()=>{const pg=await b.newPage({viewport:{width:1080*skala,height:1920*skala}});

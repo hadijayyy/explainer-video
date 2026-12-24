@@ -1,0 +1,65 @@
+// Komponen bersama untuk seri video: palet, ikon, kartu, foto presenter, judul langkah, rekap, penutup.
+import fs from 'fs'; import path from 'path'; import {kit} from './kit.mjs';
+export function seri(P,{judul,warna,handle='',langkah,musik}){
+  const w={kertas:'#f4ead6',tinta:'#1f1a17',merah:'#c4281f',hijau:'#1f7a57',utama:'#1f6f61',emas:'#e8ac3a',aktif:'#ffc53d',redup:'#6d6157',...warna};
+  const k=kit(P,{judul,warna:w}); const {t,akhir,beat}=k;
+  const S=(x,y,W=0,H=0,e='')=>`style="left:${x}px;top:${y}px;${W?`width:${W}px;`:''}${H?`height:${H}px;`:''}${e}"`;
+  const G=`stroke="${w.tinta}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`, put='#fffaf0', gr=(d,c=w.tinta,z=5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${z}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const I={
+    tv:`<rect x="8" y="18" width="84" height="54" rx="7" fill="${w.utama}" ${G}/>${gr('M34 86 H66 M50 72 V86')}${gr('M22 32 L36 30','#fffaf0')}`,
+    dispenser:`<rect x="30" y="4" width="40" height="30" rx="9" fill="#a9d8ea" ${G}/><rect x="22" y="32" width="56" height="62" rx="6" fill="${put}" ${G}/>${gr('M38 44 V52 M62 44 V52',w.merah,8)}<rect x="34" y="62" width="32" height="8" fill="${w.tinta}"/>`,
+    ricecooker:`<path d="M12 46 H88 V72 Q88 90 70 90 H30 Q12 90 12 72Z" fill="${put}" ${G}/><path d="M14 46 Q18 20 50 20 Q82 20 86 46Z" fill="${w.emas}" ${G}/><circle cx="50" cy="16" r="6" fill="${w.tinta}"/><circle cx="50" cy="68" r="8" fill="${w.merah}" ${G}/>`,
+    colok:`<path d="M26 40 H74 V58 Q74 76 50 76 Q26 76 26 58Z" fill="${w.emas}" ${G}/>${gr('M38 40 V18 M62 40 V18',w.tinta,9)}${gr('M50 76 V96',w.tinta,8)}`,
+    rumah:`<path d="M18 46 V90 H82 V46" fill="${put}" ${G}/><path d="M6 52 L50 12 L94 52 Z" fill="${w.merah}" ${G}/><rect x="40" y="60" width="20" height="30" fill="${w.utama}" ${G}/>`,
+    mobil:`<path d="M6 66 V52 Q8 44 20 42 L32 24 H66 L80 42 Q94 44 94 56 V66Z" fill="${w.merah}" ${G}/><path d="M34 42 L40 31 H50 V42Z M56 42 V31 H63 L71 42Z" fill="#d8eef5" ${G}/><circle cx="27" cy="68" r="11" fill="${w.tinta}"/><circle cx="74" cy="68" r="11" fill="${w.tinta}"/><circle cx="27" cy="68" r="4" fill="${put}"/><circle cx="74" cy="68" r="4" fill="${put}"/>`,
+    awan:`<path d="M24 60 A17 17 0 0 1 26 27 A24 24 0 0 1 71 28 A16 16 0 0 1 76 60Z" fill="${put}" ${G}/>${gr('M30 70 L24 84 M50 70 L44 90 M70 70 L64 84',w.utama,7)}`,
+    petir:`<path d="M56 4 L18 56 H46 L38 96 L82 38 H54Z" fill="${w.aktif}" ${G}/>`,
+    telepon:`<path d="M22 8 L38 6 L46 30 L34 40 Q42 58 60 66 L70 54 L94 62 L92 78 Q86 94 68 90 Q16 76 10 26 Q10 12 22 8Z" fill="${w.hijau}" ${G}/>`,
+    hotel:`<rect x="20" y="10" width="60" height="82" fill="${w.emas}" ${G}/>${[0,1,2].map(i=>[0,1,2].map(j=>`<rect x="${28+j*17}" y="${20+i*17}" width="10" height="10" fill="${put}" stroke="${w.tinta}" stroke-width="3"/>`).join('')).join('')}<rect x="40" y="72" width="20" height="20" fill="${w.utama}" ${G}/>`,
+    koper:`<path d="M36 26 V12 H64 V26" fill="none" ${G}/><rect x="14" y="26" width="72" height="60" rx="9" fill="${w.utama}" ${G}/>${gr('M32 26 V86 M68 26 V86')}`,
+    bank:`<path d="M8 38 L50 10 L92 38Z" fill="${w.emas}" ${G}/>${gr('M22 46 V74 M41 46 V74 M59 46 V74 M78 46 V74',w.tinta,9)}<rect x="8" y="78" width="84" height="13" rx="3" fill="${w.emas}" ${G}/>`,
+    kaca:`<circle cx="42" cy="42" r="28" fill="#d8eef5" ${G} stroke-width="8"/>${gr('M64 64 L90 90',w.tinta,13)}`,
+    dokumen:`<path d="M20 6 H62 L82 26 V94 H20Z" fill="${put}" ${G}/>${gr('M62 6 V26 H82')}${gr('M32 44 H70 M32 58 H70 M32 72 H56',w.tinta,6)}`,
+    gambar:`<rect x="10" y="16" width="80" height="68" rx="8" fill="${put}" ${G}/><path d="M16 78 L40 46 L56 66 L66 54 L84 78Z" fill="${w.utama}"/><circle cx="68" cy="34" r="8" fill="${w.emas}"/>`,
+    gembok:`${gr('M30 46 V30 A20 20 0 0 1 70 30 V46',w.tinta,10)}<rect x="16" y="44" width="68" height="50" rx="10" fill="${w.emas}" ${G}/><circle cx="50" cy="64" r="7" fill="${w.tinta}"/>${gr('M50 66 V80',w.tinta,7)}`,
+    chat:`<path d="M12 14 H88 V66 H46 L26 86 V66 H12Z" fill="${w.hijau}" ${G}/>${gr('M28 32 H72 M28 48 H58',put,7)}`,
+    globe:`<circle cx="50" cy="50" r="42" fill="#cfe8f2" ${G}/>${gr('M8 50 H92 M50 8 Q22 50 50 92 M50 8 Q78 50 50 92 M16 28 H84 M16 72 H84',w.tinta,4)}`,
+    koran:`<path d="M10 16 H78 V80 Q78 88 86 88 H18 Q10 88 10 80Z" fill="${put}" ${G}/><path d="M78 34 H92 V80 Q92 88 85 88 Q78 88 78 80Z" fill="${w.emas}" ${G}/>${gr('M20 30 H68',w.tinta,9)}<rect x="20" y="44" width="22" height="22" fill="${w.utama}"/>${gr('M50 48 H68 M50 60 H68 M20 76 H68',w.tinta,5)}`,
+    marah:`<circle cx="50" cy="50" r="42" fill="${w.merah}" ${G}/>${gr('M24 34 L42 44 M76 34 L58 44',w.tinta,7)}<circle cx="36" cy="52" r="5" fill="${w.tinta}"/><circle cx="64" cy="52" r="5" fill="${w.tinta}"/>${gr('M34 76 Q50 60 66 76',w.tinta,7)}`,
+    mata:`<path d="M4 50 Q50 2 96 50 Q50 98 4 50Z" fill="${put}" ${G}/><circle cx="50" cy="50" r="19" fill="${w.utama}" ${G}/><circle cx="50" cy="50" r="8" fill="${w.tinta}"/>`,
+    robot:`${gr('M50 20 V8')}<circle cx="50" cy="7" r="5" fill="${w.merah}"/><rect x="14" y="20" width="72" height="62" rx="14" fill="#c9d3da" ${G}/><circle cx="36" cy="46" r="9" fill="${w.merah}" ${G}/><circle cx="64" cy="46" r="9" fill="${w.merah}" ${G}/>${gr('M32 68 H68',w.tinta,7)}`,
+    orang:`<circle cx="50" cy="28" r="19" fill="var(--c,${put})" ${G}/><path d="M12 94 V84 Q14 54 50 54 Q86 54 88 84 V94Z" fill="var(--c,${put})" ${G}/>`,
+    laptop:`<rect x="18" y="18" width="64" height="46" rx="5" fill="#d8eef5" ${G}/><path d="M6 70 H94 L88 82 H12Z" fill="${put}" ${G}/>`,
+    tanya:`<circle cx="50" cy="50" r="42" fill="${w.merah}" ${G}/>${gr('M36 38 Q38 24 51 25 Q66 27 63 41 Q60 50 50 54 V62',put,9)}<circle cx="50" cy="75" r="6" fill="${put}"/>`,
+    koin:`<circle cx="50" cy="50" r="42" fill="${w.emas}" ${G}/><circle cx="50" cy="50" r="31" fill="none" stroke="${w.tinta}" stroke-width="3"/><text x="50" y="64" text-anchor="middle" font-size="38" fill="${w.tinta}">Rp</text>`,
+    kalender:`<rect x="10" y="18" width="80" height="72" rx="8" fill="${put}" ${G}/><path d="M10 38 V26 Q10 18 18 18 H82 Q90 18 90 26 V38Z" fill="${w.merah}" ${G}/>${gr('M30 10 V26 M70 10 V26',w.tinta,7)}`,
+    toko:`<rect x="14" y="44" width="72" height="48" fill="${put}" ${G}/><path d="M6 44 L16 14 H84 L94 44 Q86 56 76 46 Q68 56 59 46 Q50 56 41 46 Q32 56 24 46 Q14 56 6 44Z" fill="${w.merah}" ${G}/><rect x="24" y="64" width="52" height="28" fill="${w.emas}" ${G}/>`,
+    kartu:`<rect x="6" y="20" width="88" height="60" rx="9" fill="${w.utama}" ${G}/><rect x="6" y="32" width="88" height="13" fill="${w.tinta}"/>${gr('M18 64 H48',put,7)}`,
+    qr:`<rect x="6" y="6" width="88" height="88" rx="6" fill="#fff" ${G}/>${[[16,16],[62,16],[16,62]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="22" fill="none" stroke="${w.tinta}" stroke-width="6"/><rect x="${x+8}" y="${y+8}" width="6" height="6" fill="${w.tinta}"/>`).join('')}${[[46,16],[46,28],[52,40],[16,46],[28,50],[40,46],[62,48],[74,46],[46,58],[58,60],[70,62],[80,72],[46,74],[58,78],[68,82],[80,56]].map(([x,y])=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${w.tinta}"/>`).join('')}`,
+    teruskan:`<path d="M54 14 L94 48 L54 82 V62 Q24 60 8 84 Q12 36 54 34Z" fill="${w.utama}" ${G}/>`,
+    ban:`<circle cx="50" cy="50" r="44" fill="${w.tinta}"/><circle cx="50" cy="50" r="27" fill="#c9d3da" ${G}/><circle cx="50" cy="50" r="7" fill="${w.tinta}"/>${[0,72,144,216,288].map(r=>`<path d="M50 42 V26" stroke="${w.tinta}" stroke-width="7" transform="rotate(${r} 50 50)"/>`).join('')}`,
+    ok:`<circle cx="50" cy="50" r="46" fill="${w.hijau}"/><path d="M28 52 L44 68 L74 34" fill="none" stroke="${put}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`,
+    no:`<circle cx="50" cy="50" r="46" fill="${w.merah}"/><path d="M33 33 L67 67 M67 33 L33 67" fill="none" stroke="${put}" stroke-width="13" stroke-linecap="round"/>`};
+  const ikon=(n,z=120,id='')=>{if(!I[n])throw Error('ikon tidak ada: '+n);return `<svg ${id?`id="${id}"`:''} width="${z}" height="${z}" viewBox="0 0 100 100" style="flex:none">${I[n]}</svg>`};
+  const teks=(id,x,y,z,isi,e='')=>`<div id="${id}" ${S(x,y,0,0,`font-size:${z}px;${e}`)}>${isi}</div>`;
+  const kartu=(id,x,y,W,H,isi,e='')=>`<div id="${id}" class="kartu" ${S(x,y,W,H,e)}>${isi}</div>`;
+  const cap=(id,x,y,z,isi,e='')=>`<div id="${id}" class="cap-stempel" ${S(x,y,0,0,`font-size:${z}px;${e}`)}>${isi}</div>`;
+  const catatan=(s,y=1366)=>`<div class="pusat kecil" ${S(0,y,0,0,`font-size:32px;color:${w.redup}`)}>${s}</div>`;
+  const foto=(id,x,W)=>`<img id="${id}" class="foto" src="assets/presenter.png" ${S(x,1440-Math.round(W*1205/1151)+6,W)}>`;
+  const HK=t('p1')-.06;
+  const teksHook=(id,isi,at,sel,z=170,y=230)=>beat(id,at-.05,sel,{framing:'penuh',latar:'bening',transisi:null,isi:`<div id="${id}-t" class="pusat" ${S(0,y,0,0,`font-size:${z}px;letter-spacing:-.06em;line-height:.88;text-shadow:0 6px 40px rgba(0,0,0,.55)`)}>${isi}</div>`},b=>{b.slam(`#${id}-t`,at)});
+  const ANG=['satu','dua','tiga','empat'];
+  /** judul langkah: baris "Satu. Cabut colokan." kata = [['Cabut','cabut'],['colokan','colokan']] */
+  const judulL=(id,baris,sampai,n,latar,kata)=>beat(id,t(baris)-.1,t(sampai)-.08,{framing:'judul',latar,transisi:'sapu',isi:`<div id="${id}-n" class="nomor" ${S(60,250)}>${n}</div>${kata.map((x,i)=>`<div id="${id}-k${i}" class="judul" ${S(70,900+i*138,0,0,`white-space:nowrap;${x[2]?`font-size:${x[2]}px`:''}`)}>${x[0]}</div>`).join('')}`},b=>{b.slam(`#${id}-n`,t(baris,ANG[n-1]),{sfx:'dung'});kata.forEach((x,i)=>b.masuk(`#${id}-k${i}`,t(baris,x[1]),{x:-70,sfx:'tik'}))});
+  /** baris kartu: [ikon, teks, kata pemicu, {sub, z, tanda:'ok'|'no'}] */
+  const barisK=(id,rows,{y=300,h=240,g=36,x=70,W=940,z=84}={})=>rows.map((r,i)=>`<div id="${id}-${i}" class="kartu baris" ${S(x,y+i*(h+g),W,h)}>${ikon(r[0],h-78)}<div style="flex:1"><div style="font-size:${r[3]?.z??z}px;white-space:nowrap">${r[1]}</div>${r[3]?.sub?`<div class="kecil" style="font-size:40px;margin-top:12px;color:${w.redup}">${r[3].sub}</div>`:''}</div>${r[3]?.tanda?ikon(r[3].tanda,96,`${id}-t${i}`):''}</div>`).join('');
+  const daftar=(id,a,b0,{judul:j,zj=118,warnaJ='',framing='daftar',baris,opsi={},ekstra='',jt},fn)=>beat(id,a,b0,{framing,isi:`${j?`<div id="${id}-j" class="judul" ${S(80,150,0,0,`font-size:${zj}px;${warnaJ?`color:${warnaJ}`:''}`)}>${j}</div>`:''}${barisK(id,baris,opsi)}${ekstra}`},b=>{if(j)b.masuk(`#${id}-j`,jt??a+.1,{x:-50}); baris.forEach((r,i)=>b.pop(`#${id}-${i}`,r[2],{sfx:i%2?'tik':'pop'})); fn?.(b)});
+  const rekap=(id,baris,sampai,rows)=>beat(id,t(baris)-.1,t(sampai)-.08,{framing:'daftar',isi:rows.map((r,i)=>`<div id="${id}-${i}" class="kartu baris" ${S(70,170+i*300,940,260,'padding:0 34px')}><span style="flex:none;width:170px;height:170px;border-radius:36px;background:${r[2]};color:${r[3]??put};font-size:140px;line-height:150px;text-align:center">${i+1}</span><span style="font-size:${r[4]??78}px;white-space:nowrap">${r[0]}</span></div>`).join('')},b=>rows.forEach((r,i)=>b.pop(`#${id}-${i}`,t(baris,r[1]),{sfx:'dum',vol:.7})));
+  /** adegan foto: sisi 'kanan'|'kiri' */
+  const orang=(id,a,b0,{sisi='kanan',W=800,latar='kertas',isi='',transisi='naik',nama=true},fn)=>{const x=sisi=='kanan'?1080-W+50:-50; const tx=sisi=='kanan'?1080-W/2-250:W/2-250+0; beat(id,a,b0,{framing:'tokoh-'+sisi,latar,transisi,tokoh:'foto-'+id,isi:`${foto('foto-'+id,x,W)}${nama&&handle?`<div id="${id}-nm" class="nama" ${S(Math.round(tx),1330,500)}><span>${handle}</span></div>`:''}${isi}`},b=>{if(nama&&handle)b.masuk(`#${id}-nm`,a+.35,{y:30,utama:0}); fn?.(b)})};
+  const selesai=()=>{const L=langkah.slice(0,-1).map((a,i)=>[a,langkah[i+1]]); const jt=[`tl.fromTo('#pita',{y:500},{y:0,duration:.3,ease:'power3.out'},${HK.toFixed(3)});tl.set('#langkah,#merek',{autoAlpha:0},0);tl.set('#merek',{autoAlpha:1},${(HK+.3).toFixed(3)});tl.set('#langkah',{autoAlpha:1},${(t('a1')-.1).toFixed(3)});`,...L.map(([a,b],i)=>`tl.fromTo('#lg${i}',{scaleX:0},{scaleX:1,duration:${(t(b)-t(a)).toFixed(2)},ease:'none'},${t(a).toFixed(3)});`)].join('\n');
+    const ft=path.join(P,'assets/presenter.png'), sumber=process.env.PRESENTER||path.join(process.env.KUNCI_KATA_HOME||path.join(process.env.HOME,'.cache/kunci-kata'),'presenter/foto.png'); if(!fs.existsSync(ft)&&fs.existsSync(sumber))fs.copyFileSync(sumber,ft);
+    k.tulis({css:fs.readFileSync(path.join(import.meta.dirname,'../template/gaya.css'),'utf8')+(fs.existsSync(path.join(P,'gaya.css'))?fs.readFileSync(path.join(P,'gaya.css'),'utf8'):''),jsTambahan:jt,musik:musik??[['tegang',0,HK],['jalan',HK,k.TOTAL]],
+     lapis:`<video id="hook" class="clip" src="assets/hook.mp4" data-start="0" data-duration="${(HK+.12).toFixed(4)}" data-track-index="0" muted playsinline></video><div id="pita"></div><div id="langkah">${L.map((_,i)=>`<i><b id="lg${i}"></b></i>`).join('')}</div><div id="merek">${handle}</div>`})};
+  return {w,k,t,akhir,beat,S,G,gr,ikon,teks,kartu,cap,catatan,foto,HK,teksHook,judulL,barisK,daftar,rekap,orang,selesai,TOTAL:k.TOTAL,bunyi:k.bunyi};
+}

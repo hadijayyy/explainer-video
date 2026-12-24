@@ -5,7 +5,7 @@ set -euo pipefail
 A="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export ALAT="$A" KUNCI_KATA_HOME="${KUNCI_KATA_HOME:-$HOME/.cache/kunci-kata}"
 T="${1:-}"; P="${2:-}"; [ -n "$T" ] && [ -n "$P" ] || { sed -n 2,3p "$0"; exit 2; }; shift 2
 PY="$KUNCI_KATA_HOME/venv/bin/python"; HF="$KUNCI_KATA_HOME/node_modules/.bin/hyperframes"
-suara(){ "$PY" "$A/suara.py" "$P" 2>&1 | grep -E "^(vo |RAGU|Traceback|[A-Za-z]*Error)|File \"" ; test "${PIPESTATUS[0]}" = 0; }
+suara(){ local py="$PY"; grep -q '"voxcpm"' "$P/naskah.json" && py="$KUNCI_KATA_HOME/venv-vox/bin/python"; "$py" "$A/suara.py" "$P" 2>&1 | grep -E "^(vo |RAGU|Traceback|[A-Za-z]*Error)|File \"" ; test "${PIPESTATUS[0]}" = 0; }
 susun(){ node "$P/build.mjs" && "$PY" "$A/mix.py" "$P" && node "$A/lint.mjs" "$P"; }
 render(){ mkdir -p "$P/out"; local o="$P/out/$(basename "$(cd "$P" && pwd)").mp4"; "$HF" render "$P" -o "$o" -f 30 -q high -w 3 --quiet; hasil "$o"; }
 hasil(){ ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of default=nw=1 "$1" | tr '\n' ' '; echo

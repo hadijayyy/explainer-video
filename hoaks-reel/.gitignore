@@ -1,0 +1,7 @@
+build/
+.hyperframes/
+/index.html
+assets/mix.wav
+# foto presenter dan video berwajah asli tidak disimpan di repo publik
+assets/presenter.png
+out/

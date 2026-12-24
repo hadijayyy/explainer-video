@@ -9,4 +9,10 @@ H="${KUNCI_KATA_HOME:-$HOME/.cache/kunci-kata}"; mkdir -p "$H"
 }
 cd "$H"; [ -f package.json ] || npm init -y >/dev/null
 [ -d node_modules/hyperframes ] || npm i --silent hyperframes@0.10.67 gsap three @fontsource-variable/bricolage-grotesque
+# VoxCPM2 opsional: setup.sh voxcpm (tambahan sekitar 7 GB)
+if [ "${1:-}" = voxcpm ] && ! "$H/venv-vox/bin/python" -c "import voxcpm,faster_whisper" 2>/dev/null; then
+  python3 -m venv "$H/venv-vox"
+  "$H/venv-vox/bin/pip" -q install torch==2.9.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+  "$H/venv-vox/bin/pip" -q install voxcpm==2.0.3 faster-whisper scipy soundfile
+fi
 echo "siap: $H"

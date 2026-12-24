@@ -39,6 +39,15 @@ def tts():
     if 'tts' not in _m:
         from supertonic import TTS; _m['tts']=TTS(auto_download=True)
     return _m['tts']
+def vox(ucap,benih):
+    # VoxCPM2 (Apache-2.0, ~5 GB, CPU sekitar 6x durasi). Suara = klon suara-acuan/<suara>.wav + .txt
+    import torch,subprocess,tempfile,os
+    if 'vox' not in _m:
+        from voxcpm import VoxCPM; _m['vox']=VoxCPM.from_pretrained(os.environ.get('VOXCPM_MODEL','openbmb/VoxCPM2'),load_denoiser=False,optimize=False,device='cpu')
+    r=pathlib.Path(__file__).resolve().parents[1]/'suara-acuan'/f"{N['suara']}.wav"; torch.manual_seed(101+benih)
+    w=_m['vox'].generate(text=ucap,prompt_wav_path=str(r),prompt_text=r.with_suffix('.txt').read_text().strip(),reference_wav_path=str(r),cfg_value=2.0,inference_timesteps=10)
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(d+'/a.wav',w,_m['vox'].tts_model.sample_rate); subprocess.run(['ffmpeg','-v','error','-i',d+'/a.wav','-af',f"atempo={N.get('kecepatan',.92)}",'-ar',str(SR),'-ac','1',d+'/b.wav'],check=True); return sf.read(d+'/b.wav')[0]
 def asr(x):
     if 'asr' not in _m:
         from faster_whisper import WhisperModel; _m['asr']=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
@@ -66,12 +75,14 @@ def potong(x):
 def baris(L):
     kata=pecah(L['teks']); ucap=' '.join(u for _,u in kata); tulis=' '.join(t for t,_ in kata)
     # "kamu" -> potongan kata ucapan supaya {OTP|o te pe} tetap satu kata caption
-    kunci=hashlib.sha1(json.dumps([N['suara'],N.get('kecepatan',1.05),ucap,L.get('ulang',0)]).encode()).hexdigest()[:12]
+    VOX=N.get('mesin')=='voxcpm'
+    kunci=hashlib.sha1(json.dumps([N['suara'],N.get('kecepatan',1.05),ucap,L.get('ulang',0)]+(['voxcpm'] if VOX else [])).encode()).hexdigest()[:12]
     fw,fj=C/f'{kunci}.wav',C/f'{kunci}.json'
     if not fj.exists():
-        best=None; st=tts().get_voice_style(voice_name=N['suara'])
+        best=None; st=None if VOX else tts().get_voice_style(voice_name=N['suara'])
         for k in range(N.get('take',4)):
-            w,_=tts().synthesize(ucap,voice_style=st,lang=N.get('bahasa','id'),speed=N.get('kecepatan',1.05),total_steps=12)
+            if VOX: w=vox(ucap,k+10*L.get('ulang',0))
+            else: w,_=tts().synthesize(ucap,voice_style=st,lang=N.get('bahasa','id'),speed=N.get('kecepatan',1.05),total_steps=12)
             x=potong(np.asarray(w,dtype='float64').squeeze()); h=asr(x)
             salah=min(jarak(norm(h),norm(tulis)),jarak(norm(h),norm(ucap)))/max(1,len(norm(tulis)))
             if best is None or salah<best[0]: best=(salah,x,h)

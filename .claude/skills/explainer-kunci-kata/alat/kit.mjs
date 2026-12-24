@@ -30,13 +30,15 @@ export function kit(P,{fps=30,V0=.3,judul='Explainer',merek='',warna={}}={}){
     // adegan lama ditahan .3 dtk di bawahnya, jadi adegan baru menutupinya tanpa celah kosong
     if(transisi=='naik') js.push(`tl.fromTo("${S}",{y:1440},{y:0,duration:.3,ease:'power4.out',immediateRender:false},${kini.mulai});`);
     if(transisi=='sapu') js.push(`tl.fromTo("${S}",{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.28,ease:'power4.out',immediateRender:false},${kini.mulai});`);
-    if(transisi) bunyi('wus',mulai,transisi=='sapu'?1:.6); cat1(S,mulai,0); fn?.({...A,id:S,mulai:kini.mulai,selesai:kini.selesai}); if(tokoh) hidup(tokoh,kini.mulai,kini.selesai); kini=null};
+    if(transisi) bunyi('wus',mulai,transisi=='sapu'?1:.6); cat1(S,mulai,0); fn?.({...A,id:S,mulai:kini.mulai,selesai:kini.selesai}); if(tokoh) (String(tokoh).startsWith('foto-')?goyang:hidup)(tokoh,kini.mulai,kini.selesai); kini=null};
   // mulut tokoh ikut volume suara; kedip + goyang kepala
   const wav=fs.readFileSync(path.join(P,'build/vo.wav')); const dp=wav.indexOf('data')+8, sr=wav.readUInt32LE(24);
   const vol=x=>{const a=Math.floor((x-V0)*sr),n=Math.floor(sr*.05);let s=0,c=0;for(let i=a;i<a+n;i+=8){const o=dp+i*2;if(i>=0&&o+2<wav.length){const v=wav.readInt16LE(o)/32768;s+=v*v;c++}}return c?Math.sqrt(s/c):0};
   const hidup=(id,a,b)=>{let m=-1;for(let x=a;x<b;x+=1/12){const v=vol(x),k=v<.018?0:v<.06?1:v<.12?2:3;if(k!=m){for(let i=0;i<4;i++)if(i==k||i==m||m<0)js.push(`tl.set("#${id}-m${i}",{autoAlpha:${+(i==k)}},${fr(x)});`);m=k}}
     for(let x=a+.9;x<b-.2;x+=2.4)js.push(`tl.set("#${id}-buka",{autoAlpha:0},${fr(x)});tl.set("#${id}-tutup",{autoAlpha:1},${fr(x)});tl.set("#${id}-buka",{autoAlpha:1},${fr(x+.13)});tl.set("#${id}-tutup",{autoAlpha:0},${fr(x+.13)});`);
     js.unshift(`tl.set("#${id}-tutup",{autoAlpha:0},0);`); const n=Math.max(1,Math.round((b-a)/1.1)); js.push(`tl.fromTo("#${id}-kepala",{rotation:-2.2,y:0},{rotation:2.2,y:5,transformOrigin:'50% 90%',duration:${((b-a)/n).toFixed(3)},repeat:${n-1},yoyo:true,ease:'sine.inOut',immediateRender:false},${fr(a)});`)};
+  // foto orang asli: cuma goyang pelan, wajah tidak dianimasikan
+  const goyang=(id,a,b)=>{const n=Math.max(1,Math.round((b-a)/1.3)); js.push(`tl.fromTo("#${id}",{y:260,rotation:3},{y:0,rotation:-.9,transformOrigin:'50% 100%',duration:.42,ease:'back.out(1.5)',immediateRender:false},${fr(a+.04)});tl.to("#${id}",{rotation:.9,scale:1.012,duration:${((b-a-.46)/n).toFixed(3)},repeat:${n-1},yoyo:true,ease:'sine.inOut'},${fr(a+.46)});`)};
   // caption: 2-4 kata, pecah di tanda baca, kata aktif berwarna
   const caption=()=>{const G=[];let f=[];const len=a=>a.map(x=>x.text).join(' ').length;
     // bagi rata per frasa supaya tidak ada satu kata yang tertinggal sendirian

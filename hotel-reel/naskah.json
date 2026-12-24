@@ -1,0 +1,27 @@
+{
+ "judul": "Udah transfer, kamarnya nggak ada",
+ "mesin": "voxcpm", "suara": "narator", "bahasa": "id", "kecepatan": 0.94, "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo udah sampai di hotelnya.", "jeda": 0.18},
+  {"id": "h2", "teks": "Kopernya udah turun.", "jeda": 0.2},
+  {"id": "h3", "teks": "Resepsionisnya bilang, nama lo nggak ada.", "jeda": 0.36},
+  {"id": "p1", "teks": "Padahal lo udah transfer. Bukti {bookingnya|bukingnya} juga ada.", "jeda": 0.26},
+  {"id": "p2", "teks": "Masalahnya, gambar atau {PDF|pe de ef} itu gampang dipalsuin.", "jeda": 0.24},
+  {"id": "p3", "teks": "Ada empat cek sebelum lo bayar.", "jeda": 0.4},
+  {"id": "a1", "teks": "Satu. Curigain yang buru-buru.", "jeda": 0.26},
+  {"id": "a2", "teks": "Sisa dua kamar, transfer sekarang.", "jeda": 0.24},
+  {"id": "a3", "teks": "Kata asosiasi agen perjalanan, ini pola yang sering dipakai.", "jeda": 0.4},
+  {"id": "b1", "teks": "Dua. Lihat nama rekeningnya.", "jeda": 0.26},
+  {"id": "b2", "teks": "Kalau yang nerima rekening pribadi, stop dulu.", "jeda": 0.4},
+  {"id": "c1", "teks": "Tiga. Cek nomornya.", "jeda": 0.26},
+  {"id": "c2", "teks": "Buka {cekrekening.id,|cek rekening titik ai di,} punya {Komdigi.|kom di gi.}", "jeda": 0.24},
+  {"id": "c3", "teks": "Tapi kalau hasilnya bersih, belum tentu aman. Bisa aja belum ada yang lapor.", "jeda": 0.4},
+  {"id": "d1", "teks": "Empat. Telepon hotelnya langsung.", "jeda": 0.26},
+  {"id": "d2", "teks": "Cari nomornya sendiri di situs resmi, jangan dari {chat|cet} penjual.", "jeda": 0.2},
+  {"id": "d3", "teks": "Sebutin kode {bookingnya.|bukingnya.}", "jeda": 0.4},
+  {"id": "e1", "teks": "Udah telanjur transfer?", "jeda": 0.2},
+  {"id": "e2", "teks": "Telepon bank lo sekarang, terus lapor ke {IASC.|i a es ce.}", "jeda": 0.24},
+  {"id": "e3", "teks": "Jangan bayar lagi, walaupun dia janji uangnya balik.", "jeda": 0.4},
+  {"id": "z1", "teks": "Kirim ke temen yang lagi nyari hotel murah.", "jeda": 0.5}
+ ]
+}
