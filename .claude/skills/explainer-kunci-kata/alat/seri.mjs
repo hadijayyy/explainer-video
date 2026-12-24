@@ -47,7 +47,7 @@ export function seri(P,{judul,warna,handle='',langkah,musik}){
   const catatan=(s,y=1366)=>`<div class="pusat kecil" ${S(0,y,0,0,`font-size:32px;color:${w.redup}`)}>${s}</div>`;
   const foto=(id,x,W)=>`<img id="${id}" class="foto" src="assets/presenter.png" ${S(x,1440-Math.round(W*1205/1151)+6,W)}>`;
   const HK=t('p1')-.06;
-  const teksHook=(id,isi,at,sel,z=170,y=230)=>beat(id,at-.05,sel,{framing:'penuh',latar:'bening',transisi:null,isi:`<div id="${id}-t" class="pusat" ${S(0,y,0,0,`font-size:${z}px;letter-spacing:-.06em;line-height:.88;text-shadow:0 6px 40px rgba(0,0,0,.55)`)}>${isi}</div>`},b=>{b.slam(`#${id}-t`,at)});
+  const teksHook=(id,isi,at,sel,z=170,y=230)=>beat(id,at-.05,sel,{framing:'penuh',latar:'bening',transisi:null,isi:`<div id="${id}-t" class="pusat" ${S(0,y,0,0,`font-size:${z}px;letter-spacing:-.05em;line-height:1.1`)}><span style="background:${w.tinta};color:${w.kertas};border-radius:26px;padding:0 .2em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone">${isi}</span></div>`},b=>{b.slam(`#${id}-t`,at)});
   const ANG=['satu','dua','tiga','empat'];
   /** judul langkah: baris "Satu. Cabut colokan." kata = [['Cabut','cabut'],['colokan','colokan']] */
   const judulL=(id,baris,sampai,n,latar,kata)=>beat(id,t(baris)-.1,t(sampai)-.08,{framing:'judul',latar,transisi:'sapu',isi:`<div id="${id}-n" class="nomor" ${S(60,250)}>${n}</div>${kata.map((x,i)=>`<div id="${id}-k${i}" class="judul" ${S(70,900+i*138,0,0,`white-space:nowrap;${x[2]?`font-size:${x[2]}px`:''}`)}>${x[0]}</div>`).join('')}`},b=>{b.slam(`#${id}-n`,t(baris,ANG[n-1]),{sfx:'dung'});kata.forEach((x,i)=>b.masuk(`#${id}-k${i}`,t(baris,x[1]),{x:-70,sfx:'tik'}))});

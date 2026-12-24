@@ -32,6 +32,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta)}
 svg{display:block;overflow:visible}
 /* seri dengan foto presenter */
 .l-utama{background:var(--utama);color:var(--kertas)}
-.foto{display:block;z-index:1}
+.foto{display:block;z-index:1}.foto~.kartu,.foto~.cap-stempel{z-index:4}
 .nama{z-index:3;text-align:center}.nama span{display:inline-block;background:var(--aktif);color:var(--tinta);border:6px solid var(--tinta);border-radius:20px;padding:8px 28px 14px;font-size:46px;letter-spacing:-.02em}
 #merek{z-index:6;position:absolute;left:0;top:1690px;width:1080px;text-align:center;font-size:38px;font-weight:600;letter-spacing:0;color:#fffaf0;opacity:.62}

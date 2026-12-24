@@ -14,7 +14,7 @@
   {"id": "b1", "teks": "Dua. Titip akses {MCB.|em ce be.}", "jeda": 0.26},
   {"id": "b2", "teks": "Kasih tau satu tetangga yang lo percaya.", "jeda": 0.2},
   {"id": "b3", "teks": "Begitu air mau masuk, minta dia matiin {MCB.|em ce be.}", "jeda": 0.24},
-  {"id": "b4", "teks": "Kalau lantainya udah kerendem, jangan masuk. Telepon {PLN.|pe el en.}", "jeda": 0.4},
+  {"id": "b4", "teks": "Kalau lantainya udah {kerendem|kerendam}, jangan masuk. Telepon {PLN.|pe el en.}", "jeda": 0.4},
   {"id": "c1", "teks": "Tiga. Cek jalurnya.", "jeda": 0.26},
   {"id": "c2", "teks": "Buka {InfoBMKG|info be em ka ge} sebelum jalan.", "jeda": 0.2},
   {"id": "c3", "teks": "Pantura, Trans Jawa, sama arah Merak dan Ketapang masuk daftar rawan hujan sampai awal tahun.", "jeda": 0.4},

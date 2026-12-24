@@ -17,7 +17,7 @@ case "$T" in
   suara) suara;; susun) susun;; render) render;; hasil) hasil "$1";;
   intip) node "$A/intip.mjs" "$P" "$@";;
   hook) node "$A/hook3d.mjs" "$P" "$@";;
-  cek) "$HF" check "$P" 2>/dev/null | grep -A1 "✗" || echo "hyperframes: tidak ada error";;
+  cek) o="$("$HF" check "$P" 2>/dev/null || true)"; grep -A1 "✗" <<<"$o" || echo "hyperframes: tidak ada error"; echo "(text_occluded pas pergantian adegan itu wajar: adegan baru menutup yang lama)";;
   semua) suara && susun && render;;
   *) sed -n 2,3p "$0"; exit 2;;
 esac
