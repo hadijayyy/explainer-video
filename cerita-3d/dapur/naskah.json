@@ -1,0 +1,25 @@
+{
+ "judul": "dapur",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo cuma mau ganti keramik dapur.", "jeda": 0.22},
+  {"id": "h2", "teks": "Kata tukang, lima belas juta, beres.", "jeda": 0.22},
+  {"id": "a1", "teks": "Hari ketiga. Keramik lama dibongkar. Pipanya ternyata bocor.", "jeda": 0.22},
+  {"id": "a2", "teks": "Ganti pipa. Nambah dua juta.", "jeda": 0.22},
+  {"id": "b1", "teks": "Hari kelima. Kabel di dindingnya udah rapuh. Ganti. Nambah satu setengah juta.", "jeda": 0.22},
+  {"id": "c1", "teks": "Minggu kedua. Keramiknya kurang, motifnya udah nggak ada. Beli ulang. Nambah tiga juta.", "jeda": 0.22},
+  {"id": "d1", "teks": "Minggu ketiga. Hujan terus, kerjaan mundur. Upah harian jalan terus. Nambah satu setengah juta.", "jeda": 0.22},
+  {"id": "e1", "teks": "Minggu keempat, ada yang bilang, sekalian aja lemari dapurnya.", "jeda": 0.22},
+  {"id": "e2", "teks": "Nah, kata sekalian itu yang paling mahal. Nambah tujuh juta.", "jeda": 0.22},
+  {"id": "f1", "teks": "Selamat. Dapur lima belas juta lo, sekarang jadi tiga puluh juta.", "jeda": 0.22},
+  {"id": "s1", "teks": "Jadi sebelum bongkar, pegang tiga aturan ini.", "jeda": 0.22},
+  {"id": "s2", "teks": "Satu. Minta rincian tertulis. Bahan sama upahnya dipisah.", "jeda": 0.22},
+  {"id": "s3", "teks": "Dua. Siapin dana cadangan, minimal sepuluh persen.", "jeda": 0.22},
+  {"id": "s4", "teks": "Tiga. Bayar per tahap. Jangan lunas di depan.", "jeda": 0.22},
+  {"id": "z1", "teks": "Simpan video ini sebelum tukangnya dateng. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

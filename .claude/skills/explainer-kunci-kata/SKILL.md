@@ -37,6 +37,27 @@ Periksa dari yang paling murah: susun, intip, cek, baru render. `render` dan `ho
 - Foto, `index.html`, dan `out/` seri ini di-gitignore. Jangan commit wajah orang ke repo publik tanpa izin.
 - Mau cek tata letak sebelum suara jadi? Isi `build/kata.json` dengan waktu perkiraan, lalu `intip`.
 
+## Seri cerita 3D penuh layar (`alat/dunia.js` + `alat/cerita.mjs`)
+
+Buat reel cerita tempo cepat: satu orang ("lo") masuk masalah, gambar ganti tiap sekitar 2 detik. Contoh jadi: `cerita-3d/motor`. Tiga pola yang terbukti jalan:
+- **Cerita biaya**: niat hemat, lalu penghitung uang (`uang`) naik tiap masalah baru, total dibandingkan, tiga langkah pencegahan. Harga karangan wajib dilabeli "ilustrasi".
+- **Protokol darurat**: detik kejadian, refleks yang salah, janji "di akhir", langkah bernomor (`langkah`), sumber di layar (`sumber`). Posisi tangan dan urutan harus cocok dengan panduan resmi, bukan perkiraan.
+- **Bongkar modus**: kejadian dari sisi korban, kasus nyata bertanggal, pola, aturan rumah, tempat lapor.
+
+```bash
+cp -r cerita-3d/motor cerita-3d/baru      # lalu ganti naskah.json, 3d/adegan.js, build.mjs; hapus build/ dan suara/
+$A/buat.sh suara cerita-3d/baru
+$A/buat.sh dunia cerita-3d/baru --cek 1,5,9   # cek beberapa detik dulu
+$A/buat.sh dunia cerita-3d/baru               # render 3D penuh, jalankan di latar (SKALA=1 buat resolusi penuh)
+$A/buat.sh susun cerita-3d/baru && $A/buat.sh render cerita-3d/baru
+```
+
+- `film([{a,isi,cam,ke,lihat,cahaya,jauh,f}])`: `a` diambil dari kata (`w('h1','ban')`). Potongan lebih dari 3 detik dipecah otomatis ke sudut lain; `utuh:1` mematikannya. `foto:1` = layar diisi foto presenter.
+- Teks menempati y 200-480 dan 930-1230, caption di sekitar 1290. Kalau wajah tertutup, naikkan `jauh` (1.6-1.9).
+- Jalan raya Indonesia: setir di kanan, bahu jalan di kiri (kiri = +x karena kendaraan menghadap +z).
+- `lint` untuk seri ini: jarak antar perubahan maksimal 3 detik, potongan minimal 0,35 detik.
+- Belajar dari kreator lain berarti meniru ritme dan struktur, bukan klip, kalimat, atau tokohnya.
+
 ## Urutan kerja
 
 **1. Riset.** Cek tiap klaim ke sumber asli dan cari aturan terbaru yang bisa membuat tipsnya basi. Nama menu HP dicocokkan dengan dokumentasi resmi. Klaim yang tidak terbukti dibuang. Simpan daftar sumber di README proyek.

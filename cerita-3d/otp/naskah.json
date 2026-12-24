@@ -1,0 +1,25 @@
+{
+ "judul": "otp",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Selamat siang. Kami dari bank. Ada transaksi mencurigakan di rekening Anda.", "jeda": 0.22},
+  {"id": "h2", "teks": "Suaranya sopan. Dia tau nama lo. Terus dia minta enam angka.", "jeda": 0.22},
+  {"id": "h3", "teks": "Lo sebutin, dan lo sendiri yang bukain brankasnya.", "jeda": 0.22},
+  {"id": "a1", "teks": "Juli kemarin, warga Palembang ditelepon orang yang ngaku analis kartu kredit.", "jeda": 0.22},
+  {"id": "a2", "teks": "Katanya iuran tahunannya mau dihapus. Tinggal sebutin kode {OTP.|o te pe.}", "jeda": 0.22},
+  {"id": "a3", "teks": "Nggak lama, masuk notifikasi. Sembilan koma sembilan juta, kepakai.", "jeda": 0.22},
+  {"id": "b1", "teks": "Polanya selalu sama. Lo dibikin panik, atau seneng. Terus diburu-buru.", "jeda": 0.22},
+  {"id": "c0", "teks": "Jadi kalau ada telepon kayak gini, lakuin ini.", "jeda": 0.22},
+  {"id": "c1", "teks": "Satu. Tutup teleponnya. Nggak usah pamit, nggak usah debat.", "jeda": 0.22},
+  {"id": "c2", "teks": "Dua. Telepon balik pakai nomor di belakang kartu lo.", "jeda": 0.22},
+  {"id": "c3", "teks": "Tiga. Jangan sebut kode {OTP,|o te pe,} PIN, atau tiga angka di belakang kartu.", "jeda": 0.22},
+  {"id": "c4", "teks": "BRI bilang, mereka nggak pernah minta itu lewat telepon.", "jeda": 0.22},
+  {"id": "d1", "teks": "Telanjur nyebutin? Blokir kartunya sekarang. Terus lapor ke bank lo.", "jeda": 0.22},
+  {"id": "d2", "teks": "Habis itu lapor ke Indonesia Anti {Scam|skem} Centre, punya {OJK.|o je ka.}", "jeda": 0.22},
+  {"id": "z1", "teks": "Telepon orang tua lo hari ini. Bilang, bank nggak pernah minta kode. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

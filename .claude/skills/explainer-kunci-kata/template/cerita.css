@@ -1,0 +1,30 @@
+@font-face{font-family:'BG';src:url(assets/bricolage.woff2) format('woff2');font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#14110f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'BG',sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1}
+#hook{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#gelap{position:absolute;inset:0;z-index:1;background:linear-gradient(#14110f70 0,#14110f00 330px,#14110f00 1120px,#14110fb0 1500px,#14110fe6 1920px)}
+.lp{position:absolute;left:0;width:1080px;text-align:center}
+.pil{display:inline-block;padding:14px 34px 20px;border-radius:26px;white-space:nowrap}
+.besar{display:inline-block;letter-spacing:-.02em;line-height:.95;-webkit-text-stroke:22px #14110f;paint-order:stroke fill}
+.stempel{display:inline-block;border:14px solid;border-radius:24px;padding:14px 38px 26px;background:#fff8eaf2;white-space:nowrap;letter-spacing:-.04em}
+.balon{background:#fff;color:#14110f;border-radius:38px;padding:28px 36px 36px;line-height:1.08;position:relative;font-weight:700}
+.balon::after{content:'';position:absolute;bottom:-34px;border:20px solid transparent;border-top:20px solid #fff;border-left-width:14px}
+.balon.kiri::after{left:90px}.balon.kanan::after{right:90px}
+.sumber{display:inline-block;font-size:32px;font-weight:600;letter-spacing:0;color:#fff8ea;background:#14110fcc;border-radius:12px;padding:8px 18px 12px}
+.langkah{display:inline-flex;align-items:center;gap:26px;background:#22a861;color:#fff;border-radius:34px;padding:14px 40px 14px 16px;font-size:70px;white-space:nowrap}
+.langkah i{font-style:normal;width:112px;height:112px;border-radius:26px;background:#fff8ea;color:#14110f;font-size:92px;line-height:98px;text-align:center}
+.uang{display:inline-flex;flex-direction:column;align-items:center;background:#14110ff2;border:5px solid #fff8ea;border-radius:36px;padding:10px 44px 18px;color:#fff8ea}
+.uang em{font-style:normal;font-size:32px;font-weight:600;letter-spacing:0;color:#ffc531;margin-bottom:2px}.uang b{font-size:84px;letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}
+.fotobg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(100deg,#5d4331,#8d6a4c 45%,#6d4f39 100%)}
+.lampu{position:absolute;left:-190px;top:210px;width:760px;height:760px;border-radius:50%;background:radial-gradient(#ffdfa2 0,#ffc97a99 24%,#ffb85a00 68%)}
+.lampu.dua{left:760px;top:-60px;width:620px;height:900px;opacity:.38}
+.fotobg img{position:absolute;left:-110px;top:470px;width:1300px}
+.bayang{position:absolute;inset:0;background:linear-gradient(#14110f66 0,#14110f00 420px,#14110f00 1180px,#14110fd0 1620px,#14110f 1920px)}
+.kartuakhir{display:inline-flex;align-items:center;gap:34px;background:#fff8ea;color:#14110f;border-radius:40px;padding:22px 26px 24px 44px;font-size:72px}
+.kartuakhir u{text-decoration:none;background:#e5402f;color:#fff;border-radius:26px;padding:14px 34px 22px;font-size:58px}
+.tagline{display:inline-block;font-size:62px;color:#ffc531;letter-spacing:-.02em;-webkit-text-stroke:12px #14110f;paint-order:stroke fill}
+.cap{z-index:7;position:absolute;left:0;top:1278px;width:1080px;text-align:center;font-size:68px;color:#fff;letter-spacing:-.025em;line-height:1.1}
+.cap span{display:inline-block;padding:10px 30px 18px;border-radius:22px;background:#14110fe0}.cap b{font-weight:750}
+#merek{z-index:4;position:absolute;left:60px;top:150px;font-size:36px;font-weight:600;letter-spacing:0;color:#fff8ea;opacity:.8}
+svg{display:inline-block;overflow:visible}

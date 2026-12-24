@@ -10,7 +10,8 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   if(!f.startsWith(akar)||!fs.existsSync(f)){r.writeHead(404);return r.end()} r.writeHead(200,{'content-type':tipe[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
 await new Promise(r=>srv.on('listening',r)); const url=`http://127.0.0.1:${srv.address().port}/${hal}`;
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const cek=arg('--cek'); const skala=cek?.5:1; const ts=cek?cek.split(',').map(Number):Array.from({length:Math.round(+dur*FPS)},(_,i)=>i/FPS);
+const cek=arg('--cek'); const skala=cek?.5:+(arg('--skala')??1); const ts=cek?cek.split(',').map(Number):Array.from({length:Math.round(+dur*FPS)},(_,i)=>i/FPS);
+if(dur=='penuh'&&!cek){const n=Math.ceil((.3+JSON.parse(fs.readFileSync(path.join(P,'build/kata.json'))).durasi)*FPS); ts.length=0; for(let i=0;i<n;i++)ts.push(i/FPS)}
 if(dur=='auto'&&!cek){const K=JSON.parse(fs.readFileSync(path.join(P,'build/kata.json'))).kata; const n=Math.ceil((.3+K.find(w=>w.baris=='p1').start+.35)*FPS); ts.length=0; for(let i=0;i<n;i++)ts.push(i/FPS)}
 const dir=path.join(P,'build',cek?'cek3d':'frame3d'); fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
 let i=0; const t0=Date.now();
@@ -18,7 +19,9 @@ await Promise.all(Array.from({length:Math.min(4,ts.length)},async()=>{const pg=a
   pg.on('pageerror',e=>console.error('HALAMAN',e.message)); pg.on('console',m=>m.type()=='error'&&console.error(m.text()));
   await pg.goto(url); await pg.evaluate(()=>window.siap);
   while(i<ts.length){const k=i++; const d=await pg.evaluate(t=>{window.gambar(t);return document.querySelector('canvas').toDataURL('image/jpeg',.96)},ts[k]); fs.writeFileSync(path.join(dir,String(k).padStart(5,'0')+'.jpg'),Buffer.from(d.split(',')[1],'base64'))}}));
+try{const pg=await b.newPage();await pg.goto(url);await pg.evaluate(()=>window.siap);const L=await pg.evaluate(()=>window.shotList);if(L)fs.writeFileSync(path.join(P,'build/shots.json'),JSON.stringify(L))}catch{}
 await b.close(); srv.close();
-if(cek) execFileSync('ffmpeg',['-v','error','-y','-i',path.join(dir,'%05d.jpg'),'-vf',`scale=360:-1,tile=${Math.min(6,ts.length)}x${Math.ceil(ts.length/6)}`,'-frames:v','1',path.join(P,'build/cek3d.jpg')]);
-else {fs.mkdirSync(path.dirname(path.resolve(P,out)),{recursive:true}); execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i',path.join(dir,'%05d.jpg'),'-c:v','libx264','-crf','15','-preset','fast','-g','30','-pix_fmt','yuv420p','-movflags','+faststart',path.resolve(P,out)]);}
+if(cek){const f3=path.join(P,'build/frame3d');fs.mkdirSync(f3,{recursive:true});ts.forEach((t,k)=>fs.copyFileSync(path.join(dir,String(k).padStart(5,'0')+'.jpg'),path.join(f3,String(Math.round(t*30)).padStart(5,'0')+'.jpg')))}
+if(cek) execFileSync('ffmpeg',['-v','error','-y','-i',path.join(dir,'%05d.jpg'),'-vf',`scale=${ts.length>12?270:360}:-1,tile=${ts.length>12?8:6}x${Math.ceil(ts.length/(ts.length>12?8:6))}`,'-frames:v','1',path.join(P,'build/cek3d.jpg')]);
+else {fs.mkdirSync(path.dirname(path.resolve(P,out)),{recursive:true}); execFileSync('ffmpeg',['-v','error','-y','-framerate',FPS,'-i',path.join(dir,'%05d.jpg'),...(skala!=1?['-vf','scale=1080:1920:flags=lanczos']:[]),'-c:v','libx264','-crf','15','-preset','fast','-g','30','-pix_fmt','yuv420p','-movflags','+faststart',path.resolve(P,out)]);}
 console.log(`selesai: ${ts.length} frame, ${((Date.now()-t0)/1000).toFixed(0)} dtk`);

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # buat.sh baru <folder>           salin template jadi proyek baru
-# buat.sh suara|susun|intip|hook|cek|render|sinkron|semua <folder> [opsi]
+# buat.sh suara|dunia|susun|intip|hook|cek|render|sinkron|semua <folder> [opsi]
 set -euo pipefail
 A="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export ALAT="$A" KUNCI_KATA_HOME="${KUNCI_KATA_HOME:-$HOME/.cache/kunci-kata}"
 T="${1:-}"; P="${2:-}"; [ -n "$T" ] && [ -n "$P" ] || { sed -n 2,3p "$0"; exit 2; }; shift 2
@@ -18,6 +18,7 @@ case "$T" in
         cp "$KUNCI_KATA_HOME/node_modules/gsap/dist/gsap.min.js" "$P/assets/"; cp "$KUNCI_KATA_HOME/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2" "$P/assets/bricolage.woff2"; echo "proyek: $P";;
   suara) suara;; susun) susun;; render) render;; hasil) hasil "$1";;
   intip) node "$A/intip.mjs" "$P" "$@";;
+  dunia) node "$A/hook3d.mjs" "$P" alat/dunia.html assets/dunia.mp4 penuh --skala "${SKALA:-.75}" "$@";;
   hook) node "$A/hook3d.mjs" "$P" "$@";;
   sinkron) "$PY" "$A/sinkron.py" "$P" "$P/out/$(basename "$(cd "$P" && pwd)").mp4";;
   cek) o="$("$HF" check "$P" 2>/dev/null || true)"; grep -A1 "✗" <<<"$o" || echo "hyperframes: tidak ada error"; echo "(text_occluded pas pergantian adegan itu wajar: adegan baru menutup yang lama)";;

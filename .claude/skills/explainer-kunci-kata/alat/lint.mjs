@@ -3,10 +3,13 @@
 import fs from 'fs'; import path from 'path';
 const P=path.resolve(process.argv[2]); const R=JSON.parse(fs.readFileSync(path.join(P,'build/rencana.json'))),K=JSON.parse(fs.readFileSync(path.join(P,'build/kata.json'))),H=fs.readFileSync(path.join(P,'index.html'),'utf8'),src=fs.readFileSync(path.join(P,'build.mjs'),'utf8');
 const salah=[],hati=[]; const f=x=>x.toFixed(2);
+// Seri cerita 3D: potongan gambar + teks yang muncul dihitung bareng. Sisa cek (id, suara, aset) sama.
+if(R.jenis=='cerita'){const S=JSON.parse(fs.readFileSync(path.join(P,'build/shots.json')));const q=[...S.map((a,i)=>({at:a,id:`potongan ${i+1}`})),...R.visual].sort((a,b)=>a.at-b.at).concat({at:R.total-1,id:'akhir'});let z=0;for(const v of q){if(v.at-z>3)salah.push(`${f(z)}-${f(v.at)}: ${f(v.at-z)} dtk tanpa perubahan (sebelum ${v.id})`);z=Math.max(z,v.at)}
+  S.forEach((a,i)=>{const d=(S[i+1]??R.total)-a;if(d<.35)salah.push(`potongan ${i+1} di ${f(a)} cuma ${f(d)} dtk`);if(d>5.5&&i<S.length-1)hati.push(`potongan ${i+1} di ${f(a)} lama: ${f(d)} dtk`)}); console.log(`${S.length} potongan, rata-rata ${f(R.total/S.length)} dtk`)}
 if(R.total>179) salah.push(`durasi ${f(R.total)} dtk lewat 2:59. Pangkas jeda atau langkah, jangan percepat suara.`);
 // 1. kosong / diam: harus ada visual utama baru
-const B=R.beats, akhirHook=B.find(b=>b.framing!='penuh')?.mulai??0; let l=akhirHook;
-for(const v of R.visual.filter(v=>v.utama&&v.at>akhirHook).concat({at:R.total-1.2,id:'akhir'})){if(v.at-l>1.6)salah.push(`${f(l)}-${f(v.at)}: ${f(v.at-l)} dtk tanpa visual baru (sebelum ${v.id})`);l=Math.max(l,v.at)}
+const B=R.jenis=='cerita'?[]:R.beats, akhirHook=B.find(b=>b.framing!='penuh')?.mulai??0; let l=akhirHook;
+if(B.length)for(const v of R.visual.filter(v=>v.utama&&v.at>akhirHook).concat({at:R.total-1.2,id:'akhir'})){if(v.at-l>1.6)salah.push(`${f(l)}-${f(v.at)}: ${f(v.at-l)} dtk tanpa visual baru (sebelum ${v.id})`);l=Math.max(l,v.at)}
 // 2. layar kosong di awal adegan: visual utama pertama harus cepat masuk
 for(const b of B){const v=R.visual.find(v=>v.utama&&v.beat==b.id); if(!v)salah.push(`${b.id}: tidak punya visual utama`); else if(v.at-b.mulai>.8)salah.push(`${b.id}: kosong ${f(v.at-b.mulai)} dtk di awal`)}
 // 3. adegan nyambung & tidak tumpuk

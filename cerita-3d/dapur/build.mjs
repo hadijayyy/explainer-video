@@ -1,0 +1,13 @@
+import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
+const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda}=cerita(P,{judul:'Cuma mau ganti keramik',handle:'@ryanhadiii'});
+const E=-.06; besar('CUMA GANTI<br>KERAMIK',t('h1')+.05,t('h2')+E,{z:128,y:236}); balon('Lima belas juta, beres!',t('h2','lima')-.1,t('a1')+E,{x:70,y:290,W:560});
+uang(15e6,t('a1'),t('s1')+E,[[t('a2','nambah'),2e6,'+Rp2 jt'],[t('b1','nambah'),15e5,'+Rp1,5 jt'],[t('c1','nambah'),3e6,'+Rp3 jt'],[t('d1','nambah'),15e5,'+Rp1,5 jt'],[t('e2','nambah'),7e6,'+Rp7 jt']],{label:'BIAYA DAPUR'});
+pil('HARI KE-3',t('a1')+.05,t('a2')+E,{c:'emas',y:462}); pil('PIPA BOCOR',t('a1','pipanya')+.1,t('b1')+E,{c:'merah',y:1130,z:60}); pil('HARI KE-5',t('b1')+.05,t('b1','nambah')+E,{c:'emas',y:462}); pil('KABEL RAPUH',t('b1','kabel'),t('c1')+E,{c:'merah',y:1130,z:60});
+pil('MINGGU KE-2',t('c1')+.05,t('c1','nambah')+E,{c:'emas',y:462}); pil('KERAMIK KURANG',t('c1','keramiknya'),t('c1','beli')+E,{c:'merah',y:1130,z:60}); pil('BELI ULANG',t('c1','beli'),t('d1')+E,{c:'merah',y:1130,z:60});
+pil('MINGGU KE-3',t('d1')+.05,t('d1','nambah')+E,{c:'emas',y:462}); pil('KERJAAN MUNDUR',t('d1','kerjaan'),t('d1','upah')+E,{c:'merah',y:1130,z:60}); pil('UPAH JALAN TERUS',t('d1','upah'),t('e1')+E,{c:'merah',y:1130,z:60});
+pil('MINGGU KE-4',t('e1')+.05,t('e1','sekalian')+E,{c:'emas',y:462}); balon('Sekalian aja lemari dapurnya!',t('e1','sekalian'),t('e2')+E,{x:60,y:430,W:560,z:52}); besar('SEKALIAN',t('e2','kata'),t('e2','nambah')-.3,{y:1040,z:160,c:'#ff5a45'});
+besar('<s style="text-decoration-color:#e5402f;text-decoration-thickness:14px">Rp15 juta</s>',t('f1','dapur'),t('s1')+E,{y:940,z:104}); besar('Rp30 juta',t('f1','tiga'),t('s1')+E,{y:1050,z:168,c:'#ff5a45'}); sumber('Cerita dan harga ilustrasi',t('f1'),t('s1')+E,{y:1222});
+foto(t('s1')+E,t('s2')+E); besar('SEBELUM BONGKAR',t('s1','sebelum'),t('s2')+E,{y:240,z:94,c:'#ffc531'}); pil('pegang 3 aturan ini',t('s1','pegang'),t('s2')+E,{c:'krem',y:370,z:64});
+langkah(1,'Rincian tertulis',t('s2'),t('s3')+E); langkah(2,'Dana cadangan 10%',t('s3'),t('s4')+E); langkah(3,'Bayar per tahap',t('s4'),t('z1')+E); stempel('JANGAN LUNAS',t('s4','jangan'),t('z1')+E,{y:1010,z:100});
+penutup('SIMPAN DULU'); selesai();

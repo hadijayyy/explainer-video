@@ -1,0 +1,12 @@
+import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
+const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda}=cerita(P,{judul:'Ban pecah di tol',handle:'@ryanhadiii'});
+const E=-.06; besar('100 KM/JAM',t('h1','seratus')-.1,t('h1','ban')-.1,{y:240,z:140}); besar('BAN PECAH',t('h1','pecah'),t('h2')+E,{y:240,z:150,c:'#ff5a45'}); pil('REFLEKS: INJEK REM',t('h2')+.05,t('h2','itu')+E,{c:'merah',y:250,z:62}); besar('KEBALIK',t('h2','kebalik'),t('h3')+E,{y:240,z:170,c:'#ff5a45'});
+foto(t('h3')+E,t('a1')+E); besar('5 DETIK<br>PERTAMA',t('h3','lima'),t('h3','dan')+E,{y:226,z:130,c:'#ffc531'}); besar('1 PEDAL<br>TERLARANG',t('h3','satu'),t('a1')+E,{y:226,z:124,c:'#ff5a45'});
+langkah(1,'Tahan setir',t('a1'),t('b1')+E); pil('ketarik ke ban yang pecah',t('a1','ketarik'),t('a2')+E,{c:'emas',y:410,z:52}); pil('JANGAN DIBANTING',t('a2','jangan'),t('b1')+E,{c:'merah',y:410,z:58});
+langkah(2,'Lepas gas',t('b1'),t('c1')+E); pil('mesin yang ngerem',t('b1','mesinnya'),t('c1')+E,{c:'krem',y:410,z:54});
+langkah(3,'Jangan rem dalam',t('c1'),t('d1')+E); pil('MAKIN MELINTIR',t('c1','makin'),t('d1')+E,{c:'merah',y:410,z:58});
+langkah(4,'Jangan injek kopling',t('d1'),t('e1')+E); tanda('x',t('d1','jangan'),t('d2')+E,{x:300,y:900,z:210}); pil('MOBIL MELUNCUR BEBAS',t('d2','meluncur')-.2,t('e1')+E,{c:'merah',y:410,z:54}); sumber('Sony Susmana, SDCI · detikOto',t('a1'),t('e1')+E);
+pil('REM DIKIT-DIKIT',t('e1','rem'),t('e2')+E,{c:'hijau',y:250,z:64}); pil('ke bahu jalan',t('e1','bahu')-.2,t('e2')+E,{c:'krem',y:380,z:56}); pil('LAMPU HAZARD',t('e2','lampu'),t('e2','pasang')+E,{c:'emas',y:250,z:64}); pil('SEGITIGA',t('e2','segitiga')-.1,t('e2','terus')+E,{c:'emas',y:250,z:64}); pil('NUNGGU DI BALIK PAGAR',t('e2','nunggu')-.1,t('f1')+E,{c:'hijau',y:250,z:58});
+besar('CEK TEKANAN',t('f1','cek'),t('f1','ukurannya')+E,{y:240,z:128,c:'#ffc531'}); pil('STIKER PINTU SOPIR',t('f1','stiker')-.2,t('z1')+E,{c:'krem',y:250,z:62});
+penutup('KIRIM KE SOPIRNYA'); selesai();

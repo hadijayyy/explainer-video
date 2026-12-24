@@ -1,0 +1,23 @@
+{
+ "judul": "ban",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo lagi di tol, seratus kilometer per jam. Ban lo pecah.", "jeda": 0.22},
+  {"id": "h2", "teks": "Refleks lo pasti injek rem. Itu yang bisa bikin mobil lo kebalik.", "jeda": 0.22},
+  {"id": "h3", "teks": "Lima detik pertama yang nentuin. Dan ada satu pedal lagi yang jangan lo sentuh.", "jeda": 0.22},
+  {"id": "a1", "teks": "Satu. Pegang setir pakai dua tangan. Mobil bakal ketarik ke sisi ban yang pecah.", "jeda": 0.22},
+  {"id": "a2", "teks": "Tahan lurus. Jangan dibanting ke arah sebaliknya.", "jeda": 0.22},
+  {"id": "b1", "teks": "Dua. Angkat kaki dari gas. Biarin mesinnya yang ngerem.", "jeda": 0.22},
+  {"id": "c1", "teks": "Tiga. Jangan injek rem dalam-dalam. Bebannya pindah ke depan, mobilnya makin melintir.", "jeda": 0.22},
+  {"id": "d1", "teks": "Empat. Ini pedal yang tadi. Kalau mobil lo manual, jangan injek kopling.", "jeda": 0.22},
+  {"id": "d2", "teks": "Begitu diinjek, mesinnya nggak nahan lagi. Mobil lo meluncur bebas.", "jeda": 0.22},
+  {"id": "e1", "teks": "Udah pelan, baru rem dikit-dikit, terus minggir ke bahu jalan.", "jeda": 0.22},
+  {"id": "e2", "teks": "Nyalain lampu hazard. Pasang segitiga. Terus semua orang nunggu di balik pagar.", "jeda": 0.22},
+  {"id": "f1", "teks": "Dan sebelum masuk tol, cek tekanan bannya. Ukurannya ada di stiker pintu sopir.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke yang nyetir pas liburan ini. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

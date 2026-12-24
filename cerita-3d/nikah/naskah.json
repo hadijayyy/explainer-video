@@ -1,0 +1,26 @@
+{
+ "judul": "nikah",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Kalian udah sepakat. Nikahnya sederhana aja.", "jeda": 0.22},
+  {"id": "h2", "teks": "Anggarannya tiga puluh juta.", "jeda": 0.22},
+  {"id": "a1", "teks": "Terus keluarga bilang, undangannya kurang. Tambah seratus orang.", "jeda": 0.22},
+  {"id": "a2", "teks": "Makanannya nambah lima juta.", "jeda": 0.22},
+  {"id": "b1", "teks": "Gedungnya murah. Tapi kursi, {AC,|a se,} sama listriknya bayar lagi. Nambah empat juta.", "jeda": 0.22},
+  {"id": "c1", "teks": "Fotografernya oke. Tapi paketnya belum termasuk video. Nambah tiga juta.", "jeda": 0.22},
+  {"id": "d1", "teks": "Seragam keluarga, dua puluh orang. Nambah enam juta.", "jeda": 0.22},
+  {"id": "e1", "teks": "Seminggu sebelum acara. Suvenir kurang, tenda kurang, ada aja. Nambah empat juta.", "jeda": 0.22},
+  {"id": "f1", "teks": "Selamat. Nikah sederhana kalian, sekarang jadi lima puluh dua juta.", "jeda": 0.22},
+  {"id": "g1", "teks": "Padahal, akad di {KUA|ka u a} pas jam kerja itu gratis.", "jeda": 0.22},
+  {"id": "g2", "teks": "Kalau di luar {KUA,|ka u a,} tarif resminya enam ratus ribu.", "jeda": 0.22},
+  {"id": "s1", "teks": "Jadi sebelum bayar uang muka, lakuin tiga ini.", "jeda": 0.22},
+  {"id": "s2", "teks": "Satu. Kunci jumlah tamunya. Itu yang nentuin hampir semua harga.", "jeda": 0.22},
+  {"id": "s3", "teks": "Dua. Tanya tiap vendor, apa yang belum termasuk.", "jeda": 0.22},
+  {"id": "s4", "teks": "Tiga. Tulis batas maksimalnya, dan sepakat berdua.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke pasangan lo malam ini. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}
