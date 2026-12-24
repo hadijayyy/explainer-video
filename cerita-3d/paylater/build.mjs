@@ -5,7 +5,7 @@ const E=-.06; hook('CICILAN 200 RIBU','JADI Rp1,6 JUTA',t('h2')-.02); janji('3 c
 uang(2e5,t('a1'),t('g1')+E,[[t('a1','seratus'),15e4,'+Rp150 rb'],[t('b1','enam'),6e5,'+Rp600 rb'],[t('c1','empat'),4e5,'+Rp400 rb'],[t('d1','dua'),25e4,'+Rp250 rb']],{label:'CICILAN TIAP BULAN'});
 pil('MINGGU KE-2',t('a1')+.1,t('a1','cuma')+E,{c:'emas',y:462}); pil('BULAN KE-2',t('b1')+.05,t('b1','ganti')+E,{c:'emas',y:462}); pil('BULAN KE-3',t('c1')+.05,t('c1','tiket')+E,{c:'emas',y:462}); pil('BULAN KE-4',t('d1')+.05,t('d1','dua')+E,{c:'emas',y:462});
 pil('GAJI Rp5.000.000',t('e2','dari'),t('f1')+E,{c:'krem',y:1120,z:60});
-[['KOS','kos'],['MAKAN','makan'],['BENSIN','bensin']].forEach(([a,b],i)=>pil('belum '+a,t('f1',b)-.1,t('f2')+E,{c:'merah',y:376+i*98,z:54,rot:i%2?2:-2}));
+[['KOS','kos'],['MAKAN','makan'],['BENSIN','bensin']].forEach(([a,b],i)=>pil('belum '+a,t('f1',b)-.1,t('f2')+E,{c:'merah',y:396+i*94,z:54,rot:i%2?2:-2}));
 stempel('TELAT BAYAR',t('f2','telat'),t('g1')+E,{y:980});
 besar('KECATAT',t('g1','bisa'),t('g2')+E,{y:250,z:150,c:'#ff5a45'}); sumber('SLIK OJK · tunggakan di atas Rp1 juta',t('g1','tunggakan'),t('g2')+E);
 foto(t('g2')+E,t('s1')+E); besar('DILIHAT BANK',t('g2','dilihat'),t('s1')+E,{y:240,z:130,c:'#ffc531'}); pil('pas lo ngajuin KPR',t('g2','cicilan')-.3,t('s1')+E,{c:'krem',y:380,z:60});
