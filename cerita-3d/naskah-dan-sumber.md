@@ -106,7 +106,7 @@ Sumber:
 >
 > Nah, kata sekalian itu yang paling mahal. Nambah tujuh juta.
 >
-> Selamat. Dapur lima belas juta lo, sekarang jadi tiga puluh juta.
+> Akhirnya beres. Dapur lima belas juta lo, sekarang jadi tiga puluh juta.
 >
 > Jadi sebelum bongkar, pegang tiga aturan ini.
 >
@@ -140,7 +140,7 @@ Sumber:
 >
 > Seminggu sebelum acara. Suvenir kurang, tenda kurang, ada aja. Nambah empat juta.
 >
-> Selamat. Nikah sederhana kalian, sekarang jadi lima puluh dua juta.
+> Totalnya? Nikah sederhana kalian jadi lima puluh dua juta.
 >
 > Padahal, akad di KUA pas jam kerja itu gratis.
 >
@@ -166,7 +166,7 @@ Sumber:
 >
 > Yang bikin blong itu kebiasaan lo dari atas tadi.
 >
-> Ada satu gerakan tangan yang bisa nyegah ini. Gue kasih tau di akhir.
+> Padahal, satu gerakan tangan aja bisa nyegah ini. Tonton sampai habis.
 >
 > Di turunan panjang, rem lo tahan terus. Remnya kepanasan.
 >
