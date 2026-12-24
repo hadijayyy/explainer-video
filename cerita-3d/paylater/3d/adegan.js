@@ -39,4 +39,4 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,app,barisApp}=W; const 
  {a:a('s1'),isi:[st,h],cahaya:'studio',cam:[.4,1.25,3.0],ke:[.1,1.15,2.7],lihat:[0,1.12,0],f:(t,k)=>{cat.t=t;h.di(0,1.12,0,-.18+k*.2,-.04).layar('ct'+Math.floor((t-w('s1','tulis'))/.32),cat)}},
  {a:a('s2'),isi:[st,h],cahaya:'studio',cam:[-.4,1.25,3.0],ke:[-.1,1.15,2.65],lihat:[0,1.12,0],f:(t,k)=>{const m=t>w('s2','matiin')+.45;h.di(0,1.12,0,.18-k*.2,-.04).layar('at'+m,atur(m))}},
  {a:a('s3'),jauh:1.75,isi:[rg,A,tumpuk],cahaya:'dalam',cam:[.3,1.4,3.4],ke:[.1,1.3,2.9],lihat:[.05,.9,0],f:t=>{A.di(-.45,0,.1,.25).pose({bK:[-1.1,0,.1],sK:-.6}).muka('senyum').kedip(t);const n=t>w('s3','kecil')?(t>w('s3','berkurang')?2:3):4;susun(n,t,0,.45,.1)}},
- {a:a('z1'),foto:1}]);})();
+ {a:a('z1'),foto:1}],{geser:-0.07});})();

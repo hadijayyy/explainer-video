@@ -35,7 +35,7 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,kotak,grup,sil,bola,M,m
  {a:a('a3','kepakai')-.55,isi:[rg,V1],cahaya:D,cam:[.2,1.55,1.9],ke:[.05,1.5,1.45],lihat:[0,1.35,0],f:t=>kr(t)(V1,0,-.1,0,{bK:[-2.35,0,-.35],bN:[-2.35,0,.35],sK:-1.9,sN:-1.9},'kaget')},
  {a:a('b1'),foto:1},
  {a:a('b1','terus'),jauh:1.7,isi:[gl,X],cahaya:'remang',cam:[.2,1.5,2.0],ke:[.1,1.45,1.5],lihat:[0,1.3,0],f:t=>{gelap();W.lampu.color.set('#ff6a4a');kr(t)(X,0,0,0,{bK:[-1.3+Math.sin(t*13)*.15,0,.05],sK:-.5,bdn:[.12,0,0]},'marah')}},
- {a:a('c0'),isi:[rg,A],cahaya:D,cam:[.3,1.5,2.4],ke:[.1,1.45,2.0],lihat:[0,1.2,0],f:t=>kr(t)(A,0,-.1,.05,{bK:[-1.9,0,.3],sK:-.9},'senyum')},
+ {a:a('c0'),jauh:1.7,isi:[rg,A],cahaya:D,cam:[.3,1.5,2.4],ke:[.1,1.45,2.0],lihat:[0,1.2,0],f:t=>kr(t)(A,0,-.1,.05,{bK:[-1.9,0,.3],sK:-.9},'senyum')},
  {a:a('c1'),...HP,f:(t,k)=>{const m=t>w('c1','tutup')+.25;h.di(0,1.12,0,-.16+k*.2,-.04).layar('tt'+m,tutup(m))}},
  {a:a('c1','nggak'),jauh:1.8,isi:[gl,X],cahaya:'remang',cam:[-.2,1.5,2.0],ke:[-.1,1.45,1.6],lihat:[0,1.3,0],f:t=>{gelap();kr(t)(X,0,0,0,{bK:[-.4,0,.6],bN:[-.4,0,-.6],sK:-.9,sN:-.9},'kaget')}},
  {a:a('c2'),jauh:2.1,isi:[st,kt],...SS,cam:[.3,1.25,3.0],ke:[.1,1.15,2.6],lihat:[0,1.08,0],f:t=>{kt.position.set(0,1.08,0);kt.rotation.set(-.08,Math.PI*io(u(t,w('c2','nomor')-.3,.8))+.15,0)}},
@@ -46,4 +46,4 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,kotak,grup,sil,bola,M,m
  {a:a('d2'),...HP,f:hp('ia',iasc)},
  {a:a('z1'),...HP,f:hp('ib',ibu,-1)},
  {a:a('z1','bilang'),isi:[rg,O],cahaya:D,cam:[.3,1.5,2.4],ke:[.1,1.45,1.9],lihat:[0,1.2,0],f:t=>kr(t)(O,0,-.1,.05,TLP,'senyum')},
- {a:a('z1','follow'),foto:1}]);})();
+ {a:a('z1','follow'),foto:1}],{geser:-0.07});})();

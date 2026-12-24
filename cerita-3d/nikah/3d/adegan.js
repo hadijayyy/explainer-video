@@ -39,4 +39,4 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,kotak,grup,sil,bola,M}=
  {a:a('s2'),isi:[st,kt],...S0,cam:[.4,1.3,3.4],ke:[.1,1.2,3.0],lihat:[0,1.18,0],f:(t,k)=>{const q=t>w('s2','jumlah');kt.di(0,1.18,0,-.15+k*.2,-.04).layar(q?'kc':'tm',q?kunciG:daftarT(300))}},
  {a:a('s3'),isi:[st,kt],...S0,cam:[-.4,1.3,3.4],ke:[-.1,1.2,3.0],lihat:[0,1.18,0],f:(t,k)=>{kt.di(0,1.18,0,.15-k*.2,-.04).layar('vd',vend)}},
  {a:a('s4'),isi:[st,kt],...S0,cam:[.4,1.3,3.3],ke:[.05,1.2,2.9],lihat:[0,1.18,0],f:(t,k)=>{kt.di(0,1.18,0,-.12+k*.15,-.04).layar('sp',sep)}},
- {a:a('z1'),foto:1}]);})();
+ {a:a('z1'),foto:1}],{geser:-0.07});})();

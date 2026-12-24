@@ -113,7 +113,7 @@ export async function dunia({latar='#9fc6cf'}={}){
   const SUASANA={siang:['#a9d0d8','#fff6e6','#7f9078',1.25,'#ffe9c4',2.7,[5,9,6]],sore:['#e7b48a','#ffe2c0','#7a6a66',1.0,'#ffb877',2.9,[-6,5,5]],malam:['#101b2b','#7f9cc9','#1a2230',.55,'#9db8ea',.9,[4,8,5]],dalam:['#2b2621','#fff0d8','#8a7560',1.15,'#ffe3b8',2.0,[3,6,5]],remang:['#0f1218','#8a9cc0','#1d1c22',.32,'#8fa6d6',.5,[3,6,5]],hujan:['#6f828c','#dfe9ee','#5d6a68',1.0,'#d3e2ea',1.2,[4,9,5]],studio:['#23424a','#ffffff','#486068',1.0,'#fff2dc',2.6,[3,7,6]]};
   const semua=[]; const daftar=g=>{semua.push(g.g??g);(g.g??g).visible=false;return g};
   /** film(shots): [{a:detik, isi:[grup], cam:[x,y,z], ke:[x,y,z], lihat:[x,y,z], lihatKe, fov, cahaya, foto, f(t,k,dt)}] */
-  D._y=new THREE.Vector3(0,1,0);const film=shots=>{shots.sort((a,b)=>a.a-b.a);const V=(a,b,k)=>new THREE.Vector3(L(a[0],b[0],k),L(a[1],b[1],k),L(a[2],b[2],k));
+  D._y=new THREE.Vector3(0,1,0);const film=(shots,baku={})=>{shots.sort((a,b)=>a.a-b.a);const V=(a,b,k)=>new THREE.Vector3(L(a[0],b[0],k),L(a[1],b[1],k),L(a[2],b[2],k));
     // potongan > 3 dtk dipecah otomatis: kamera pindah sudut pas awal kata terdekat (utuh:1 = jangan)
     shots.forEach((s,i)=>{const e=shots[i+1]?.a??s.a+5,d=e-s.a;s.pt=[];if(s.foto||s.utuh||d<=3)return;const n=d>5.6?2:1;for(let j=1;j<=n;j++){const m=s.a+d*j/(n+1);const c=(window.kataMulai??[]).filter(x=>x-s.a>1.1&&e-x>1.0&&Math.abs(x-m)<.7).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];s.pt.push((c??m)-.05)}});
     window.shotList=shots.flatMap(s=>[s.a,...s.pt]).sort((a,b)=>a-b).map(x=>+x.toFixed(3)); return t=>{let i=0;while(i<shots.length-1&&t>=shots[i+1].a)i++;const s=shots[i],b=shots[i+1]?.a??s.a+5,k=cl((t-s.a)/(b-s.a)),dt=t-s.a; if(s.foto){R.setClearColor('#000');R.clear();return}
@@ -122,6 +122,6 @@ export async function dunia({latar='#9fc6cf'}={}){
       const jh=s.jauh??1.36;const np=s.pt.filter(x=>t>=x).length%2;cm.sub(lh).multiplyScalar(jh*(np?.86:1));if(np)cm.applyAxisAngle(D._y,cm.x>0?-.3:.3);{ // jangan sampai kamera di balik dinding
         const j=cm.length();S.updateMatrixWorld();const rc=new THREE.Raycaster(lh,cm.clone().normalize(),0,j+.3);const kena=rc.intersectObjects(tembok.filter(x=>{let o=x;while(o){if(!o.visible)return false;o=o.parent}return true}),false)[0];if(kena)cm.setLength(Math.max(.3,Math.min(j,kena.distance-.3)))}
       cm.add(lh);cm.y=Math.max(cm.y,.12);C.fov=s.fov??36;C.position.copy(cm);C.up.set(0,1,0);D.goyang=0;R.toneMappingExposure=s.terang??.86;s.f?.(t,k,dt);if(D.goyang){C.position.x+=Math.sin(t*61)*D.goyang;C.position.y+=Math.cos(t*53)*D.goyang}C.lookAt(lh);C.rotation.z+=s.miring??0;
-      const W=innerWidth,H=innerHeight;C.setViewOffset(W,H,0,H*(s.geser??-.03),W,H);C.updateProjectionMatrix();R.render(S,C)}};
+      const W=innerWidth,H=innerHeight;C.setViewOffset(W,H,0,H*(s.geser??baku.geser??-.03),W,H);C.updateProjectionMatrix();R.render(S,C)}};
   return Object.assign(D,{app,barisApp,ryan,hujan,awal,sun,hemi,lampu,sil,bola,kaps,pipa,papan,orang,motor,naik,mobil,hp,tabung,paket,uang,pohon,pot,lantai,dinding,jalan,bengkel,rumah,dapur,ruang,gedung,studio,awan,asap,pijar,daftar,film});
 }
