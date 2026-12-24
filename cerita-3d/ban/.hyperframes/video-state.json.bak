@@ -139,6 +139,10 @@
     "assets/mix.wav": {
       "hash": "a3ac468671bbf34f8431e3ea123d97e72eb97e3c6c1224fcfd3f9014992935d1",
       "content": "/root/.cache/hyperframes/history/592610e0-b3d5-4aaa-8ee1-31e3273b0bf5/blobs/a3/a3ac468671bbf34f8431e3ea123d97e72eb97e3c6c1224fcfd3f9014992935d1"
+    },
+    "assets/presenter.png": {
+      "hash": "82afebd59b1d36f104eaa089e7cc3d1f93095b28979c4d5322dbb33c69dd5ca5",
+      "content": "/root/.cache/hyperframes/history/592610e0-b3d5-4aaa-8ee1-31e3273b0bf5/blobs/82/82afebd59b1d36f104eaa089e7cc3d1f93095b28979c4d5322dbb33c69dd5ca5"
     }
   },
   "revisions": {},
@@ -151,5 +155,15 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "5f684950-f266-4fa7-976b-4e91ccf345a4",
+      "completedAt": 1798111241283,
+      "output": "/home/user/explainer-video/cerita-3d/ban/out/ban.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
   }
 }
