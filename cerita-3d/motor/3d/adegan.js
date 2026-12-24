@@ -22,7 +22,7 @@ window.siap=(async()=>{const W=await dunia(),{w,daftar:d,pijar}=W; const a=(b,k)
  {a:a('c1'),isi:[kota,m],cam:[.25,1.35,2.9],ke:[0,1.3,2.2],lihat:[0,1.05,0],f:(t,k,dt)=>{naiki();const v=5*dt-k*k*2;kota.maju(v);m.di(0,0,0,0).putar(v/.28);const g=t>w('c1','goyang')-.1?Math.sin(t*34)*.13:Math.sin(t*20)*.02;m.st.rotation.y=g;m.g.rotation.z=g*.18;N.muka(t>w('c1','goyang')?'kaget':'datar');W.goyang=Math.abs(g)*.05}},
  {a:a('c2'),...servis([m.kom],w('c2','habis'),[1.3,1.35,1.75],[.9,1.2,1.35],[0,.86,.35])},
  {a:a('d1'),isi:[kota,m,hujan],cahaya:'hujan',cam:[1.8,1.2,-3.4],ke:[1.3,1.0,-2.7],lihat:[0,.75,0],f:(t,k,dt)=>{naiki();const v=6*dt;kota.maju(v);const s=u(t,w('d1','ban'),.35)*Math.sin((t-w('d1','ban'))*7)*.42;m.di(s*.3,0,0,s).putar(v/.28);m.g.rotation.z=-s*.5;N.muka('kaget');jt(t)}},
- {a:a('d2'),...servis([m.rb.b,m.rd.b],w('d2','habis'),[1.7,.75,-1.9],[1.35,.6,-1.5],[0,.32,-.45])},
+ {a:a('d2'),...servis([m.rb.b,m.rd.b],w('d2','habis'),[2.0,.7,-.5],[1.6,.6,-.3],[0,.36,-.3])},
  {a:a('e1'),isi:[st,h],cahaya:'studio',cam:[-.5,1.35,3.2],ke:[-.1,1.2,2.8],lihat:[0,1.15,0],f:(t,k,dt)=>{h.di(0,1.12,0,.18-k*.2,-.04).layar('pjk0',pajak(0));if(t>w('e1','mati'))W.goyang=Math.abs(getar(t,w('e1','mati'),6,40))*.03}},
  {a:a('e2'),isi:[st,h],cahaya:'studio',cam:[.1,1.2,2.8],ke:[.3,1.2,2.6],lihat:[0,1.15,0],f:(t,k)=>{const q=t>w('e2','habis');h.di(0,1.12,0,-.05-k*.08,-.04).layar(q?'pjk1':'pjk0',pajak(q))}},
  {a:a('f1'),isi:[kota,m,Asap],cam:[-2.5,1.2,2.4],ke:[-2.0,1.1,2.0],lihat:[0,.85,-.1],f:(t,k,dt)=>{naiki();const v=1.6*dt;kota.maju(v+9);m.di(Math.sin(t*50)*.012,0,0,0).putar(v/.28);N.muka('kaget');W.asap(as,t,w('f1')-1.2,0,.45,-.4,{naik:1.3,umur:1.1,kuat:.75,sebar:.7})}},

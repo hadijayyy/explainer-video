@@ -13,7 +13,7 @@ export async function dunia({latar='#9fc6cf'}={}){
   const bola=(r,c,p,x,y,z,s=[1,1,1],o={})=>{const a=mesh(new THREE.SphereGeometry(r,22,16),c.isMaterial?c:M(c,o),p,x,y,z);a.scale.set(...s);return a};
   const kaps=(r,h,c,p,x,y,z)=>mesh(new THREE.CapsuleGeometry(r,h,6,14),c.isMaterial?c:M(c),p,x,y,z);
   const pipa=(titik,r,c,p,o={})=>mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik.map(a=>new THREE.Vector3(...a))),o.n??30,r,10),c.isMaterial?c:M(c,o.m),p);
-  const papan=(W,H,px,f,p,x,y,z,ry=0)=>{const a=stiker(W,H,px,f,p,x,y,z);a.rotation.y=ry;return a};
+  const papan=(W,H,px,f,p,x,y,z,ry=0)=>{const a=stiker(W,H,px,f,p,x,y,z);a.rotation.y=ry;tembok.push(a);return a};
   const ulang=[]; const awal=f=>ulang.push(f);   // dijalankan tiap frame sebelum f(), supaya shot tidak saling mewarisi
   // ---------- orang
   const orang=({baju='#2f6d7a',celana='#2b3340',kulit='#d9a06f',rambut='#1d1512',gaya='pria',s=1,p=S,helm,rompi,kacamata}={})=>{
@@ -75,7 +75,7 @@ export async function dunia({latar='#9fc6cf'}={}){
   const pohon=(p,x,z,s=1,c='#5f9a58')=>{const g=grup(p,x,0,z);g.scale.setScalar(s);sil(.09,.13,1.1,'#7a5a3c',g,0,.55,0);bola(.62,c,g,0,1.5,0,[1,1.05,1],{roughness:.95});bola(.42,c,g,.38,1.2,.12,[1,1,1],{roughness:.95});bola(.4,c,g,-.36,1.3,-.1,[1,1,1],{roughness:.95});return g};
   const pot=(p,x,z,s=1)=>{const g=grup(p,x,0,z);g.scale.setScalar(s);sil(.17,.12,.26,'#b5633f',g,0,.13,0);for(let i=0;i<9;i++){const d=bola(.17,i%2?'#4f8f55':'#6aa864',g,Math.cos(i*2.4)*.13,.42+acak(i)*.22,Math.sin(i*2.4)*.13,[.35,1.1,.6],{roughness:.9});d.rotation.z=Math.cos(i*2.4)*-.6}return g};
   const lantai=(p,c,W=16,Z=16,garis)=>{const o={roughness:.92};if(garis){o.map=D.kanvas(512,512,(x)=>{x.fillStyle='#fff';x.fillRect(0,0,512,512);x.strokeStyle=garis;x.lineWidth=5;for(const q of[0,256])x.strokeRect(q,-10,256,532),x.strokeRect(-10,q,532,256)});o.map.wrapS=o.map.wrapT=THREE.RepeatWrapping;o.map.repeat.set(W/1.4,Z/1.4)}const a=mesh(new THREE.PlaneGeometry(W,Z),M(c,o),p);a.rotation.x=-PI/2;a.castShadow=false;return a};
-  const dinding=(p,c,W,H,x,y,z,ry=0)=>{const a=kotak(W,H,.12,c,p,x,y,z,{r:.01,m:{roughness:.95}});a.rotation.y=ry;return a};
+  const tembok=[];const dinding=(p,c,W,H,x,y,z,ry=0)=>{const a=kotak(W,H,.12,c,p,x,y,z,{r:.01,m:{roughness:.95}});a.rotation.y=ry;return a};
   // ---------- tempat
   const jalan=({lebar=7,tol=false,p=S,rumput='#86ad6a',gunung=true,kota=false}={})=>{const g=grup(p);const r=mesh(new THREE.PlaneGeometry(90,140),M(rumput,{roughness:1}),g,0,-.03,-20);r.rotation.x=-PI/2;const a=mesh(new THREE.PlaneGeometry(lebar,140),M('#5b6168',{roughness:.95}),g,0,0,-20);a.rotation.x=-PI/2;const gr=grup(g);const mg=M('#f5f1e4',{roughness:.8});
       for(const q of[-1,1]){const l=kotak(.13,.01,140,mg,g,q*(lebar/2-.3),.008,-20,{r:.004})} const jl=tol?[-lebar/6,lebar/6]:[0];for(const x of jl)for(let i=0;i<24;i++)kotak(.14,.01,2.2,mg,gr,x,.008,-66+i*5,{r:.004});
@@ -119,7 +119,9 @@ export async function dunia({latar='#9fc6cf'}={}){
     window.shotList=shots.flatMap(s=>[s.a,...s.pt]).sort((a,b)=>a-b).map(x=>+x.toFixed(3)); return t=>{let i=0;while(i<shots.length-1&&t>=shots[i+1].a)i++;const s=shots[i],b=shots[i+1]?.a??s.a+5,k=cl((t-s.a)/(b-s.a)),dt=t-s.a; if(s.foto){R.setClearColor('#000');R.clear();return}
       semua.forEach(g=>g.visible=false);ulang.forEach(q=>q());s.isi.forEach(g=>(g.g??g).visible=true);const q=SUASANA[s.cahaya??'siang'];S.background.set(s.latar??q[0]);S.fog.color.set(s.latar??q[0]);hemi.color.set(q[1]);hemi.groundColor.set(q[2]);hemi.intensity=q[3];sun.color.set(q[4]);sun.intensity=q[5];S.environmentIntensity=.18+q[3]*.28;lampu.intensity=0;
       const lh=V(s.lihat,s.lihatKe??s.lihat,s.linear?k:io(k));sun.position.set(lh.x+q[6][0],lh.y+q[6][1],lh.z+q[6][2]);sun.target.position.copy(lh); const cm=V(s.cam,s.ke??s.cam,s.linear?k:k*.85+eo(k)*.15);
-      const jh=s.jauh??1.36;const np=s.pt.filter(x=>t>=x).length%2;cm.sub(lh).multiplyScalar(jh*(np?.86:1));if(np)cm.applyAxisAngle(D._y,cm.x>0?-.3:.3);cm.add(lh);cm.y=Math.max(cm.y,.12);C.fov=s.fov??36;C.position.copy(cm);C.up.set(0,1,0);D.goyang=0;R.toneMappingExposure=s.terang??.86;s.f?.(t,k,dt);if(D.goyang){C.position.x+=Math.sin(t*61)*D.goyang;C.position.y+=Math.cos(t*53)*D.goyang}C.lookAt(lh);C.rotation.z+=s.miring??0;
+      const jh=s.jauh??1.36;const np=s.pt.filter(x=>t>=x).length%2;cm.sub(lh).multiplyScalar(jh*(np?.86:1));if(np)cm.applyAxisAngle(D._y,cm.x>0?-.3:.3);{ // jangan sampai kamera di balik dinding
+        const j=cm.length();S.updateMatrixWorld();const rc=new THREE.Raycaster(lh,cm.clone().normalize(),0,j+.3);const kena=rc.intersectObjects(tembok.filter(x=>{let o=x;while(o){if(!o.visible)return false;o=o.parent}return true}),false)[0];if(kena)cm.setLength(Math.max(.3,Math.min(j,kena.distance-.3)))}
+      cm.add(lh);cm.y=Math.max(cm.y,.12);C.fov=s.fov??36;C.position.copy(cm);C.up.set(0,1,0);D.goyang=0;R.toneMappingExposure=s.terang??.86;s.f?.(t,k,dt);if(D.goyang){C.position.x+=Math.sin(t*61)*D.goyang;C.position.y+=Math.cos(t*53)*D.goyang}C.lookAt(lh);C.rotation.z+=s.miring??0;
       const W=innerWidth,H=innerHeight;C.setViewOffset(W,H,0,H*(s.geser??-.03),W,H);C.updateProjectionMatrix();R.render(S,C)}};
   return Object.assign(D,{app,barisApp,ryan,hujan,awal,sun,hemi,lampu,sil,bola,kaps,pipa,papan,orang,motor,naik,mobil,hp,tabung,paket,uang,pohon,pot,lantai,dinding,jalan,bengkel,rumah,dapur,ruang,gedung,studio,awan,asap,pijar,daftar,film});
 }

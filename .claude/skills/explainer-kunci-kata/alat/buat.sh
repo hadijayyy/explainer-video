@@ -18,7 +18,7 @@ case "$T" in
         cp "$KUNCI_KATA_HOME/node_modules/gsap/dist/gsap.min.js" "$P/assets/"; cp "$KUNCI_KATA_HOME/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2" "$P/assets/bricolage.woff2"; echo "proyek: $P";;
   suara) suara;; susun) susun;; render) render;; hasil) hasil "$1";;
   intip) node "$A/intip.mjs" "$P" "$@";;
-  dunia) node "$A/hook3d.mjs" "$P" alat/dunia.html assets/dunia.mp4 penuh --skala "${SKALA:-.75}" "$@";;
+  dunia) node "$A/hook3d.mjs" "$P" alat/dunia.html assets/dunia.mp4 penuh --skala "${SKALA:-.75}" "$@";;  # --ulang 31.5,33 = rentang itu saja
   hook) node "$A/hook3d.mjs" "$P" "$@";;
   sinkron) "$PY" "$A/sinkron.py" "$P" "$P/out/$(basename "$(cd "$P" && pwd)").mp4";;
   cek) o="$("$HF" check "$P" 2>/dev/null || true)"; grep -A1 "✗" <<<"$o" || echo "hyperframes: tidak ada error"; echo "(text_occluded pas pergantian adegan itu wajar: adegan baru menutup yang lama)";;
