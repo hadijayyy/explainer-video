@@ -25,6 +25,7 @@ $A/buat.sh susun video-x    # build.mjs -> index.html, mix audio, lint
 $A/buat.sh intip video-x 3.2,8,14   # screenshot detik tertentu TANPA render; tanpa daftar = tiap adegan
 $A/buat.sh cek   video-x    # pemeriksaan bawaan HyperFrames
 $A/buat.sh render video-x   # MP4 + ukuran suara + lembar kontak
+$A/buat.sh sinkron video-x  # transkrip balik MP4, cek kata tepat waktu
 ```
 
 Periksa dari yang paling murah: susun, intip, cek, baru render. `render` dan `hook` makan beberapa menit: jalankan sebagai tugas latar dari alat Bash, bukan dengan `nohup … &`, karena HyperFrames berhenti kalau proses induknya selesai.

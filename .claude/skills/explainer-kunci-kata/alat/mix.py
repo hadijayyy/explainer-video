@@ -54,4 +54,7 @@ m=(V*1.0+fx*.34*(.6+.4*duck)+mu*.085*duck)[:N]; m*=.8/np.abs(m).max(); st=np.sta
 F='loudnorm=I=-14:TP=-1.5:LRA=9'; r=subprocess.run(['ffmpeg','-hide_banner','-i',P/'build/mentah.wav','-af',F+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr
 j=json.loads(re.search(r'\{[^{}]*\}\s*$',r).group()); (P/'assets').mkdir(exist_ok=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',P/'build/mentah.wav','-af',f"{F}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']},alimiter=limit=0.76:attack=2:release=60:level=disabled",'-ar','48000',P/'assets/mix.wav'],check=True)
+# naikkan lagi ke -14 kalau limiter bikin turun
+r=subprocess.run(['ffmpeg','-hide_banner','-i',P/'assets/mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr; I=float(r.rsplit('I:',1)[1].split()[0])
+subprocess.run(['ffmpeg','-v','error','-y','-i',P/'assets/mix.wav','-af',f"volume={-14-I:.2f}dB,aresample=192000,alimiter=limit=0.76:attack=2:release=60:level=disabled",'-ar','48000',P/'build/mix2.wav'],check=True); (P/'build/mix2.wav').replace(P/'assets/mix.wav')
 rasio=20*np.log10(np.sqrt((V[:N]**2).mean())/np.sqrt(((fx*.34+mu*.085)[:N]**2).mean())); print(f'mix.wav: suara {rasio:.1f} dB di atas musik+SFX')

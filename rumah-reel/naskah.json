@@ -15,7 +15,7 @@
   {"id": "a4", "teks": "Total yang lo bayar, dua koma satu miliar.", "jeda": 0.4},
   {"id": "b1", "teks": "Dua. Cek nama lo di {iDebKu.|ai deb ku.}", "jeda": 0.26},
   {"id": "b2", "teks": "Punya {OJK,|o je ka,} gratis. Ada tunggakan? Beresin sekarang.", "jeda": 0.4},
-  {"id": "c1", "teks": "Tiga. Kecilin cicilan lain.", "jeda": 0.26},
+  {"id": "c1", "ulang": 1, "teks": "Tiga. Kecilin cicilan lain.", "jeda": 0.26},
   {"id": "c2", "teks": "Bank biasanya batasin cicilan di tiga puluh sampai empat puluh persen gaji. {Paylater|peileter} ikut kehitung.", "jeda": 0.4},
   {"id": "d1", "teks": "Empat. Jangan bayar calo.", "jeda": 0.26},
   {"id": "d2", "teks": "Programnya belum jalan. Kalau ada yang minta uang buat jatah kuota, jangan ditransfer.", "jeda": 0.4},

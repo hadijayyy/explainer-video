@@ -1,7 +1,8 @@
-# Draf naskah: 5 video trending (24 Desember 2026)
+# Naskah dan sumber: 5 video trending (24 Desember 2026)
 
-Narator VoxCPM2 (cowok akhir 20-an), sapaan "lo", handle @ryanhadiii, masing-masing sekitar 60-80 detik.
+Narator VoxCPM2 (cowok akhir 20-an), sapaan "lo", handle @ryanhadiii, masing-masing 58-66 detik.
 Urutan di bawah = urutan produksi dan posting, dari yang paling cepat basi.
+Kode tiap video: `hujan-reel/`, `hotel-reel/`, `kloning-reel/`, `hoaks-reel/`, `rumah-reel/`. Foto presenter dan MP4-nya tidak disimpan di repo ini.
 
 ## 1. Hujan ekstrem saat mudik
 
