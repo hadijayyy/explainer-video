@@ -383,3 +383,121 @@ Sumber:
 - https://suarapublik.id/modus-iming-iming-bebas-annual-fee-warga-palembang-kehilangan-rp99-juta-usai-berikan-kode-otp/
 - https://www.liputan6.com/bisnis/read/8327162/penipu-mengaku-petugas-bank-dan-minta-otp-bri-bagikan-cara-menghindari-voice-phishing
 - IASC: iasc.ojk.go.id, lewat siaran pers OJK (dari ringkasan pencarian)
+
+## 11. QRIS kotak amal yang ditempel orang (`qris/`)
+
+Pola open/close loop. Kasus nyata Jakarta, April 2023. Tokoh, tempat, dan layar HP cuma reka ulang.
+
+> Kotak amal ini di-scan banyak orang. Uangnya nggak pernah sampai ke masjid.
+>
+> Kodenya nggak rusak. Transfernya berhasil. Terus uangnya ke mana?
+>
+> Ke rekening orang lain. Stiker aslinya udah ketutup stiker baru.
+>
+> Siapa yang nempel? CCTV nangkep satu orang. Dia nengok kanan, kiri, terus nempel.
+>
+> Dan bukan cuma di situ. Polisi nyebut, tiga puluh delapan tempat.
+>
+> Kok nggak ada yang curiga? Soalnya nama yang muncul di HP, kedengerannya bener.
+>
+> Bukan nama orang. Tapi, Restorasi Masjid.
+>
+> Stikernya mirip, namanya meyakinkan. Terus gimana bedainnya?
+>
+> Ada satu hal yang nggak bisa dia palsuin. Itu di langkah ketiga.
+>
+> Satu. Raba stikernya. Ada stiker lain di bawahnya? Jangan bayar.
+>
+> Dua. Baca namanya, terus tanya yang jaga. Ini bener nama kalian?
+>
+> Tiga, ini kuncinya. HP yang jaga. Begitu lo bayar, HP dia harus dapet notifikasi.
+>
+> Nggak masuk juga? Jangan pergi dulu. Cek bareng-bareng.
+>
+> Nah, kalau lo yang punya warung? Scan kode lo sendiri, tiap mau buka.
+>
+> QRIS di warung langganan lo, terakhir dicek kapan? Kirim ke yang punya. Follow Ryan Hadi, biar lo tau duluan.
+
+Sumber:
+- https://tirto.id/kronologi-imam-mahlil-sebar-qris-palsu-di-masjid-fakta-fakta-gEH4 (dibaca: nama "Restorasi Masjid", rekaman CCTV, stiker menimpa yang asli)
+- https://kabar24.bisnis.com/read/20230411/16/1645850/tersangka-tempel-stiker-qris-palsu-di-38-tempat-berikut-titik-lokasinya (38 tempat; dari ringkasan pencarian)
+- https://finance.detik.com/moneter/d-7400005/waspada-qris-palsu-bi-bagikan-tips-aman-transaksi-biar-tak-jadi-korban (dibaca: BI, pedagang cek notifikasi, pembeli cocokkan nama)
+
+## 12. Ditilang di kota yang nggak pernah lo datengin (`tilang/`)
+
+Pola open/close loop. Cerita ilustrasi. "Dari foto yang lo posting" cuma kemungkinan, bukan temuan polisi.
+
+> Lo dapet surat tilang. Dari kota yang nggak pernah lo datengin.
+>
+> Lo buka fotonya. Motornya sama. Platnya juga sama.
+>
+> Padahal jam segitu, motor lo ada di garasi. Terus itu motor siapa?
+>
+> Motor orang lain, yang pakai nomor plat lo. Buat apa?
+>
+> Biar tiap dia ngelanggar, suratnya dateng ke rumah lo.
+>
+> Emang banyak yang begini? Januari sampai Juli, kamera polisi nangkep enam belas ribu lebih plat palsu, atau tanpa plat.
+>
+> Terus dia dapet nomor lo dari mana? Bisa jadi, dari foto motor yang lo posting sendiri.
+>
+> Yaudah, diemin aja, kan nggak salah? Jangan. STNK lo yang bisa diblokir.
+>
+> Terus gimana buktiinnya? Jawabannya ada di foto tilang itu sendiri.
+>
+> Satu. Jangan klik link dari chat. Ketik sendiri situs resminya.
+>
+> Dua. Buka fotonya, cari bedanya. Spion, stiker, lecet, warna pelek.
+>
+> Tiga. Foto motor lo dari semua sisi. Siapin STNK, sama bukti motor lo lagi di mana.
+>
+> Bawa ke posko tilang elektronik. Jangan nunda, umumnya batasnya delapan hari.
+>
+> Terus biar nggak kejadian lagi? Tutup platnya, sebelum lo posting.
+>
+> Coba cek foto motor lo yang terakhir. Platnya kelihatan nggak? Follow Ryan Hadi, biar lo tau duluan.
+
+Sumber:
+- https://www.idntimes.com/automotive/car/5-hal-yang-harus-dilakukan-saat-terkena-tilang-etle-akibat-salah-data-c1c2-01-bfjms-gymmn5 (dibaca: situs resmi, cocokkan ciri fisik, bukti, posko, blokir STNK)
+- https://radarbojonegoro.jawapos.com/bojonegoro/2612220037/mitos-tilang-etle-motor-yang-sudah-dijual-tak-perlu-direspons (dibaca: umumnya paling lambat delapan hari sejak pelanggaran)
+- https://korlantas.polri.go.id/2026-08-04-16-812-pelanggaran-plat-nomor-terekam-etle-korlantas-polri-perkuat-dengan-sistem-face-recognition/ (16.812 pelanggaran, Januari sampai Juli 2026; dari ringkasan pencarian, situsnya nggak bisa dibuka)
+
+## 13. Rumah kosong, tagihan air malah naik (`air/`)
+
+Pola open/close loop. Cerita dan angka tagihan cuma ilustrasi.
+
+> Rumah lo kosong seminggu. Pas pulang, tagihan airnya malah naik.
+>
+> Semua keran mati. Nggak ada yang pakai. Terus airnya ke mana?
+>
+> Lo cek meterannya. Keran udah mati semua, tapi jarumnya masih muter.
+>
+> Berarti ada yang bocor. Tapi di mana? Lantai kering. Dinding kering.
+>
+> Bocornya di tempat yang emang selalu basah. Toilet.
+>
+> Kok nggak kelihatan? Airnya turun pelan, dari tangki ke kloset. Nggak ada genangan.
+>
+> Pelan doang, emang seberapa banyak? Bisa sampai tujuh ratus liter sehari.
+>
+> Itu hampir empat puluh galon. Tiap hari.
+>
+> Terus gimana mastiinnya? Lo cuma butuh satu benda dari dapur.
+>
+> Tapi pertama, catat angka meteran. Jangan pakai air dua jam. Angkanya berubah? Fix, bocor.
+>
+> Kedua, ini bendanya. Pewarna makanan. Tetesin ke tangki toilet, jangan disiram.
+>
+> Tunggu sepuluh menit. Air di kloset ikut berwarna? Ketemu pelakunya.
+>
+> Harus bongkar toilet? Nggak. Seringnya cuma karet klep di dalam tangki yang aus.
+>
+> Kalau toiletnya aman, tapi meteran tetep muter? Berarti pipanya. Panggil tukang.
+>
+> Sekarang coba ke kamar mandi, terus dengerin. Ada suara air nggak? Follow Ryan Hadi, biar lo tau duluan.
+
+Sumber:
+- https://www.epa.gov/watersense/fix-leak-week (dibaca: meteran dua jam, pewarna di tangki, tunggu 10 menit, siram setelahnya)
+- https://blogs.ifas.ufl.edu/sarasotaco/2022/02/25/leaky-toilets-lead-to-leaky-wallets/ (dibaca: sampai 200 galon AS per hari, sekitar 757 liter)
+- https://www.nyc.gov/site/dep/water/detecting-toilet-leaks.page (dibaca: karet klep dan katup isi penyebab paling umum)
+- Hitungan galon: 757 liter dibagi 19 liter, sekitar 39,8

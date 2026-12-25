@@ -1,0 +1,25 @@
+{
+ "judul": "air",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Rumah lo kosong seminggu. Pas pulang, tagihan airnya malah naik.", "jeda": 0.22},
+  {"id": "h2", "teks": "Semua keran mati. Nggak ada yang pakai. Terus airnya ke mana?", "jeda": 0.22},
+  {"id": "a1", "teks": "Lo cek meterannya. Keran udah mati semua, tapi jarumnya masih muter.", "jeda": 0.22},
+  {"id": "a2", "teks": "Berarti ada yang bocor. Tapi di mana? Lantai kering. Dinding kering.", "jeda": 0.22},
+  {"id": "a3", "teks": "Bocornya di tempat yang emang selalu basah. Toilet.", "jeda": 0.22},
+  {"id": "b1", "teks": "Kok nggak kelihatan? Airnya turun pelan, dari tangki ke kloset. Nggak ada genangan.", "jeda": 0.22},
+  {"id": "b2", "teks": "Pelan doang, emang seberapa banyak? Bisa sampai tujuh ratus liter sehari.", "jeda": 0.22},
+  {"id": "b3", "teks": "Itu hampir empat puluh galon. Tiap hari.", "jeda": 0.22},
+  {"id": "c0", "teks": "Terus gimana mastiinnya? Lo cuma butuh satu benda dari dapur.", "jeda": 0.22},
+  {"id": "c1", "teks": "Tapi pertama, catat angka meteran. Jangan pakai air dua jam. Angkanya berubah? Fix, bocor.", "jeda": 0.22},
+  {"id": "c2", "teks": "Kedua, ini bendanya. Pewarna makanan. Tetesin ke tangki toilet, jangan disiram.", "jeda": 0.22},
+  {"id": "c3", "teks": "Tunggu sepuluh menit. Air di kloset ikut berwarna? Ketemu pelakunya.", "jeda": 0.22},
+  {"id": "d1", "teks": "Harus bongkar toilet? Nggak. Seringnya cuma karet klep di dalam tangki yang aus.", "jeda": 0.22},
+  {"id": "d2", "teks": "Kalau toiletnya aman, tapi meteran tetep muter? Berarti pipanya. Panggil tukang.", "jeda": 0.22},
+  {"id": "z1", "teks": "Sekarang coba ke kamar mandi, terus dengerin. Ada suara air nggak? Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

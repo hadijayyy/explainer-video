@@ -10,7 +10,7 @@ export const jatuh=k=>{const n=7.5625,d=2.75;return k<1/d?n*k*k:k<2/d?n*(k-=1.5/
 export const getar=(t,a,d=7,f=46)=>{const k=t-a;return k<0?0:Math.exp(-k*d)*Math.sin(k*f)};
 export async function mulai({latar='#101820',fov=34,env=.35,kabut=[12,26]}={}){
   await document.fonts.load('800 40px BG'); await document.fonts.load('500 40px BG');
-  const kata=(await (await fetch('/build/kata.json')).json()).kata, V0=.3; window.kataMulai=kata.map(x=>V0+x.start); const w=(b,k)=>{const x=kata.find(x=>x.baris==b&&(k==null||x.text.toLowerCase().replace(/[^a-z0-9-]/g,'').startsWith(k)));if(!x)throw Error(`kata ${b} ${k}`);return V0+x.start};
+  const kata=(await (await fetch('/build/kata.json')).json()).kata, V0=.3; window.kataMulai=kata.map(x=>V0+x.start); const w=(b,k)=>{const [q,no]=(k??'').split(':'),x=kata.filter(x=>x.baris==b&&x.text.toLowerCase().replace(/[^a-z0-9-]/g,'').startsWith(q))[(no??1)-1];if(!x)throw Error(`kata ${b} ${k}`);return V0+x.start};
   const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); R.setPixelRatio(1); R.setSize(innerWidth,innerHeight,false); document.body.append(R.domElement);
   R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.ACESFilmicToneMapping;
   const S=new THREE.Scene(); S.background=new THREE.Color(latar); S.fog=new THREE.Fog(latar,...kabut); S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=env;

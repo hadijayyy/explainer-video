@@ -34,3 +34,5 @@ svg{display:inline-block;overflow:visible}
 .ceklis h3{font-size:58px;font-weight:800;color:#e5402f;margin-bottom:16px;letter-spacing:-.02em}
 .ceklis p{display:flex;align-items:center;gap:24px;font-size:var(--z);font-weight:700;letter-spacing:-.03em;white-space:nowrap;margin-top:12px}
 .ceklis i{font-style:normal;flex:none;width:68px;height:68px;border-radius:18px;background:#22a861;color:#fff;font-size:48px;line-height:62px;text-align:center}
+.cincin{visibility:hidden;position:absolute;left:920px;width:104px;height:104px;z-index:6}
+.tanya{display:inline-block;background:#fff;color:#e5402f;border-radius:34px;padding:14px 38px 22px;font-size:62px;white-space:nowrap;box-shadow:0 10px 30px #14110f55}

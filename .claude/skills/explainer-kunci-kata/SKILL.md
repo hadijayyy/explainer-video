@@ -63,6 +63,7 @@ $A/buat.sh jadi cerita-3d/baru                # 3D + susun + MP4 akhir, ~4 menit
 - Framing dasar per video: `film([...],{geser:-.07})`.
 - `lint` untuk seri ini: jarak antar perubahan maksimal 3 detik, potongan minimal 0,35 detik.
 - **Pertanyaan berantai** (dipelajari dari @theseomethod, "how to make a video go viral"): tiap baris menjawab pertanyaan sebelumnya sekaligus memunculkan yang baru. Uji naskah: tulis di samping tiap baris pertanyaan yang muncul di kepala penonton. Dua baris berturut-turut tanpa pertanyaan = tempat orang kabur, tulis ulang. Pertanyaan utama dari hook baru dijawab di ujung; bagian langkah bernomor paling rawan, jadi sisakan satu hal yang belum dijawab sampai langkah terakhir.
+  Penandanya di `build.mjs`: `loop([['Terus uangnya ke mana?', buka, tutup, teksHilang], ...])`. Lingkaran merah kebuka selama belum dijawab, jadi centang hijau tepat di kata jawabannya. Contoh jadi: `cerita-3d/qris`, `tilang`, `air`. Kata yang sama kedua kali di satu baris: `t('b1','nggak:2')`. Benda bergerak yang punya `papan` (surat, plat, motor) didaftarkan ke `W.bebas(...)` supaya kamera nggak nabrak.
 - Belajar dari kreator lain berarti meniru ritme dan struktur, bukan klip, kalimat, atau tokohnya.
 
 ## Urutan kerja

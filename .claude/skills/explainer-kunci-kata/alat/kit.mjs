@@ -6,7 +6,7 @@ export function kit(P,{fps=30,V0=.3,judul='Explainer',merek='',warna={}}={}){
   const by={}; W.forEach(w=>(by[w.baris]??=[]).push(w)); const bersih=s=>s.toLowerCase().replace(/[^a-z0-9%-]/g,'');
   const TOTAL=+(meta.durasi+V0).toFixed(3); const js=[],html=[],sfx=[],visual=[],beats=[],angka=[],teks=[],fr=x=>+(Math.round(x*fps)/fps).toFixed(4);
   /** t('a4','titik') = detik kata itu diucapkan. t('a4') = awal baris. Kata tidak ada = build gagal. */
-  const cari=(b,k=0)=>{const a=by[b]; if(!a) throw Error(`baris "${b}" tidak ada di naskah`); const w=typeof k=='string'?a.find(x=>bersih(x.text).startsWith(k)):a.at(k); if(!w) throw Error(`kata "${k}" tidak ada di baris "${b}". Pilih kata lain untuk adegan ini.`); return w};
+  const cari=(b,k=0)=>{const a=by[b]; if(!a) throw Error(`baris "${b}" tidak ada di naskah`); const [q,no]=String(k).split(':'),w=typeof k=='string'?a.filter(x=>bersih(x.text).startsWith(q))[(no??1)-1]:a.at(k); if(!w) throw Error(`kata "${k}" tidak ada di baris "${b}". Pilih kata lain untuk adegan ini.`); return w};
   const t=(b,k)=>cari(b,k).start, akhir=(b,k=-1)=>cari(b,k).end;
   const bunyi=(jenis,at,vol=1)=>jenis&&sfx.push([jenis,+at.toFixed(3),vol]); let kini=null;
   const cat1=(id,at,utama=1)=>visual.push({id,at:+at.toFixed(3),utama,beat:kini?.id});
