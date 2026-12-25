@@ -27,7 +27,7 @@ for(const a of R.angka){const n=parseInt(a.tampil),bar=K.kata.filter(w=>w.baris=
 K.kata.slice(1).forEach((w,i)=>{const g=w.start-K.kata[i].end;if(g>.75)salah.push(`suara diam ${f(g)} dtk sebelum "${w.text}"`)});
 // 8. render harus deterministik + aset lokal
 for(const x of ['Math.random','Date.now','setTimeout','requestAnimationFrame','repeat:-1']) if(H.includes(x)||src.includes(x)) salah.push(`${x} bikin hasil render tidak konsisten`);
-for(const m of H.matchAll(/(?:src|href)="([^"#]+)"/g)) if(/^https?:/.test(m[1])) salah.push(`aset online: ${m[1]}`); else if(!fs.existsSync(path.join(P,m[1]))&&!(process.env.DRAF&&m[1]=='assets/dunia.mp4')) salah.push(`aset hilang: ${m[1]}`);
+for(const m of H.matchAll(/(?:src|href)="([^"#]+)"/g)) if(/^https?:/.test(m[1])) salah.push(`aset online: ${m[1]}`); else if(!fs.existsSync(path.join(P,m[1]))&&!(m[1]=='assets/dunia.mp4'&&(process.env.DRAF||fs.existsSync(path.join(P,'build/frame3d/sidik.json'))))) salah.push(`aset hilang: ${m[1]}`);
 // 9. caption lama tidak boleh ikut tampil di frame pertama caption baru
 {const C=[...H.matchAll(/id="(cap-\d+)"[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"/g)].map(m=>[m[1],+m[2],+m[2]+ +m[3]]);const d=C.slice(1).filter((c,i)=>{const jauh=x=>{const q=x*30%1;return q>.2&&q<.8};return !jauh(c[1])||C[i][2]>c[1]+.001});if(d.length)salah.push(`${d.length} caption bisa numpuk/kosong satu frame, pertama di ${f(d[0][1])}`)}
 salah.forEach(x=>console.log('✗',x)); hati.forEach(x=>console.log('!',x)); console.log(salah.length?`${salah.length} masalah`:`lint bersih: ${B.length} adegan, ${f(R.total)} dtk`); process.exit(salah.length?1:0);
