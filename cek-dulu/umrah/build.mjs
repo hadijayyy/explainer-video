@@ -5,7 +5,7 @@ const {cekdulu,S,besar,teks,pil,kartu,foto,sorot,alamat,chat}=await import(path.
 const D=cekdulu(P,{judul:'Cek 4 hal ini sebelum DP umrah'}); const {t,akhir,hook,adegan,langkah,rekap,orang,js,TOTAL}=D; const M='#ff4d3d',E='#f6c445',HJ='#46d18a'; const kiri={x:-50,y:0};
 
 // ---- hook
-hook('h1',0,t('h2')-.06,{label:'Rumah lu',isi:besar('h1-a',60,300,'Umrah nyokap',122)+besar('h1-b',60,425,'UDAH LUNAS.',136,HJ)},b=>{b.ke('#h1-a',0,{scale:1.03,transformOrigin:'0% 50%',duration:1.2,ease:'power1.out'});b.ke('#h1-b',t('h1','lunas'),{scale:1.05,transformOrigin:'0% 50%',duration:.25},{sfx:'pasang'})});
+hook('h1',0,t('h2')-.06,{label:'Rumah lu',isi:besar('h1-a',60,300,'Umrah nyokap',122)+pil('h1-b',60,440,'UDAH LUNAS',{ik:'v',g:104,k:'aman'})},b=>{b.ke('#h1-a',0,{scale:1.03,transformOrigin:'0% 50%',duration:1.2,ease:'power1.out'});b.ke('#h1-b',t('h1','lunas'),{scale:1.05,transformOrigin:'0% 50%',duration:.25},{sfx:'pasang'})});
 hook('h2',t('h2')-.06,t('h3')-.06,{label:'Kantor travel',isi:besar('h2-a',60,300,'Tiketnya',132)+besar('h2-b',60,430,'BELUM DIBELI.',136,M)},b=>{b.masuk('#h2-a',t('h2','tiketnya')+.05,kiri);b.slam('#h2-b',t('h2','belum'),{sfx:'dung'})});
 hook('h3',t('h3')-.06,t('h4')-.06,{label:'Jadwal',isi:pil('h3-a',60,310,'Koper udah dibagiin',{ik:'v'})+pil('h3-b',60,460,'Grupnya rame',{ik:'v'})+besar('h3-c',60,1110,'Berangkatnya',116)+besar('h3-d',60,1220,'MUNDUR TERUS.',119,M)},b=>{b.pop('#h3-a',t('h3','kopernya'),{sfx:'tik'});b.pop('#h3-b',t('h3','rame'),{sfx:'tik'});b.masuk('#h3-c',t('h3','berangkatnya'),{y:30});b.slam('#h3-d',t('h3','mundur'),{sfx:'dung'})});
 const h4b=t('h4','yang')-.08;
