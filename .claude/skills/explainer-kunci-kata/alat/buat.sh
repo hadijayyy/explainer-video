@@ -7,7 +7,7 @@ A="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; export ALAT="$A" KUNCI_KATA_H
 T="${1:-}"; P="${2:-}"; [ -n "$T" ] && [ -n "$P" ] || { sed -n 2,4p "$0"; exit 2; }; shift 2
 PY="$KUNCI_KATA_HOME/venv/bin/python"; HF="$KUNCI_KATA_HOME/node_modules/.bin/hyperframes"
 suara(){ local py="$PY"; grep -q '"voxcpm"' "$P/naskah.json" && py="$KUNCI_KATA_HOME/venv-vox/bin/python"; "$py" "$A/suara.py" "$P" 2>&1 | grep -E "^(vo |RAGU|Traceback|[A-Za-z]*Error)|File \"" ; test "${PIPESTATUS[0]}" = 0; }
-susun(){ node "$P/build.mjs" && "$PY" "$A/mix.py" "$P" && node "$A/lint.mjs" "$P" && { ! grep -q 'id="foto' "$P/index.html" || [ ! -d "$P/build/frame3d" ] || "$PY" "$A/kedip.py" "$P"; }; }
+susun(){ node "$P/build.mjs" && "$PY" "$A/mix.py" "$P" && node "$A/lint.mjs" "$P" && { ! grep -q 'id="foto' "$P/index.html" || [ -n "$DRAF" ] || [ ! -d "$P/build/frame3d" ] || "$PY" "$A/kedip.py" "$P"; }; }
 cerita(){ grep -q '"jenis": "cerita"' "$P/build/rencana.json" 2>/dev/null; }
 dunia(){ node "$A/hook3d.mjs" "$P" alat/dunia.html - penuh --skala "${SKALA:-.75}" "$@"; }  # frame yang tidak berubah dipakai ulang otomatis
 render(){ mkdir -p "$P/out"; local o="$P/out/$(basename "$(cd "$P" && pwd)").mp4"
@@ -28,7 +28,7 @@ case "$T" in
   suara) suara;; susun) susun;; render) render;; hasil) hasil "$1";;
   intip) node "$A/intip.mjs" "$P" "$@";;
   dunia) dunia "$@";;
-  draf) susun && node "$A/hook3d.mjs" "$P" alat/dunia.html - penuh --draf && node "$A/rakit.mjs" "$P" "$P/out/draf.mp4" --draf;;
+  draf) export DRAF=1; susun && node "$A/hook3d.mjs" "$P" alat/dunia.html - penuh --draf && node "$A/rakit.mjs" "$P" "$P/out/draf.mp4" --draf;;
   jadi) node "$P/build.mjs" && dunia "$@" && susun && render;;
   hook) node "$A/hook3d.mjs" "$P" "$@";;
   sinkron) "$PY" "$A/sinkron.py" "$P" "$P/out/$(basename "$(cd "$P" && pwd)").mp4";;
