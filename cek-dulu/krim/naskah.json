@@ -1,0 +1,110 @@
+{
+ "judul": "cek-krim",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {
+   "id": "h1",
+   "teks": "Krim lu ada nomor {BPOM-nya|be pom nya}.",
+   "jeda": 0.12
+  },
+  {
+   "id": "h2",
+   "teks": "Isinya merkuri.",
+   "jeda": 0.3
+  },
+  {
+   "id": "h3",
+   "teks": "Nomornya bener, kemasannya rapi. Yang salah, isinya.",
+   "jeda": 0.26
+  },
+  {
+   "id": "h4",
+   "teks": "Bulan November, {BPOM|be pom} ngumumin sebelas kosmetik berbahaya. Lima di antaranya nyantumin nomor {BPOM|be pom}.",
+   "jeda": 0.26
+  },
+  {
+   "id": "p1",
+   "teks": "Cek empat hal ini dulu, sebelum lu oles lagi.",
+   "jeda": 0.24
+  },
+  {
+   "id": "a1",
+   "teks": "Satu. Ketik nomornya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "a2",
+   "teks": "Buka {cekbpom.pom.go.id|cek be pom titik pom titik go titik i de}, masukin nomor {NA|en a} yang ada di kemasan.",
+   "jeda": 0.26
+  },
+  {
+   "id": "a3",
+   "teks": "Empat dari lima krim tadi, nomornya udah nggak ketemu. Izinnya dicabut.",
+   "jeda": 0.4
+  },
+  {
+   "id": "b1",
+   "teks": "Dua. Cocokin namanya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "b2",
+   "teks": "Nama produk, merek, sama pabriknya, harus sama persis kayak di kemasan.",
+   "jeda": 0.26
+  },
+  {
+   "id": "b3",
+   "teks": "Kalau nomornya punya produk lain, jangan dipakai.",
+   "jeda": 0.4
+  },
+  {
+   "id": "c1",
+   "teks": "Tiga. Cek daftar tarikannya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "c2",
+   "teks": "Nomornya ketemu, belum tentu aman. Satu krim yang ditarik itu, nomornya masih muncul pas video ini dibuat.",
+   "jeda": 0.26
+  },
+  {
+   "id": "c3",
+   "teks": "Jadi buka {pom.go.id|pom titik go titik i de}, bagian siaran pers. Tiap tiga bulan, nama-namanya dirilis di situ.",
+   "jeda": 0.4
+  },
+  {
+   "id": "d1",
+   "teks": "Empat. Jauhin etiket biru di toko online.",
+   "jeda": 0.2
+  },
+  {
+   "id": "d2",
+   "teks": "Etiket biru itu racikan dokter, buat satu pasien, pakai resep.",
+   "jeda": 0.22
+  },
+  {
+   "id": "d3",
+   "teks": "Kalau dijual bebas, {BPOM|be pom} bilang jangan dibeli.",
+   "jeda": 0.26
+  },
+  {
+   "id": "e1",
+   "teks": "Soalnya merkuri bisa bikin flek hitam, sampai ngerusak ginjal.",
+   "jeda": 0.34
+  },
+  {
+   "id": "z1",
+   "teks": "Nomor, nama, daftar tarikan, etiket biru.",
+   "jeda": 0.26
+  },
+  {
+   "id": "z2",
+   "teks": "Kirim ini ke temen lu yang lagi rajin {skincare-an|skinkeran}.",
+   "jeda": 0.6
+  }
+ ]
+}

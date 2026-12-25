@@ -1,0 +1,26 @@
+{
+ "judul": "tersedak",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Anak lo lagi makan sambil ketawa. Terus tiba-tiba, diem.", "jeda": 0.22},
+  {"id": "h2", "teks": "Nggak batuk. Nggak nangis. Nggak ada suara.", "jeda": 0.22},
+  {"id": "h3", "teks": "Diem itu yang bahaya. Dan refleks banyak orang tua bikin makin parah.", "jeda": 0.22},
+  {"id": "a1", "teks": "Refleksnya, jari masuk ke mulut, terus dikorek. Jangan. Makanannya bisa kedorong makin dalam.", "jeda": 0.22},
+  {"id": "a2", "teks": "Kalau dia masih batuk kenceng, biarin dia batuk. Temenin.", "jeda": 0.22},
+  {"id": "a3", "teks": "Kalau batuknya nggak bunyi, teriak minta tolong, terus mulai.", "jeda": 0.22},
+  {"id": "b1", "teks": "Anak satu tahun ke atas. Condongin badannya ke depan.", "jeda": 0.22},
+  {"id": "b2", "teks": "Pukul punggungnya lima kali, di antara tulang belikat, pakai pangkal telapak tangan.", "jeda": 0.22},
+  {"id": "b3", "teks": "Belum keluar? Peluk dari belakang. Kepalan tangan di atas pusar, di bawah rusuk.", "jeda": 0.22},
+  {"id": "b4", "teks": "Tarik ke dalam dan ke atas, lima kali. Ulang terus, gantian, sampai keluar.", "jeda": 0.22},
+  {"id": "c1", "teks": "Bayi di bawah satu tahun, beda. Jangan tekan perutnya.", "jeda": 0.22},
+  {"id": "c2", "teks": "Tengkurapin di lengan lo. Lima pukulan di punggung. Balik, lima tekanan di dada.", "jeda": 0.22},
+  {"id": "d1", "teks": "Kalau dia nggak sadar, telepon {119,|satu satu sembilan,} terus mulai pijat jantung.", "jeda": 0.22},
+  {"id": "d2", "teks": "Udah keluar pun, tetap periksain ke dokter.", "jeda": 0.22},
+  {"id": "e1", "teks": "Video ini bukan pengganti pelatihan. Tapi simpan dulu, sekarang.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke orang yang jagain anak lo. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

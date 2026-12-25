@@ -1,0 +1,28 @@
+{
+ "judul": "Rumah kosong, air masuk, listrik masih nyala",
+ "mesin": "voxcpm", "suara": "narator", "bahasa": "id", "kecepatan": 0.94, "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo udah di kampung.", "jeda": 0.16},
+  {"id": "h2", "teks": "Rumah lo kosong.", "jeda": 0.22},
+  {"id": "h3", "teks": "Terus airnya masuk, dan listriknya masih nyala.", "jeda": 0.4},
+  {"id": "p1", "teks": "Tanggal {24|dua puluh empat} Desember, {BMKG|be em ka ge} pasang status Awas buat {NTT.|en te te.}", "jeda": 0.24},
+  {"id": "p2", "teks": "Sebelas provinsi lain Siaga, termasuk Jakarta, Jawa Barat, Jawa Tengah, sama Jawa Timur.", "jeda": 0.26},
+  {"id": "p3", "teks": "Ada empat hal yang bisa lo beresin sebelum kunci pintu.", "jeda": 0.4},
+  {"id": "a1", "teks": "Satu. Cabut colokan.", "jeda": 0.26},
+  {"id": "a2", "teks": "{TV,|tivi,} dispenser, {rice cooker,|rais kuker,} cabut semua.", "jeda": 0.2},
+  {"id": "a3", "teks": "Yang bisa diangkat, taruh di tempat tinggi.", "jeda": 0.4},
+  {"id": "b1", "teks": "Dua. Titip akses {MCB.|em ce be.}", "jeda": 0.26},
+  {"id": "b2", "teks": "Kasih tau satu tetangga yang lo percaya.", "jeda": 0.2},
+  {"id": "b3", "teks": "Begitu air mau masuk, minta dia matiin {MCB.|em ce be.}", "jeda": 0.24},
+  {"id": "b4", "teks": "Kalau lantainya udah {kerendem|kerendam}, jangan masuk. Telepon {PLN.|pe el en.}", "jeda": 0.4},
+  {"id": "c1", "teks": "Tiga. Cek jalurnya.", "jeda": 0.26},
+  {"id": "c2", "teks": "Buka {InfoBMKG|info be em ka ge} sebelum jalan.", "jeda": 0.2},
+  {"id": "c3", "teks": "Pantura, Trans Jawa, sama arah Merak dan Ketapang masuk daftar rawan hujan sampai awal tahun.", "jeda": 0.4},
+  {"id": "d1", "teks": "Empat. Ada genangan, ukur ban.", "jeda": 0.26},
+  {"id": "d2", "teks": "Lebih dari setengah ban, puter balik.", "jeda": 0.24},
+  {"id": "d3", "teks": "Kalau mesinnya mati di air, jangan {distarter|distater} lagi.", "jeda": 0.2},
+  {"id": "d4", "teks": "Air yang masuk mesin bisa bikin rusak parah.", "jeda": 0.4},
+  {"id": "r1", "teks": "Colokan. {MCB.|Em ce be.} Jalur. Ban.", "jeda": 0.34},
+  {"id": "z1", "teks": "Kirim ke yang mau mudik malam ini.", "jeda": 0.5}
+ ]
+}

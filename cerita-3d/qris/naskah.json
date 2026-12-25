@@ -1,0 +1,25 @@
+{
+ "judul": "qris",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Kotak amal ini di-{scan|sken} banyak orang. Uangnya nggak pernah sampai ke masjid.", "jeda": 0.22},
+  {"id": "h2", "teks": "Kodenya nggak rusak. Transfernya berhasil. Terus uangnya ke mana?", "jeda": 0.22},
+  {"id": "a1", "teks": "Ke rekening orang lain. Stiker aslinya udah ketutup stiker baru.", "jeda": 0.22},
+  {"id": "a2", "teks": "Siapa yang nempel? {CCTV|si si ti vi} nangkep satu orang. Dia nengok kanan, kiri, terus nempel.", "jeda": 0.22},
+  {"id": "a3", "teks": "Dan bukan cuma di situ. Polisi nyebut, tiga puluh delapan tempat.", "jeda": 0.22},
+  {"id": "b1", "teks": "Kok nggak ada yang curiga? Soalnya nama yang muncul di HP, kedengerannya bener.", "jeda": 0.22},
+  {"id": "b2", "teks": "Bukan nama orang. Tapi, Restorasi Masjid.", "jeda": 0.22},
+  {"id": "b3", "teks": "Stikernya mirip, namanya meyakinkan. Terus gimana bedainnya?", "jeda": 0.22},
+  {"id": "c0", "teks": "Ada satu hal yang nggak bisa dia palsuin. Itu di langkah ketiga.", "jeda": 0.22},
+  {"id": "c1", "teks": "Satu. Raba stikernya. Ada stiker lain di bawahnya? Jangan bayar.", "jeda": 0.22},
+  {"id": "c2", "teks": "Dua. Baca namanya, terus tanya yang jaga. Ini bener nama kalian?", "jeda": 0.22},
+  {"id": "c3", "teks": "Tiga, ini kuncinya. HP yang jaga. Begitu lo bayar, HP dia harus dapet notifikasi.", "jeda": 0.22},
+  {"id": "d1", "teks": "Nggak masuk juga? Jangan pergi dulu. Cek bareng-bareng.", "jeda": 0.22},
+  {"id": "e1", "teks": "Nah, kalau lo yang punya warung? {Scan|Sken} kode lo sendiri, tiap mau buka.", "jeda": 0.22},
+  {"id": "z1", "teks": "{QRIS|Kris} di warung langganan lo, terakhir dicek kapan? Kirim ke yang punya. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "judul": "cek-hp",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {
+   "id": "h1",
+   "teks": "Lu baru beli {iPhone|aifon} {second|seken}.",
+   "jeda": 0.12
+  },
+  {
+   "id": "h2",
+   "teks": "Besoknya, sinyalnya mati.",
+   "jeda": 0.3
+  },
+  {
+   "id": "h3",
+   "teks": "Layarnya mulus, kameranya bagus. Cuma, nggak bisa dipakai nelepon.",
+   "jeda": 0.26
+  },
+  {
+   "id": "h4",
+   "teks": "Tahun {2023|dua ribu dua puluh tiga}, polisi nemu seratus sembilan puluh satu ribu {HP|ha pe} yang {IMEI-nya|imei nya} ilegal. Paling banyak, {iPhone|aifon}.",
+   "jeda": 0.26
+  },
+  {
+   "id": "p1",
+   "teks": "Cek empat hal ini dulu, di depan penjualnya.",
+   "jeda": 0.38
+  },
+  {
+   "id": "a1",
+   "teks": "Satu. Cocokin nomor {IMEI|imei}.",
+   "jeda": 0.2
+  },
+  {
+   "id": "a2",
+   "teks": "Pencet {*#06#|bintang pagar nol enam pagar}. Nomornya harus sama kayak di Pengaturan, sama di dusnya.",
+   "jeda": 0.26
+  },
+  {
+   "id": "a3",
+   "teks": "Situs cek {IMEI|imei} Kemenperin yang sering disaranin, sekarang cuma buat login perusahaan.",
+   "jeda": 0.24
+  },
+  {
+   "id": "a4",
+   "teks": "Kalau {HP-nya|ha pe nya} dari luar negeri, ceknya di {beacukai.go.id/imei|bea cukai titik go titik i de garis miring imei}.",
+   "jeda": 0.4
+  },
+  {
+   "id": "b1",
+   "teks": "Dua. Pakai kartu lu sendiri.",
+   "jeda": 0.2
+  },
+  {
+   "id": "b2",
+   "teks": "Pasang, {restart|ristar}, matiin {WiFi|waifai}, terus telepon. Nggak ada sinyal, jangan dibayar.",
+   "jeda": 0.4
+  },
+  {
+   "id": "c1",
+   "teks": "Tiga. Suruh dia {reset|riset} di depan lu.",
+   "jeda": 0.2
+  },
+  {
+   "id": "c2",
+   "teks": "Kalau habis itu muncul tulisan, {iPhone|aifon} Dikunci ke Pemilik, jangan dibeli.",
+   "jeda": 0.24
+  },
+  {
+   "id": "c3",
+   "teks": "Itu saran {Apple|epel} sendiri. Yang bisa buka cuma akun pemilik aslinya.",
+   "jeda": 0.4
+  },
+  {
+   "id": "d1",
+   "teks": "Empat. Baca riwayat servisnya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "d2",
+   "teks": "Buka Pengaturan, Umum, Mengenai. Cari Riwayat Komponen dan Servis.",
+   "jeda": 0.24
+  },
+  {
+   "id": "d3",
+   "teks": "Ada tulisan Tidak Dikenal? Bisa jadi komponennya nggak asli. Pakai itu buat nawar, atau cari yang lain.",
+   "jeda": 0.26
+  },
+  {
+   "id": "e1",
+   "teks": "Empat-empatnya lolos pun, tetep minta garansi tertulis.",
+   "jeda": 0.34
+  },
+  {
+   "id": "z1",
+   "teks": "{IMEI|imei}, kartu, {reset|riset}, riwayat servis.",
+   "jeda": 0.26
+  },
+  {
+   "id": "z2",
+   "teks": "Kirim ini ke temen lu yang lagi nyari {HP|ha pe} {second|seken}.",
+   "jeda": 0.6
+  }
+ ]
+}

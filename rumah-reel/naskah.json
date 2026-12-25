@@ -1,0 +1,24 @@
+{
+ "judul": "Gaji lumayan, rumah tetap nggak kebeli",
+ "mesin": "voxcpm", "suara": "narator", "bahasa": "id", "kecepatan": 0.94, "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Gaji lo lumayan.", "jeda": 0.2},
+  {"id": "h2", "teks": "Tapi tiap lihat harga rumah, lo tutup lagi {tabnya.|tebnya.}", "jeda": 0.24},
+  {"id": "h3", "teks": "Terlalu gede buat subsidi, terlalu kecil buat beli.", "jeda": 0.4},
+  {"id": "p1", "teks": "Pemerintah lagi nyiapin {KPR|ka pe er} buat orang kayak lo.", "jeda": 0.22},
+  {"id": "p2", "teks": "Gaji bersih maksimal dua puluh juta kalau lajang, dua puluh lima juta kalau nikah.", "jeda": 0.24},
+  {"id": "p3", "teks": "Rencananya mulai {2027,|dua ribu dua puluh tujuh,} dan kuota awalnya cuma lima puluh ribu.", "jeda": 0.26},
+  {"id": "p4", "teks": "Aturannya belum final. Tapi yang bikin orang ditolak bank, bisa lo beresin dari sekarang.", "jeda": 0.4},
+  {"id": "a1", "teks": "Satu. Pahami hitungannya.", "jeda": 0.26},
+  {"id": "a2", "teks": "Rumah satu miliar, {DP|de pe} satu persen, bunga enam persen, tiga puluh tahun.", "jeda": 0.22},
+  {"id": "a3", "teks": "Cicilannya sekitar enam juta sebulan.", "jeda": 0.22},
+  {"id": "a4", "teks": "Total yang lo bayar, dua koma satu miliar.", "jeda": 0.4},
+  {"id": "b1", "teks": "Dua. Cek nama lo di {iDebKu.|ai deb ku.}", "jeda": 0.26},
+  {"id": "b2", "teks": "Punya {OJK,|o je ka,} gratis. Ada tunggakan? Beresin sekarang.", "jeda": 0.4},
+  {"id": "c1", "ulang": 1, "teks": "Tiga. Kecilin cicilan lain.", "jeda": 0.26},
+  {"id": "c2", "teks": "Bank biasanya batasin cicilan di tiga puluh sampai empat puluh persen gaji. {Paylater|peileter} ikut kehitung.", "jeda": 0.4},
+  {"id": "d1", "teks": "Empat. Jangan bayar calo.", "jeda": 0.26},
+  {"id": "d2", "teks": "Programnya belum jalan. Kalau ada yang minta uang buat jatah kuota, jangan ditransfer.", "jeda": 0.4},
+  {"id": "z1", "teks": "Simpan video ini. Pas aturannya keluar, lo udah siap.", "jeda": 0.5}
+ ]
+}

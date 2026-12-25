@@ -1,0 +1,10 @@
+{
+ "judul": "Judul video", "suara": "F2", "bahasa": "id", "kecepatan": 1.08, "take": 5,
+ "baris": [
+  {"id":"h1","teks":"Password kamu mungkin sudah bocor.","jeda":0.26},
+  {"id":"h2","teks":"Dan kamu nggak bakal dikasih tahu.","jeda":0.42},
+  {"id":"a1","teks":"Satu.","jeda":0.16},
+  {"id":"a2","teks":"Nyalain kode {OTP.|o te pe.}","jeda":0.3},
+  {"id":"z1","teks":"Kirim ini ke satu teman kamu.","jeda":1.0}
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "judul": "kurir",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Ada kurir di depan rumah. Paket {COD,|se o de,} atas nama lo. Dua ratus ribu.", "jeda": 0.22},
+  {"id": "h2", "teks": "Lo lagi kerja. Yang di rumah cuma nyokap lo. Dibayar.", "jeda": 0.22},
+  {"id": "h3", "teks": "Pas dibuka, isinya kain bekas. Dan lo nggak pernah pesen apa-apa.", "jeda": 0.22},
+  {"id": "a1", "teks": "Ini modus {COD|se o de} palsu. Januari lalu, Polres Musi Banyuasin ngasih peringatan soal ini.", "jeda": 0.22},
+  {"id": "a2", "teks": "Februari, polisi di Gowa nangkep dua orang yang nyamar jadi kurir.", "jeda": 0.22},
+  {"id": "a3", "teks": "Sasarannya toko. Sekitar satu setengah juta, tiap lokasi.", "jeda": 0.22},
+  {"id": "b1", "teks": "Kenapa gampang kena? Namanya bener, alamatnya bener, dan orang rumah nggak enak nolak.", "jeda": 0.22},
+  {"id": "c0", "teks": "Jadi bikin tiga aturan di rumah.", "jeda": 0.22},
+  {"id": "c1", "teks": "Satu. Nggak ada kabar dari lo, jangan ada yang bayar.", "jeda": 0.22},
+  {"id": "c2", "teks": "Dua. Suruh tunggu, terus telepon lo. Lo cek pesanannya di aplikasi.", "jeda": 0.22},
+  {"id": "c3", "teks": "Tiga. Nggak ada pesanannya? Tolak baik-baik.", "jeda": 0.22},
+  {"id": "d1", "teks": "Kalau nyokap lo bingung, ajarin satu kalimat ini.", "jeda": 0.22},
+  {"id": "d2", "teks": "Tunggu sebentar. Saya telepon anak saya dulu.", "jeda": 0.22},
+  {"id": "d3", "teks": "Kalau dia maksa bayar sekarang juga, tutup pintunya.", "jeda": 0.22},
+  {"id": "e1", "teks": "Udah telanjur transfer? Hubungi bank lo, terus lapor ke Indonesia Anti {Scam|skem} Centre.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke grup keluarga lo sekarang. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

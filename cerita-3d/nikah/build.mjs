@@ -1,0 +1,14 @@
+import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
+const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda,hook,janji}=cerita(P,{judul:'Nikah sederhana aja',handle:'@ryanhadiii'});
+const E=-.06; hook('NIKAH Rp30 JUTA','JADI Rp52 JUTA',t('h2')+E); janji('3 cara nahan biayanya, di akhir',t('h2')+.4,t('a1')+E); besar('Rp30 JUTA',t('h2','tiga')-.1,t('a1')+E,{z:150,y:240,c:'#ffc531'});
+uang(30e6,t('a1'),t('g1')+E,[[t('a2','nambah'),5e6,'+Rp5 jt'],[t('b1','nambah'),4e6,'+Rp4 jt'],[t('c1','nambah'),3e6,'+Rp3 jt'],[t('d1','nambah'),6e6,'+Rp6 jt'],[t('e1','nambah'),4e6,'+Rp4 jt']],{label:'BIAYA NIKAH'});
+balon('Undangannya kurang ini...',t('a1','undangannya'),t('a1','tambah')-.26,{x:60,y:430,W:540,z:52}); pil('+100 ORANG',t('a1','tambah')+.05,t('a2')+E,{c:'merah',y:462,z:64}); pil('MAKANAN',t('a2')+.05,t('b1')+E,{c:'merah',y:1130,z:60});
+pil('GEDUNG MURAH?',t('b1')+.05,t('b1','kursi')+E,{c:'emas',y:462}); pil('KURSI: BAYAR',t('b1','kursi'),t('b1','ac')+E,{c:'merah',y:1130,z:60}); pil('AC: BAYAR',t('b1','ac'),t('b1','listriknya')+E,{c:'merah',y:1130,z:60}); pil('LISTRIK: BAYAR',t('b1','listriknya'),t('c1')+E,{c:'merah',y:1130,z:60});
+pil('FOTO',t('c1')+.05,t('c1','tapi')+E,{c:'hijau',y:1130,z:60}); pil('VIDEO: BELUM TERMASUK',t('c1','paketnya'),t('d1')+E,{c:'merah',y:1130,z:56}); pil('SERAGAM x 20',t('d1','seragam')+.05,t('e1')+E,{c:'merah',y:1130,z:60});
+pil('H-7',t('e1')+.05,t('e1','nambah')+E,{c:'emas',y:462}); pil('SUVENIR KURANG',t('e1','suvenir'),t('e1','tenda')+E,{c:'merah',y:1130,z:60}); pil('TENDA KURANG',t('e1','tenda'),t('f1')+E,{c:'merah',y:1130,z:60});
+besar('<s style="text-decoration-color:#e5402f;text-decoration-thickness:14px">Rp30 juta</s>',t('f1','nikah'),t('g1')+E,{y:940,z:104}); besar('Rp52 juta',t('f1','lima'),t('g1')+E,{y:1050,z:168,c:'#ff5a45'}); sumber('Cerita dan harga ilustrasi',t('f1'),t('g1')+E,{y:1222});
+foto(t('g1')+E,t('g2')+E); besar('AKAD DI KUA',t('g1','akad'),t('g2')+E,{y:230,z:124}); besar('GRATIS',t('g1','gratis'),t('g2')+E,{y:356,z:150,c:'#3ddc84'}); sumber('PMA No. 30 Tahun 2024 · hari dan jam kerja',t('g1','akad'),t('g2')+E);
+pil('DI LUAR KUA',t('g2')+.05,t('s1')+E,{c:'krem',y:250,z:60}); besar('Rp600.000',t('g2','enam'),t('s1')+E,{y:1010,z:150,c:'#ffc531'}); sumber('Tarif resmi PNBP · detikSumut',t('g2'),t('s1')+E);
+besar('SEBELUM DP',t('s1','sebelum'),t('s2')+E,{y:250,z:140,c:'#ffc531'}); langkah(1,'Kunci jumlah tamu',t('s2'),t('s3')+E); langkah(2,'Apa yang belum?',t('s3'),t('s4')+E); langkah(3,'Tulis batasnya',t('s4'),t('z1')+E);
+penutup('SEBELUM BAYAR UANG MUKA',0,{cek:['Kunci jumlah tamu','Tanya yang belum termasuk','Tulis batas maksimal berdua']}); selesai();

@@ -1,0 +1,37 @@
+@font-face{font-family:'BG';src:url(assets/bricolage.woff2) format('woff2');font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'BG',sans-serif;font-weight:800;color:var(--tinta);letter-spacing:-.04em;line-height:.95}
+#hook{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.adegan{position:absolute;left:0;top:0;width:1080px;height:1440px;overflow:hidden}
+.isi{position:absolute;inset:0}
+.isi>*,.abs{position:absolute}
+.l-kertas{background:var(--kertas)}
+.l-kertas::before{content:'';position:absolute;inset:36px 36px 28px;border:3px solid var(--emas);border-radius:6px}
+.l-merah{background:var(--merah);color:var(--kertas)}.l-hijau{background:var(--hijau);color:var(--kertas)}.l-emas{background:var(--emas)}.l-tinta{background:var(--tinta);color:var(--kertas)}
+.l-bening{height:1920px;background:none;color:var(--kertas)}
+/* pita bawah: caption + progres */
+#pita{z-index:5;position:absolute;left:0;top:1440px;width:1080px;height:480px;background:var(--tinta)}
+#langkah{z-index:6;position:absolute;left:290px;top:1640px;width:500px;display:flex;gap:14px}
+#langkah i{flex:1;height:14px;border-radius:7px;background:#4a423c;overflow:hidden;position:relative}
+#langkah i b{position:absolute;inset:0;background:var(--aktif);transform-origin:0 50%}
+.cap{z-index:7;position:absolute;left:0;top:1488px;width:1080px;text-align:center;font-size:70px;color:#fff8ea;letter-spacing:-.03em;line-height:1.1}
+.cap span{display:inline-block;padding:12px 30px 16px;border-radius:22px;background:var(--tinta)}.cap b{font-weight:700}
+/* komponen */
+.kartu{background:#fffaf0;border:7px solid var(--tinta);border-radius:34px}
+.judul{font-size:132px}.sedang{font-size:84px}.kecil{font-size:46px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.nomor{font-size:760px;line-height:.72;letter-spacing:-.07em}
+.merah{color:var(--merah)}.hijau{color:var(--hijau)}
+.pusat{left:0;width:1080px;text-align:center}
+.tokoh{overflow:visible}
+.baris{display:flex;align-items:center;gap:30px;padding:0 36px;font-size:60px}
+.cap-stempel{border:14px solid var(--merah);color:var(--merah);border-radius:24px;padding:22px 40px 30px;background:var(--kertas);font-size:124px;white-space:nowrap}
+.sakelar{width:190px;height:104px;border-radius:52px;background:var(--hijau);border:7px solid var(--tinta);position:relative;flex:none}
+.sakelar i{position:absolute;left:92px;top:6px;width:78px;height:78px;border-radius:50%;background:#fffaf0;border:6px solid var(--tinta)}
+.layar{background:#fffaf0;border:20px solid var(--tinta);border-bottom:0;border-radius:90px 90px 0 0;overflow:hidden}
+svg{display:block;overflow:visible}
+/* seri dengan foto presenter */
+.l-utama{background:var(--utama);color:var(--kertas)}
+.foto{display:block;z-index:1}.foto~.kartu,.foto~.cap-stempel{z-index:4}
+.nama{z-index:3;text-align:center}.nama span{display:inline-block;background:var(--aktif);color:var(--tinta);border:6px solid var(--tinta);border-radius:20px;padding:8px 28px 14px;font-size:46px;letter-spacing:-.02em}
+#merek{z-index:6;position:absolute;left:0;top:1690px;width:1080px;text-align:center;font-size:38px;font-weight:600;letter-spacing:0;color:#fffaf0;opacity:.62}

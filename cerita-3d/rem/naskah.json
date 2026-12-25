@@ -1,0 +1,25 @@
+{
+ "judul": "rem",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo lagi turun dari puncak, naik matic. Lo tarik rem. Kosong.", "jeda": 0.22},
+  {"id": "h2", "teks": "Yang bikin blong itu kebiasaan lo dari atas tadi.", "jeda": 0.22},
+  {"id": "h3", "teks": "Padahal, satu gerakan tangan aja bisa nyegah ini. Tonton sampai habis.", "jeda": 0.22},
+  {"id": "a1", "teks": "Di turunan panjang, rem lo tahan terus. Remnya kepanasan.", "jeda": 0.22},
+  {"id": "a2", "teks": "Minyak remnya bisa mendidih, jadi gelembung. Lo tarik tuasnya, yang ketekan cuma angin.", "jeda": 0.22},
+  {"id": "b0", "teks": "Kalau udah kejadian, ini urutannya.", "jeda": 0.22},
+  {"id": "b1", "teks": "Satu. Klakson panjang, biar semua orang minggir.", "jeda": 0.22},
+  {"id": "b2", "teks": "Dua. Kalau jalannya sepi, jalan zig-zag buat ngurangin laju.", "jeda": 0.22},
+  {"id": "b3", "teks": "Tiga. Begitu lajunya turun, putar gas sedikit, biar mesinnya ikut nahan.", "jeda": 0.22},
+  {"id": "b4", "teks": "Empat. Ada jalur penyelamat? Arahin motor lo ke situ.", "jeda": 0.22},
+  {"id": "c1", "teks": "Udah berhenti? Jangan langsung jalan. Tunggu remnya dingin, terus bawa ke bengkel.", "jeda": 0.22},
+  {"id": "d1", "teks": "Nah, gerakan tangan tadi. Kebanyakan orang nutup gas penuh pas turunan.", "jeda": 0.22},
+  {"id": "d2", "teks": "Kata {KNKT,|ka en ka te,} itu bahaya. Transmisinya jadi netral, motor lo meluncur bebas.", "jeda": 0.22},
+  {"id": "d3", "teks": "Yang bener, buka gas sedikit. Terus rem depan sama belakang, gantian.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke yang mau liburan ke puncak naik matic. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

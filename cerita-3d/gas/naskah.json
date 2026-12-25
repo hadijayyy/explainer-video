@@ -1,0 +1,25 @@
+{
+ "judul": "gas",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Lo pulang malem. Buka pintu, bau gas. Tangan lo refleks nyari saklar.", "jeda": 0.22},
+  {"id": "h2", "teks": "Jangan. Satu klik itu bisa ngebakar satu rumah.", "jeda": 0.22},
+  {"id": "h3", "teks": "Bahkan matiin lampu juga nggak boleh.", "jeda": 0.22},
+  {"id": "a1", "teks": "Elpiji itu lebih berat dari udara. Jadi dia ngumpul di lantai, dan lo nggak lihat.", "jeda": 0.22},
+  {"id": "a2", "teks": "Saklar sama colokan bisa ngeluarin percikan kecil. Nyalain atau matiin, sama aja.", "jeda": 0.22},
+  {"id": "b0", "teks": "Jadi ini urutannya.", "jeda": 0.22},
+  {"id": "b1", "teks": "Satu. Jangan sentuh listrik, jangan nyalain api.", "jeda": 0.22},
+  {"id": "b2", "teks": "Dua. Buka pintu sama jendela lebar-lebar.", "jeda": 0.22},
+  {"id": "b3", "teks": "Tiga. Kalau aman dijangkau, cabut regulatornya.", "jeda": 0.22},
+  {"id": "b4", "teks": "Empat. Bawa tabungnya ke tempat terbuka, jauh dari api.", "jeda": 0.22},
+  {"id": "c1", "teks": "Baunya nyengat banget, atau lo mulai pusing? Keluar. Telepon pemadam dari luar.", "jeda": 0.22},
+  {"id": "d1", "teks": "Ada yang bilang, tabungnya direndam air. Jangan. Itu bisa memperburuk.", "jeda": 0.22},
+  {"id": "d2", "teks": "Jangan juga ngecek bocor pakai korek. Pakai air sabun. Ada gelembung, berarti bocor.", "jeda": 0.22},
+  {"id": "e1", "teks": "Malam ini, cek tiga hal. Karetnya, selangnya, sama regulatornya.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke grup keluarga lo sekarang. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

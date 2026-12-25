@@ -1,0 +1,110 @@
+{
+ "judul": "cek-umrah",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {
+   "id": "h1",
+   "teks": "Nyokap lu udah lunas umrah.",
+   "jeda": 0.12
+  },
+  {
+   "id": "h2",
+   "teks": "Tiketnya belum dibeli.",
+   "jeda": 0.3
+  },
+  {
+   "id": "h3",
+   "teks": "Kopernya udah dibagiin, grupnya rame. Berangkatnya, mundur terus.",
+   "jeda": 0.26
+  },
+  {
+   "id": "h4",
+   "teks": "Awal Desember ini, {250|dua ratus lima puluh} calon jemaah di Cirebon gagal berangkat. Yang ngumpulin duitnya, tokoh setempat.",
+   "jeda": 0.26
+  },
+  {
+   "id": "p1",
+   "teks": "Cek empat hal ini dulu, sebelum bayar {DP|de pe}.",
+   "jeda": 0.38
+  },
+  {
+   "id": "a1",
+   "teks": "Satu. Cek izinnya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "a2",
+   "teks": "{Download|donlot} Haji Pintar, aplikasi resmi Kementerian Haji. Buka Umrah dan Haji Khusus, terus Penyelenggara Umrah.",
+   "jeda": 0.24
+  },
+  {
+   "id": "a3",
+   "teks": "Ketik nama {PT-nya|pe te nya}. Statusnya harus aktif.",
+   "jeda": 0.24
+  },
+  {
+   "id": "a4",
+   "teks": "Soalnya dari tiga ribu enam ratusan yang terdaftar, separuhnya nggak aktif.",
+   "jeda": 0.4
+  },
+  {
+   "id": "b1",
+   "teks": "Dua. Cek rekeningnya.",
+   "jeda": 0.2
+  },
+  {
+   "id": "b2",
+   "teks": "Transfernya ke rekening {PT|pe te}. Jangan ke rekening orang.",
+   "jeda": 0.22
+  },
+  {
+   "id": "b3",
+   "teks": "Mau itu ketua pengajian, tetangga, atau saudara sendiri.",
+   "jeda": 0.4
+  },
+  {
+   "id": "c1",
+   "teks": "Tiga. Minta rinciannya tertulis.",
+   "jeda": 0.2
+  },
+  {
+   "id": "c2",
+   "teks": "Maskapainya apa, berapa hari, hotelnya di mana, sama apa yang belum termasuk.",
+   "jeda": 0.4
+  },
+  {
+   "id": "d1",
+   "teks": "Empat. Cek tiketnya sendiri.",
+   "jeda": 0.2
+  },
+  {
+   "id": "d2",
+   "teks": "Minta kode {booking|buking}, masukin di {website|websait} maskapainya. Jangan puas sama {screenshot|skrinsyut}.",
+   "jeda": 0.24
+  },
+  {
+   "id": "d3",
+   "teks": "Belum keluar? Minta tanggal pastinya, tertulis.",
+   "jeda": 0.26
+  },
+  {
+   "id": "e1",
+   "teks": "Izinnya aktif pun, belum tentu aman. Makanya empat-empatnya dicek.",
+   "jeda": 0.34
+  },
+  {
+   "id": "z1",
+   "teks": "Izin, rekening, rincian, tiket.",
+   "jeda": 0.26
+  },
+  {
+   "id": "z2",
+   "teks": "Kirim ini ke grup keluarga lu.",
+   "jeda": 0.6
+  }
+ ]
+}

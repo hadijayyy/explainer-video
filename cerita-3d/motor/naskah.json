@@ -1,0 +1,30 @@
+{
+ "judul": "motor",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Ongkos ojek makin mahal. Lo mutusin beli motor.", "jeda": 0.22},
+  {"id": "h2", "teks": "Matic bekas, delapan juta. Murah.", "jeda": 0.22},
+  {"id": "h3", "teks": "Tinggal pakai, Bang. Siap touring. Kata yang jual.", "jeda": 0.22},
+  {"id": "a1", "teks": "Minggu pertama. Tarikannya {ngempos.|ngempos.}", "jeda": 0.22},
+  {"id": "a2", "teks": "Masuk bengkel. Ganti {vanbelt|fanbel} sama roller. Habis empat ratus ribu.", "jeda": 0.22},
+  {"id": "b1", "teks": "Minggu kedua. Pagi-pagi, motornya nggak mau nyala.", "jeda": 0.22},
+  {"id": "b2", "teks": "Ganti aki. Habis tiga ratus ribu.", "jeda": 0.22},
+  {"id": "c1", "teks": "Minggu ketiga. Setangnya goyang tiap lo ngerem.", "jeda": 0.22},
+  {"id": "c2", "teks": "Ganti {komstir.|komstir.} Habis dua ratus ribu.", "jeda": 0.22},
+  {"id": "d1", "teks": "Bulan kedua. Hujan, ban belakang lo selip.", "jeda": 0.22},
+  {"id": "d2", "teks": "Ternyata udah botak. Ganti dua ban. Habis lima ratus ribu.", "jeda": 0.22},
+  {"id": "e1", "teks": "Bulan ketiga. Lo mau bayar pajak. Ternyata mati dua tahun.", "jeda": 0.22},
+  {"id": "e2", "teks": "Lunasin sama dendanya. Habis sembilan ratus ribu.", "jeda": 0.22},
+  {"id": "f1", "teks": "Bulan keempat. Mesinnya bunyi kasar. Turun mesin. Habis satu koma tujuh juta.", "jeda": 0.22},
+  {"id": "g1", "teks": "Selamat. Motor delapan juta lo, sekarang jadi dua belas juta.", "jeda": 0.22},
+  {"id": "s1", "teks": "Jadi sebelum bayar, lakuin tiga ini.", "jeda": 0.22},
+  {"id": "s2", "teks": "Satu. Nyalain pas mesinnya masih dingin.", "jeda": 0.22},
+  {"id": "s3", "teks": "Dua. Cek pajaknya sebelum lo transfer.", "jeda": 0.22},
+  {"id": "s4", "teks": "Tiga. Bawa ke bengkel pilihan lo, bukan pilihan penjual.", "jeda": 0.22},
+  {"id": "z1", "teks": "Simpan video ini sebelum lo ketemu penjualnya. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}

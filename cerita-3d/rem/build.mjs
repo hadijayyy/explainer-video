@@ -1,0 +1,13 @@
+import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname(fileURLToPath(import.meta.url));
+const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
+const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda,hook,janji}=cerita(P,{judul:'Rem matic blong di turunan',handle:'@ryanhadiii'});
+const E=-.06; hook('REM MATIC BLONG','DI TURUNAN',t('h1','kosong')-.14); besar('KOSONG.',t('h1','kosong')-.08,t('h2')+E,{z:190,y:240,c:'#ff5a45'}); pil('KEBIASAAN LO DARI ATAS',t('h2','kebiasaan'),t('h3')+E,{c:'merah',y:250,z:62});
+foto(t('h3')+E,t('a1')+E); besar('1 GERAKAN<br>TANGAN',t('h3','satu'),t('a1')+E,{y:226,z:124,c:'#ffc531'}); 
+pil('REM DITAHAN TERUS',t('a1','rem'),t('a1','remnya')+E,{y:250,z:60}); besar('KEPANASAN',t('a1','remnya'),t('a2')+E,{y:240,z:144,c:'#ff5a45'}); pil('MINYAK REM',t('a2')+.05,t('a2','mendidih')-.05,{c:'emas',y:250,z:64}); besar('MENDIDIH',t('a2','mendidih'),t('a2','lo')+E,{y:240,z:150,c:'#ff5a45'}); pil('jadi gelembung',t('a2','gelembung')-.1,t('a2','lo')+E,{c:'krem',y:400,z:60}); pil('YANG KETEKAN CUMA ANGIN',t('a2','ketekan'),t('b0')+E,{c:'merah',y:250,z:58}); sumber('Ilustrasi · disebut vapor lock',t('a2'),t('b0')+E);
+besar('UDAH KEJADIAN?',t('b0'),t('b1')+E,{y:240,z:112,c:'#ffc531'});
+langkah(1,'Klakson panjang',t('b1'),t('b2')+E); langkah(2,'Zig-zag',t('b2'),t('b3')+E); pil('cuma kalau jalan sepi',t('b2','sepi')-.1,t('b3')+E,{c:'emas',y:410,z:54}); langkah(3,'Putar gas sedikit',t('b3'),t('b4')+E); pil('mesin ikut nahan',t('b3','mesinnya'),t('b4')+E,{c:'krem',y:410,z:54}); langkah(4,'Jalur penyelamat',t('b4'),t('c1')+E); pil('ada tanda dan gundukan pasir',t('b4','arahin'),t('c1')+E,{c:'krem',y:410,z:54});
+sumber('Sony Susmana, SDCI · GridOto',t('b1'),t('b4')+E);
+stempel('JANGAN LANJUT',t('c1','jangan'),t('c1','terus')+E,{y:1010,z:100}); pil('CEK KE BENGKEL',t('c1','bengkel')-.3,t('d1')+E,{c:'hijau',y:400,z:64});
+besar('NUTUP GAS',t('d1','nutup')-.1,t('d2')+E,{y:240,z:140,c:'#ff5a45'}); tanda('x',t('d1','penuh'),t('d2')+E,{x:860,y:1000,z:190}); besar('NETRAL',t('d2','netral')-.1,t('d3')+E,{y:240,z:170,c:'#ff5a45'}); sumber('KNKT · Otomotifnet, 2022',t('d2'),t('d3')+E);
+besar('BUKA GAS<br>SEDIKIT',t('d3','buka')-.1,t('d3','terus')+E,{y:226,z:128,c:'#3ddc84'}); pil('DEPAN',t('d3','depan'),t('z1')+E,{c:'hijau',y:250,z:70,css:'top:250px;padding-right:380px'}); pil('BELAKANG',t('d3','belakang'),t('z1')+E,{c:'hijau',y:250,z:70,css:'top:250px;padding-left:330px'}); pil('gantian',t('d3','gantian'),t('z1')+E,{c:'krem',y:380,z:60});
+penutup('KALAU REM BLONG',0,{cek:['Klakson panjang','Zig-zag kalau jalan sepi','Putar gas sedikit','Cari jalur penyelamat']}); selesai();

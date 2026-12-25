@@ -1,0 +1,26 @@
+{
+ "judul": "paylater",
+ "mesin": "voxcpm",
+ "suara": "narator",
+ "bahasa": "id",
+ "kecepatan": 0.94,
+ "take": 3,
+ "baris": [
+  {"id": "h1", "teks": "Gaji lo lima juta. Lo beli sepatu pakai {paylater.|peileter.}", "jeda": 0.22},
+  {"id": "h2", "teks": "Cuma dua ratus ribu sebulan. Enteng.", "jeda": 0.22},
+  {"id": "a1", "teks": "Minggu depannya, earphone. Cuma seratus lima puluh ribu. Enteng.", "jeda": 0.22},
+  {"id": "b1", "teks": "Bulan kedua. HP lo lemot. Ganti baru, enam ratus ribu sebulan.", "jeda": 0.22},
+  {"id": "c1", "teks": "Bulan ketiga. Temen ngajak liburan. Tiket sama hotel, empat ratus ribu sebulan.", "jeda": 0.22},
+  {"id": "d1", "teks": "Bulan keempat. Baju, kado, meja kerja. Dua ratus lima puluh ribu.", "jeda": 0.22},
+  {"id": "e1", "teks": "Sekarang, buka semua aplikasinya. Jumlahin.", "jeda": 0.22},
+  {"id": "e2", "teks": "Satu koma enam juta, tiap bulan. Dari gaji lima juta.", "jeda": 0.22},
+  {"id": "f1", "teks": "Itu belum kos. Belum makan. Belum bensin.", "jeda": 0.22},
+  {"id": "f2", "teks": "Bulan kelima, lo telat bayar.", "jeda": 0.22},
+  {"id": "g1", "teks": "Tunggakan di atas satu juta bisa kelihatan di catatan kredit {OJK.|o je ka.}", "jeda": 0.22},
+  {"id": "g2", "teks": "Catatan itu yang dilihat bank, pas lo ngajuin cicilan rumah.", "jeda": 0.22},
+  {"id": "s1", "teks": "Jadi mulai malam ini. Satu. Tulis semua cicilan lo di satu tempat.", "jeda": 0.22},
+  {"id": "s2", "teks": "Dua. Matiin {paylater|peileter} di aplikasi yang paling sering lo buka.", "jeda": 0.22},
+  {"id": "s3", "teks": "Tiga. Lunasin yang paling kecil dulu, biar jumlahnya berkurang.", "jeda": 0.22},
+  {"id": "z1", "teks": "Kirim ke temen yang suka bilang, cuma dua ratus ribu. Follow Ryan Hadi, biar lo tau duluan.", "jeda": 0.22}
+ ]
+}
