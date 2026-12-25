@@ -2,7 +2,7 @@ import path from 'path'; import {fileURLToPath} from 'url'; const P=path.dirname
 const {cerita}=await import(path.join(process.env.ALAT||path.join(P,'../../.claude/skills/explainer-kunci-kata/alat'),'cerita.mjs'));
 const {t,akhir,pil,besar,stempel,balon,sumber,uang,foto,langkah,penutup,selesai,tanda,hook,janji,loop}=cerita(P,{judul:'Ditilang di kota yang nggak pernah lo datengin',handle:'@ryanhadiii'}); const E=-.06;
 loop([['Terus itu motor siapa?',t('a1','terus'),t('a2','orang')],['Buat apa?',t('a2','buat'),t('a3','suratnya')],['Emang banyak yang begini?',t('b1')+.05,t('b1','enam'),t('b1','januari')+E],['Dapet nomor lo dari mana?',t('b2')+.05,t('b2','posting')],['Diemin aja, kan nggak salah?',t('b3')+.05,t('b3','jangan')],['Buktiinnya gimana?',t('c0')+.05,t('c2','bedanya'),t('c1')+E],['Biar nggak kejadian lagi?',t('d1')+.05,t('d1','tutup')]]);
-hook('DAPET SURAT TILANG','LO NGGAK KE SANA',t('h2')+E);
+hook('LO DITILANG','DI KOTA ORANG',t('h2')+E);
 pil('MOTORNYA SAMA',t('h2','motornya'),t('a1')+E,{c:'krem',y:235,z:60}); pil('PLATNYA SAMA',t('h2','platnya'),t('a1')+E,{c:'merah',y:350,z:60});
 besar('ADA DI GARASI',t('a1','garasi')-.5,t('a1','terus')+E,{y:240,z:124,c:'#ffc531'}); besar('PLAT DIKLONING',t('a2','plat')-.1,t('a2','buat')+E,{y:240,z:116,c:'#ff5a45'}); pil('DIA YANG NGELANGGAR',t('a3','ngelanggar')-.1,t('b1')+E,{y:240,z:58}); pil('LO YANG DAPET SURAT',t('a3','suratnya'),t('b1')+E,{c:'merah',y:355,z:58});
 foto(t('b1')+E,t('b1','januari')+E); pil('JANUARI - JULI 2026',t('b1','januari')+.05,t('b2')+E,{c:'emas',y:215,z:54}); besar('16.812',t('b1','enam')-.05,t('b2')+E,{y:310,z:190,c:'#ff5a45'}); pil('plat palsu atau tanpa plat',t('b1','palsu')-.2,t('b2')+E,{c:'krem',y:930,z:52}); sumber('Korlantas Polri, 4 Agustus 2026',t('b1','januari'),t('b2')+E);
@@ -11,7 +11,7 @@ besar('JANGAN.',t('b3','jangan')-.05,t('b3','stnk')+E,{y:240,z:170,c:'#ff5a45'})
 foto(t('c0')+E,t('c0','foto')+E); pil('ADA DI FOTO INI',t('c0','foto')+.05,t('c1')+E,{c:'emas',y:215,z:60});
 langkah(1,'Jangan klik link chat',t('c1'),t('c2')+E); langkah(2,'Cari bedanya',t('c2'),t('c3')+E); pil('PELEKNYA BEDA',t('c2','pelek')-.2,t('c3')+E,{c:'hijau',y:930,z:60});
 langkah(3,'Kumpulin bukti',t('c3'),t('c4')+E); pil('FOTO SEMUA SISI',t('c3','semua')-.1,t('c3','siapin')+E,{c:'krem',y:410,z:56}); pil('STNK',t('c3','stnk')-.05,t('c4')+E,{c:'krem',y:410,z:56}); pil('BUKTI MOTOR LAGI DI MANA',t('c3','bukti'),t('c4')+E,{c:'krem',y:930,z:54});
-pil('BAWA KE POSKO ETLE',t('c4')+.05,t('c4','jangan')+E,{c:'hijau',y:215,z:58}); besar('8 HARI',t('c4','delapan')-.05,t('d1')+E,{y:240,z:180,c:'#ffc531'}); pil('umumnya, cek tanggal di surat',t('c4','delapan')+.25,t('d1')+E,{c:'krem',y:930,z:50}); sumber('Radar Bojonegoro, IDN Times',t('c4'),t('d1')+E);
+pil('BAWA KE POSKO ETLE',t('c4')+.05,t('c4','jangan')+E,{c:'hijau',y:930,z:58}); besar('8 HARI',t('c4','delapan')-.05,t('d1')+E,{y:240,z:180,c:'#ffc531'}); pil('umumnya, cek tanggal di surat',t('c4','umumnya'),t('d1')+E,{c:'krem',y:930,z:50}); sumber('Radar Bojonegoro, IDN Times',t('c4'),t('d1')+E);
 pil('TUTUP PLAT SEBELUM POSTING',t('d1','tutup')+.1,t('z1')+E,{c:'hijau',y:215,z:54});
 penutup('PLAT LO DIKLONING?',0,{cek:['Cek di situs resmi, bukan link chat','Cari beda motor di foto','Bawa bukti ke posko ETLE','Tutup plat sebelum posting']});
 selesai();
