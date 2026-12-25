@@ -1,6 +1,7 @@
 // Dasar hook 3D: renderer, cahaya, bahan, dan fungsi gerak. Semua gerak harus fungsi murni dari t.
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {sidik} from '/alat/sidik.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 export {THREE,RoundedBoxGeometry};
 export const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), L=(a,b,k)=>a+(b-a)*k, u=(t,a,d)=>cl((t-a)/d), eo=k=>1-(1-k)**3, ei=k=>k*k*k, io=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
@@ -22,6 +23,9 @@ export async function mulai({latar='#101820',fov=34,env=.35,kabut=[12,26]}={}){
   const stiker=(W,H,px,f,p,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:kanvas(px,Math.round(px*H/W),f),transparent:true,toneMapped:false}));m.position.set(x,y,z);p.add(m);return m};
   const spot=(c,i,x,y,z,o={})=>{const l=new THREE.SpotLight(c,i,0,o.sudut??.6,.7);l.position.set(x,y,z);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.bias=-.0005;l.shadow.radius=5;S.add(l,l.target);return l};
   const titik=(c,i,x,y,z,j=14,p=S)=>{const l=new THREE.PointLight(c,i,j,1.6);l.position.set(x,y,z);p.add(l);return l};
+  // window.sidikFrame(t): sidik jari frame tanpa menggambar. Shot foto tidak memanggil render, sidiknya 'kosong'.
+  const gambarAsli=R.render.bind(R); let hanyaSidik=false,hasil; R.render=(s,c)=>{if(hanyaSidik){hasil=sidik(s,c,R);window.__kam=c.position.toArray()}else gambarAsli(s,c)};
+  window.sidikFrame=t=>{hanyaSidik=true;hasil='kosong';try{window.gambar(t)}finally{hanyaSidik=false}return hasil};
   return {R,S,C,M,mesh,kotak,grup,kanvas,stiker,spot,titik,w};
 }
 export const rr=(x,X,Y,W,H,r,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(X,Y,W,H,r);x.fill()};

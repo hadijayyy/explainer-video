@@ -13,13 +13,16 @@ warnings.filterwarnings('ignore')
 P=pathlib.Path(sys.argv[1]).resolve(); N=json.loads((P/'naskah.json').read_text()); B=P/'build'; C=P/'suara'; B.mkdir(parents=True,exist_ok=True); C.mkdir(parents=True,exist_ok=True)
 SR=44100
 SATUAN='nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas'.split()
-def angka(m):
-    n=int(m.group())
+def sebut(n):
     if n<12: return SATUAN[n]
     if n<20: return SATUAN[n-10]+' belas'
-    if n<100: return SATUAN[n//10]+' puluh'+(' '+SATUAN[n%10] if n%10 else '')
-    return m.group()
-norm=lambda s:re.sub(r'[^a-z0-9]','',re.sub(r'\d+',angka,s.lower().replace('%',' persen')))
+    for b,nama,se in ((10**9,'miliar',0),(10**6,'juta',0),(1000,'ribu',1),(100,'ratus',1),(10,'puluh',0)):
+        if n>=b: return ('se'+nama if se and n//b==1 else sebut(n//b)+' '+nama)+(' '+sebut(n%b) if n%b else '')
+def angka(m):
+    # "200" = dua ratus, "2.500.000" = dua juta lima ratus ribu, "1,6" = satu koma enam
+    u,_,k=m.group().partition(','); return sebut(int(u.replace('.','')))+(' koma '+' '.join(SATUAN[int(c)] for c in k) if k else '')
+def norm(s):
+    s=re.sub(r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?',angka,s.lower().replace('%',' persen')); return re.sub(r'[^a-z0-9]','',s.replace('koma lima ','setengah ').replace('enggak','nggak'))
 def jarak(a,b):
     p=list(range(len(b)+1))
     for i,x in enumerate(a,1):
@@ -44,6 +47,13 @@ def vox(ucap,benih):
     import torch,subprocess,tempfile,os
     if 'vox' not in _m:
         from voxcpm import VoxCPM; _m['vox']=VoxCPM.from_pretrained(os.environ.get('VOXCPM_MODEL','openbmb/VoxCPM2'),load_denoiser=False,optimize=False,device='cpu')
+        # rekaman acuan cukup di-encode sekali, bukan dua kali tiap kalimat (hemat ~4 dtk per kalimat, suara identik)
+        T=_m['vox'].tts_model; asli=T._encode_wav; ingat={}
+        def encode(p,padding_mode='right',trim_silence_vad=False):
+            k=(p,padding_mode,trim_silence_vad)
+            if k not in ingat: ingat[k]=asli(p,padding_mode,trim_silence_vad)
+            return ingat[k].clone()
+        T._encode_wav=encode
     r=pathlib.Path(__file__).resolve().parents[1]/'suara-acuan'/f"{N['suara']}.wav"; torch.manual_seed(101+benih)
     w=_m['vox'].generate(text=ucap,prompt_wav_path=str(r),prompt_text=r.with_suffix('.txt').read_text().strip(),reference_wav_path=str(r),cfg_value=2.0,inference_timesteps=10)
     with tempfile.TemporaryDirectory() as d:
@@ -100,9 +110,10 @@ for L in N['baris']:
         if g>.75:
             c=int((a['end']+g/2)*SR); n=int((g-.6)*SR/2); x=np.concatenate([x[:c-n],x[c+n:]]); i=m['kata'].index(b)
             for k in m['kata'][i:]: k['start']-=2*n/SR; k['end']-=2*n/SR
-    for w in m['kata']: semua.append(dict(text=w['text'],start=round(t+w['start'],3),end=round(t+w['end'],3),baris=L['id']))
+    for w in m['kata']: semua.append(dict(text=w['text'],start=round(t+w['start'],6),end=round(t+w['end'],6),baris=L['id']))
     if m['salah']>.08: ragu.append((L['id'],round(m['salah'],2),tulis,m['dengar']))
-    j=L.get('jeda',.24); potongan+= [x,np.zeros(int(j*SR))]; t+=(len(x)+int(j*SR))/SR
+    # tiap baris mulai tepat di awal frame (1470 sampel = 1/30 dtk): ganti satu kalimat tidak menggeser gambar shot lain setengah frame
+    n=len(x)+int(L.get('jeda',.24)*SR); n+=-n%1470; potongan+=[x,np.zeros(n-len(x))]; t+=n/SR
 sf.write(B/'vo.wav',np.concatenate(potongan),SR); (B/'kata.json').write_text(json.dumps(dict(durasi=round(t,3),kata=semua),ensure_ascii=False,indent=0))
 print(f"vo {t:.1f} dtk, {len(semua)} kata, {len(N['baris'])} baris")
 for r in ragu: print('RAGU',*r,sep=' | ')

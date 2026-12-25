@@ -48,16 +48,21 @@ Buat reel cerita tempo cepat: satu orang ("lo") masuk masalah, gambar ganti tiap
 cp -r cerita-3d/motor cerita-3d/baru      # lalu ganti naskah.json, 3d/adegan.js, build.mjs; hapus build/ dan suara/
 $A/buat.sh suara cerita-3d/baru
 $A/buat.sh dunia cerita-3d/baru --cek 1,5,9   # cek beberapa detik dulu
-$A/buat.sh dunia cerita-3d/baru               # render 3D penuh, jalankan di latar (SKALA=1 buat resolusi penuh)
-$A/buat.sh susun cerita-3d/baru && $A/buat.sh render cerita-3d/baru
+$A/buat.sh draf cerita-3d/baru                # video utuh kualitas rendah, ~1 menit: out/draf.mp4
+$A/buat.sh jadi cerita-3d/baru                # 3D + susun + MP4 akhir, ~4 menit dari nol, <1 menit kalau cuma satu adegan berubah
 ```
+
+- Kerjakan revisi di `draf`, baru `jadi`. Tidak perlu memilih apa yang dirender ulang: tiap frame punya sidik jari (`sidik.js`), yang sama dipakai ulang. `--baru` memaksa dari nol.
+- Tiap frame harus murni fungsi `t`. `film` memulihkan panggung ke keadaan awal shot sebelum tiap frame, jadi jangan simpan keadaan sendiri di luar objek 3D. `layar(kunci,f)`: apa pun yang mengubah isi layar HP harus ikut di `kunci`.
+- `! kamera terdorong mepet`: kamera menabrak dinding atau papan di antara dia dan `lihat`. Benda yang bergerak jangan dimasukkan ke `tembok`.
 
 - `film([{a,isi,cam,ke,lihat,cahaya,jauh,f}])`: `a` diambil dari kata (`w('h1','ban')`). Potongan lebih dari 3 detik dipecah otomatis ke sudut lain; `utuh:1` mematikannya. `foto:1` = layar diisi foto presenter.
 - Teks menempati y 200-480 dan 930-1230, caption di sekitar 1290. Kalau wajah tertutup, naikkan `jauh` (1.6-1.9).
 - Jalan raya Indonesia: setir di kanan, bahu jalan di kiri (kiri = +x karena kendaraan menghadap +z).
 - Tiga hal wajib di tiap video: `hook('MOTOR Rp8 JUTA','JADI Rp12 JUTA',sampai)` terbaca dari frame 0; `janji('3 cek ..., di akhir',a,b)` di 10 detik pertama kalau solusinya datang belakangan; `penutup('JUDUL',0,{cek:[...]})` menutup dengan ceklis yang bisa di-screenshot.
-- Framing dasar per video: `film([...],{geser:-.07})`. Render ulang sebagian: `buat.sh dunia <proyek> --ulang 31,34`.
+- Framing dasar per video: `film([...],{geser:-.07})`.
 - `lint` untuk seri ini: jarak antar perubahan maksimal 3 detik, potongan minimal 0,35 detik.
+- **Pertanyaan berantai** (dipelajari dari @theseomethod, "how to make a video go viral"): tiap baris menjawab pertanyaan sebelumnya sekaligus memunculkan yang baru. Uji naskah: tulis di samping tiap baris pertanyaan yang muncul di kepala penonton. Dua baris berturut-turut tanpa pertanyaan = tempat orang kabur, tulis ulang. Pertanyaan utama dari hook baru dijawab di ujung; bagian langkah bernomor paling rawan, jadi sisakan satu hal yang belum dijawab sampai langkah terakhir.
 - Belajar dari kreator lain berarti meniru ritme dan struktur, bukan klip, kalimat, atau tokohnya.
 
 ## Urutan kerja
@@ -72,7 +77,7 @@ $A/buat.sh susun cerita-3d/baru && $A/buat.sh render cerita-3d/baru
 
 **3. Suara.** Default Supertonic 3 (gratis, CPU, F1-F5 dan M1-M5). Tiap baris ditranskrip balik. Baris `RAGU` berarti transkripnya beda: ubah ejaan ucapannya, atau tambah `"ulang":1` untuk take baru. Rekaman tiap baris disimpan di `suara/` dan ikut di-commit (TTS tidak pernah menghasilkan take yang sama dua kali), jadi mengganti satu kalimat cuma membuat ulang kalimat itu.
 
-Pilihan kedua, VoxCPM2 (gratis, Apache-2.0): `"mesin":"voxcpm","suara":"narator"` di naskah. Suaranya meniru `suara-acuan/<suara>.wav` + `.txt` (narator = suara desain, bukan orang asli; suara orang asli butuh izinnya). Pasang dengan `setup.sh voxcpm`. Lambat di CPU: sekitar 40 detik per kalimat, RAM 8 GB, jadi satu proses saja dan jalankan di latar.
+Pilihan kedua, VoxCPM2 (gratis, Apache-2.0): `"mesin":"voxcpm","suara":"narator"` di naskah. Suaranya meniru `suara-acuan/<suara>.wav` + `.txt` (narator = suara desain, bukan orang asli; suara orang asli butuh izinnya). Pasang dengan `setup.sh voxcpm`. Lambat di CPU: sekitar 5x durasi suara, RAM 11 GB, jadi satu proses saja (dua proses kehabisan memori di mesin 16 GB) dan jalankan di latar.
 
 **4. Rencana adegan sebelum kode.** Satu baris tabel per adegan: tugasnya, satu visual utama, framing, kata pemicu.
 
