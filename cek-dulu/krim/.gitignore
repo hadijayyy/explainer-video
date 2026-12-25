@@ -1,0 +1,6 @@
+out/
+build/
+.hyperframes/
+/index.html
+assets/mix.wav
+assets/hook.mp4

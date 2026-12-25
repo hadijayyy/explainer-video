@@ -66,6 +66,22 @@ $A/buat.sh jadi cerita-3d/baru                # 3D + susun + MP4 akhir, ~4 menit
   Penandanya di `build.mjs`: `loop([['Terus uangnya ke mana?', buka, tutup, teksHilang], ...])`. Lingkaran merah kebuka selama belum dijawab, jadi centang hijau tepat di kata jawabannya. Contoh jadi: `cerita-3d/qris`, `tilang`, `air`. Kata yang sama kedua kali di satu baris: `t('b1','nggak:2')`. Benda bergerak yang punya `papan` (surat, plat, motor) didaftarkan ke `W.bebas(...)` supaya kamera nggak nabrak.
 - Belajar dari kreator lain berarti meniru ritme dan struktur, bukan klip, kalimat, atau tokohnya.
 
+## Seri "cek dulu" (`alat/cekdulu.mjs` + `template-cekdulu/`)
+
+Gaya reel milik user yang paling banyak disimpan (views 16,7 rb, simpan 7,8%, bagikan 2,9%): hook 3D, "4 hal", empat kartu langkah, layar resmi yang disorot kuning, rekap ceklis, "kirim ke temen lu". Contoh jadi: `cek-dulu/krim`, `hp`, `umrah`. Mulai dari menyalin salah satunya, ganti `naskah.json`, `3d/adegan.js`, `build.mjs`, `assets/`, hapus `build/` dan `suara/`.
+
+```bash
+$A/buat.sh suara cek-dulu/baru
+$A/buat.sh hook  cek-dulu/baru alat/dunia.html - 1 --cek 0,2,4      # cek adegan 3D
+$A/buat.sh hook  cek-dulu/baru alat/dunia.html assets/hook.mp4 auto # sampai awal baris p1
+$A/buat.sh susun cek-dulu/baru && $A/buat.sh intip cek-dulu/baru && $A/buat.sh render cek-dulu/baru
+```
+
+- `D=cekdulu(P,{judul})` memberi `hook`, `adegan`, `langkah(id,n,a,b,[baris1,baris2],[at1,at2],{pose,alis,g,plus:[teks,at]})`, `rekap`, `orang`, `selesai`. Bahan: `besar`, `teks`, `pil`, `kartu`, `foto` (potongan screenshot), `sorot` + `b.sorot`, `alamat`, `chat`. Bilah 4 segmen di kanan atas jalan sendiri.
+- Yang bikin reel asalnya disimpan: situasi "lu" yang dibalik, cek pakai alat resmi, layar asli, batas yang jujur ("nomornya ketemu, belum tentu aman"), satu kasus bertanggal, rekap yang bisa di-screenshot.
+- Tempat orang kabur di reel asalnya: 3 detik pertama (96 ke 64%, frame 0 gelap tanpa teks), 10-18 detik (penjelasan sebelum langkah), dan penutup. Jadi: teks hook terbaca di frame 0, pembalikannya sebelum detik 3, janji "4 hal" langsung setelah kasus, penutup di bawah 5 detik.
+- Isi layar yang digambar ulang wajib dilabeli ilustrasi. Nama produk atau orang yang tidak perlu disebut disamarkan.
+
 ## Urutan kerja
 
 **1. Riset.** Cek tiap klaim ke sumber asli dan cari aturan terbaru yang bisa membuat tipsnya basi. Nama menu HP dicocokkan dengan dokumentasi resmi. Klaim yang tidak terbukti dibuang. Simpan daftar sumber di README proyek.

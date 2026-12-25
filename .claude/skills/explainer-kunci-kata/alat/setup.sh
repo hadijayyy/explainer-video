@@ -8,7 +8,7 @@ H="${KUNCI_KATA_HOME:-$HOME/.cache/kunci-kata}"; mkdir -p "$H"
   "$H/venv/bin/pip" -q install numpy scipy soundfile supertonic faster-whisper
 }
 cd "$H"; [ -f package.json ] || npm init -y >/dev/null
-[ -d node_modules/hyperframes ] || npm i --silent hyperframes@0.10.67 gsap three @fontsource-variable/bricolage-grotesque
+[ -d node_modules/hyperframes ] || npm i --silent hyperframes@0.10.67 gsap three @fontsource-variable/bricolage-grotesque @fontsource-variable/inter
 # VoxCPM2 opsional: setup.sh voxcpm (tambahan sekitar 7 GB)
 if [ "${1:-}" = voxcpm ] && ! "$H/venv-vox/bin/python" -c "import voxcpm,faster_whisper" 2>/dev/null; then
   python3 -m venv "$H/venv-vox"
